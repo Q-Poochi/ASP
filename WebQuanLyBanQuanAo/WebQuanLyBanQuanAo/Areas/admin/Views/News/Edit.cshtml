@@ -1,0 +1,266 @@
+﻿@model WebQuanLyBanQuanAo.Models.EF.TbNews
+@{
+    ViewData["Title"] = "Chỉnh sửa tin tức";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+@section naviheader {
+    <ul class="navbar-nav">
+        <li class="nav-item">
+            <a class="nav-link" data-widget="pushmenu" href="#" role="button"><i class="fas fa-bars"></i></a>
+        </li>
+        <li class="nav-item d-none d-sm-inline-block">
+            <a href="/admin" class="nav-link">Trang chủ</a>
+        </li>
+        <li class="nav-item d-none d-sm-inline-block">
+            <a href="/admin/news" class="nav-link">Tin tức</a>
+        </li>
+        <li class="nav-item d-none d-sm-inline-block">
+            <a href="#" class="nav-link">Chỉnh sửa</a>
+        </li>
+    </ul>
+}
+
+<section class="content">
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">Chỉnh sửa tin tức: <strong>@Model.Title</strong></h3>
+        </div>
+        <div class="card-body">
+
+            @using (Html.BeginForm("Edit", "News", FormMethod.Post, new { area = "admin", enctype = "multipart/form-data" }))
+            {
+                @Html.AntiForgeryToken()
+                @Html.HiddenFor(x => x.Id)
+                @Html.HiddenFor(x => x.CreateDate)
+                @Html.HiddenFor(x => x.CreateBy)
+
+                @if (!ViewData.ModelState.IsValid)
+                {
+                    <div class="alert alert-danger">
+                        <h5><i class="icon fas fa-ban"></i> Lỗi!</h5>
+                        @Html.ValidationSummary(false)
+                    </div>
+                }
+
+                <!-- Tiêu đề -->
+                <div class="form-group">
+                    <label>Tiêu đề <span class="text-danger">*</span></label>
+                    @Html.TextBoxFor(x => x.Title, new { @class = "form-control", placeholder = "Tiêu đề tin tức", @onkeyup = "updateAlias()" })
+                    @Html.ValidationMessageFor(x => x.Title, "", new { @class = "text-danger" })
+                    @Html.HiddenFor(x => x.Alias)
+                </div>
+
+                <!-- Danh mục -->
+                <div class="form-group">
+                    <label>Danh mục <span class="text-danger">*</span></label>
+                    @Html.DropDownListFor(x => x.CategoryId,
+                    (SelectList)ViewBag.CategoryList,
+                                "-- Chọn danh mục --",
+                                new { @class = "form-control" })
+                @Html.ValidationMessageFor(x => x.CategoryId, "", new { @class = "text-danger" })
+            </div>
+
+            <!-- Ảnh đại diện -->
+            <div class="form-group">
+                <label>Ảnh đại diện</label>
+
+                @if (!string.IsNullOrEmpty(Model.Image))
+                    {
+                        <div class="mb-2">
+                            <img src="@Model.Image" class="img-thumbnail" style="max-width:200px; max-height:150px;" alt="Current image" />
+                            <p class="text-muted"><small>Ảnh hiện tại</small></p>
+                        </div>
+                    }
+
+                    <div class="input-group">
+                        <input type="file" id="imageUpload" class="form-control" accept="image/*" />
+                        <div class="input-group-append">
+                            <button type="button" id="btnUpload" class="btn btn-primary">
+                                <i class="fas fa-upload"></i> Upload ảnh mới
+                            </button>
+                        </div>
+                    </div>
+                    @Html.HiddenFor(x => x.Image, new { id = "txtImage" })
+                    <div id="imagePreview" style="margin-top:10px;"></div>
+                </div>
+
+
+
+                <!-- Mô tả -->
+                <div class="form-group">
+                    <label>Mô tả ngắn</label>
+                    @Html.TextAreaFor(x => x.Description, new { @class = "form-control", rows = "3", placeholder = "Mô tả ngắn về tin tức..." })
+                </div>
+
+
+
+                <!-- Chi tiết -->
+                <div class="form-group">
+                    <label>Nội dung chi tiết</label>
+                    @Html.TextAreaFor(x => x.Detail, new { @class = "form-control", id = "txtDetail" })
+                </div>
+
+                <!-- PHẦN SEO -->
+                <div class="card card-secondary collapsed-card">
+                    <div class="card-header">
+                        <h3 class="card-title">Tối ưu SEO (Tùy chọn)</h3>
+                        <div class="card-tools">
+                            <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body" style="display: none;">
+                        <div class="form-group">
+                            <label>SEO Title</label>
+                            @Html.TextBoxFor(x => x.SeoTitle, new {
+                            @class = "form-control",
+                                                placeholder = "Tiêu đề tối ưu SEO (tối đa 60 ký tự)",
+                                                maxlength = "250"
+                                                })
+                        <small class="form-text text-muted">Tiêu đề hiển thị trên Google Search</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label>SEO Description</label>
+                        @Html.TextAreaFor(x => x.SeoDescription, new {
+                                                @class = "form-control",
+                                                rows = "3",
+                                                placeholder = "Mô tả tối ưu SEO (tối đa 160 ký tự)",
+                                                maxlength = "500"
+                                                })
+                        <small class="form-text text-muted">Mô tả ngắn gọn hiển thị trên kết quả tìm kiếm</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label>SEO Keywords</label>
+                        @Html.TextBoxFor(x => x.SeoKeyword, new {
+                                                @class = "form-control",
+                                                placeholder = "từ khóa 1, từ khóa 2, từ khóa 3...",
+                                                maxlength = "250"
+                                                })
+                        <small class="form-text text-muted">Các từ khóa liên quan, phân cách bằng dấu phẩy</small>
+                    </div>
+                </div>
+            </div>
+
+
+
+            <!-- Thông tin meta -->
+            <div class="alert alert-info">
+                <strong><i class="fas fa-info-circle"></i> Thông tin:</strong><br />
+                Người tạo: <strong>@Model.CreateBy</strong> |
+                Ngày tạo: <strong>@Model.CreateDate?.ToString("dd/MM/yyyy HH:mm")</strong>
+            </div>
+
+            <div class="form-group mt-3">
+                <button type="submit" class="btn btn-success btn-lg">
+                    <i class="fas fa-save"></i> Cập nhật
+                </button>
+                <a href="/admin/news/Index" class="btn btn-secondary btn-lg">
+                    <i class="fas fa-arrow-left"></i> Quay lại
+                </a>
+            </div>
+                        }
+        </div>
+    </div>
+</section>
+
+
+
+@section Scripts {
+
+    <script src="https://cdn.tiny.cloud/1/9nonl6wtq2qitmkyy40927xzkp8qj766jfpcfdzq6g20tldx/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>
+    <script>
+        // Tự động tạo Alias từ Title
+        function updateAlias() {
+            var title = $("#Title").val();
+            var alias = title.toLowerCase()
+                .replace(/[áàảãạâấầẩẫậăắằẳẵặ]/g, 'a')
+                .replace(/[éèẻẽẹêếềểễệ]/g, 'e')
+                .replace(/[íìỉĩị]/g, 'i')
+                .replace(/[óòỏõọôốồổỗộơớờởỡợ]/g, 'o')
+                .replace(/[úùủũụưứừửữự]/g, 'u')
+                .replace(/[ýỳỷỹỵ]/g, 'y')
+                .replace(/đ/g, 'd')
+                .replace(/[^a-z0-9\s-]/g, '')
+                .replace(/\s+/g, '-')
+                .replace(/-+/g, '-')
+                .replace(/^-|-$/g, '');
+
+            $("#Alias").val(alias);
+        }
+
+        // Khởi tạo TinyMCE
+        tinymce.init({
+            selector: '#txtDetail',
+            height: 500,
+            plugins: 'image link media table code lists advlist autolink charmap preview anchor searchreplace visualblocks fullscreen insertdatetime',
+            toolbar: 'undo redo | formatselect | bold italic underline strikethrough | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | link image media | code preview fullscreen',
+            menubar: false,
+            automatic_uploads: true,
+            images_upload_url: '/admin/upload/upload',
+            file_picker_types: 'image',
+            image_title: true,
+            image_caption: true,
+            paste_data_images: true,
+            content_style: 'body { font-family: Arial, sans-serif; font-size: 14px; }'
+        });
+
+
+
+        // Upload ảnh đại diện
+        $('#btnUpload').on('click', async function () {
+            const file = $('#imageUpload')[0].files[0];
+            if (!file) {
+                alert("Vui lòng chọn ảnh trước!");
+                return;
+            }
+
+            const validImageTypes = ["image/jpeg", "image/png", "image/gif", "image/webp"];
+            if (!validImageTypes.includes(file.type)) {
+                alert("Chỉ cho phép: JPG, PNG, GIF, WEBP!");
+                return;
+            }
+
+            if (file.size > 5 * 1024 * 1024) {
+                alert("Kích thước ảnh không được vượt quá 5MB!");
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('file', file);
+
+            $('#imagePreview').html('<div class="text-info"><i class="fas fa-spinner fa-spin"></i> Đang upload...</div>');
+            $('#btnUpload').prop('disabled', true);
+
+            try {
+                const res = await fetch('/admin/upload/upload', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (!res.ok) throw new Error('Upload failed');
+
+                const data = await res.json();
+
+                if (data.location) {
+                    $('#txtImage').val(data.location);
+                    $('#imagePreview').html(
+                        '<div class="alert alert-success"><i class="fas fa-check"></i> Upload thành công!</div>' +
+                        '<img src="' + data.location + '" class="img-thumbnail" style="max-width:300px; max-height:200px;">'
+                    );
+                } else {
+                    throw new Error('No location returned');
+                }
+            } catch (error) {
+                console.error('Upload error:', error);
+                alert("Upload lỗi! Vui lòng thử lại.");
+                $('#imagePreview').html('<div class="alert alert-danger"><i class="fas fa-times"></i> Upload thất bại!</div>');
+            } finally {
+                $('#btnUpload').prop('disabled', false);
+            }
+        });
+    </script>
+}

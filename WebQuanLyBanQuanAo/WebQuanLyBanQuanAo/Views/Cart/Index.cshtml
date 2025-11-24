@@ -1,0 +1,189 @@
+﻿@model WebQuanLyBanQuanAo.Models.EF.TbCart
+
+@{
+    ViewData["Title"] = "Giỏ hàng";
+}
+
+<div class="shopping-cart py-5">
+    <div class="container">
+        <h2 class="page-title mb-4">Giỏ hàng của bạn</h2>
+
+        @if (Model != null && Model.TbCartDetails.Any())
+        {
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="cart-items">
+                        @foreach (var item in Model.TbCartDetails)
+                        {
+                            <div class="cart-item mb-3 p-3 bg-white rounded shadow-sm" data-id="@item.CartDetailID">
+                                <div class="row align-items-center">
+                                    <!-- Ảnh sản phẩm -->
+                                    <div class="col-md-2">
+                                        <img src="@item.ImageUrl" alt="@item.Product?.Title" class="img-fluid rounded" />
+                                    </div>
+
+                                    <!-- Thông tin sản phẩm -->
+                                    <div class="col-md-4">
+                                        <h5>@item.Product?.Title</h5>
+                                        @if (item.DetailProduct != null)
+                                        {
+                                            <p class="text-muted mb-1">
+                                                @if (item.DetailProduct.Color != null)
+                                                {
+                                                    <span class="me-2">
+                                                        <i class="fas fa-circle" style="color: @item.DetailProduct.Color.ColorCode"></i>
+                                                        @item.DetailProduct.Color.ColorName
+                                                    </span>
+                                                }
+                                                @if (item.DetailProduct.Size != null)
+                                                {
+                                                    <span>
+                                                        <i class="fas fa-ruler"></i>
+                                                        @item.DetailProduct.Size.SizeName
+                                                    </span>
+                                                }
+                                            </p>
+                                        }
+                                        <p class="text-danger fw-bold mb-0">@item.Price.ToString("N0")đ</p>
+                                    </div>
+
+                                    <!-- Số lượng -->
+                                    <div class="col-md-3">
+                                        <div class="input-group">
+                                            <button class="btn btn-outline-secondary qty-btn" data-action="decrease" data-id="@item.CartDetailID">
+                                                <i class="fas fa-minus"></i>
+                                            </button>
+                                            <input type="text" class="form-control text-center" value="@item.Quantity" readonly />
+                                            <button class="btn btn-outline-secondary qty-btn" data-action="increase" data-id="@item.CartDetailID">
+                                                <i class="fas fa-plus"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <!-- Thành tiền -->
+                                    <div class="col-md-2 text-center">
+                                        <strong class="text-danger">@item.TotalPrice.ToString("N0")đ</strong>
+                                    </div>
+
+                                    <!-- Nút xóa -->
+                                    <div class="col-md-1 text-center">
+                                        <button class="btn btn-link text-danger btn-remove" data-id="@item.CartDetailID">
+                                            <i class="fas fa-trash-alt"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+
+                <!-- Tổng tiền -->
+                <div class="col-lg-4">
+                    <div class="cart-summary bg-white p-4 rounded shadow-sm sticky-top" style="top: 20px;">
+                        <h4 class="mb-4">Tổng đơn hàng</h4>
+
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Số lượng:</span>
+                            <strong>@Model.TotalItems sản phẩm</strong>
+                        </div>
+
+                        <hr />
+
+                        <div class="d-flex justify-content-between mb-4">
+                            <h5>Tổng tiền:</h5>
+                            <h5 class="text-danger">@Model.TotalAmount.ToString("N0")đ</h5>
+                        </div>
+
+                        <a href="/checkout" class="btn btn-success w-100 mb-2">
+                            <i class="fas fa-credit-card me-2"></i>Thanh toán
+                        </a>
+
+                        <button class="btn btn-outline-danger w-100" id="btnClearCart">
+                            <i class="fas fa-trash me-2"></i>Xóa giỏ hàng
+                        </button>
+                    </div>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="empty-cart text-center py-5">
+                <i class="fas fa-shopping-cart fa-5x text-muted mb-4"></i>
+                <h3 class="text-muted mb-3">Giỏ hàng trống</h3>
+                <p class="text-muted mb-4">Bạn chưa có sản phẩm nào trong giỏ hàng</p>
+                <a href="/san-pham" class="btn btn-primary">
+                    <i class="fas fa-shopping-bag me-2"></i>Tiếp tục mua sắm
+                </a>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Tăng/giảm số lượng
+        document.querySelectorAll('.qty-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const cartDetailId = this.dataset.id;
+                const cartItem = this.closest('.cart-item');
+                const input = cartItem.querySelector('input');
+                let quantity = parseInt(input.value);
+
+                if (this.dataset.action === 'increase') {
+                    quantity++;
+                } else if (this.dataset.action === 'decrease' && quantity > 1) {
+                    quantity--;
+                }
+
+                updateQuantity(cartDetailId, quantity);
+            });
+        });
+
+        // Xóa sản phẩm
+        document.querySelectorAll('.btn-remove').forEach(btn => {
+            btn.addEventListener('click', function() {
+                if (confirm('Xóa sản phẩm này khỏi giỏ hàng?')) {
+                    removeItem(this.dataset.id);
+                }
+            });
+        });
+
+        // Xóa giỏ hàng
+        document.getElementById('btnClearCart')?.addEventListener('click', function() {
+            if (confirm('Xóa tất cả sản phẩm trong giỏ hàng?')) {
+                clearCart();
+            }
+        });
+
+        function updateQuantity(cartDetailId, quantity) {
+            fetch('/Cart/UpdateQuantity', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ cartDetailId, quantity })
+            })
+            .then(r => r.json())
+            .then(data => {
+                if (data.success) location.reload();
+                else alert(data.message || 'Lỗi cập nhật');
+            });
+        }
+
+        function removeItem(cartDetailId) {
+            fetch('/Cart/Remove', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ cartDetailId })
+            })
+            .then(r => r.json())
+            .then(data => {
+                if (data.success) location.reload();
+                else alert('Lỗi xóa sản phẩm');
+            });
+        }
+
+        function clearCart() {
+            fetch('/Cart/Clear', { method: 'POST' })
+            .then(() => location.reload());
+        }
+    </script>
+}

@@ -1,0 +1,19 @@
+﻿@{
+    ViewData["Title"] = "Sản phẩm";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container">
+    <div class="row">
+        <!-- Sidebar -->
+        <div class="col-lg-3">
+            @await Component.InvokeAsync("MenuProductCategory")
+        </div>
+
+        <!-- Products -->
+        <div class="col-lg-9">
+            <h2>Danh sách sản phẩm</h2>
+            <!-- Product grid here -->
+        </div>
+    </div>
+</div>

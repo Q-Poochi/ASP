@@ -1,0 +1,626 @@
+﻿@{
+    ViewData["Title"] = "Thêm biến thể sản phẩm";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+    var product = ViewBag.Product as WebQuanLyBanQuanAo.Models.EF.TbProduct;
+}
+
+@section naviheader {
+    <ul class="navbar-nav">
+        <li class="nav-item">
+            <a class="nav-link" data-widget="pushmenu" href="#" role="button"><i class="fas fa-bars"></i></a>
+        </li>
+        <li class="nav-item d-none d-sm-inline-block">
+            <a href="/admin" class="nav-link">Trang chủ</a>
+        </li>
+        <li class="nav-item d-none d-sm-inline-block">
+            <a href="/admin/products" class="nav-link">Sản phẩm</a>
+        </li>
+        <li class="nav-item d-none d-sm-inline-block">
+            <a href="#" class="nav-link">Thêm biến thể</a>
+        </li>
+    </ul>
+}
+
+<section class="content">
+    <div class="card">
+        <div class="card-header bg-primary">
+            <h3 class="card-title">
+                <i class="fas fa-plus-circle"></i> Thêm biến thể cho: <strong>@product?.Title</strong>
+            </h3>
+        </div>
+        <div class="card-body">
+
+            <!-- ========== THÔNG BÁO QUAN TRỌNG ========== -->
+            <div class="alert alert-warning">
+                <h5><i class="fas fa-exclamation-triangle"></i> Lưu ý quan trọng:</h5>
+                <p class="mb-0">
+                    Sản phẩm <strong>chưa được lưu vào database</strong>.
+                    Khi bạn nhấn <strong>"Lưu sản phẩm và biến thể"</strong>, hệ thống sẽ:
+                </p>
+                <ol class="mb-0 mt-2">
+                    <li>Lưu thông tin sản phẩm cơ bản</li>
+                    <li>Tạo tất cả biến thể (size, màu, giá, số lượng)</li>
+                    <li>Lưu ảnh sản phẩm (nếu có)</li>
+                </ol>
+            </div>
+
+            <!-- ========== HƯỚNG DẪN ========== -->
+            <div class="alert alert-info">
+                <h5><i class="fas fa-lightbulb"></i> Hướng dẫn:</h5>
+                <ul class="mb-0">
+                    <li><strong>Size:</strong> Click chọn size có sẵn hoặc nhập size mới</li>
+                    <li><strong>Màu sắc:</strong> Chọn màu từ bảng màu hoặc thêm màu tùy chỉnh</li>
+                    <li><strong>Tự động tạo:</strong> Hệ thống sẽ tự động tạo TẤT CẢ tổ hợp (VD: 3 size × 2 màu = 6 biến thể)</li>
+                    <li><strong>Giá & Số lượng:</strong> Áp dụng cho tất cả biến thể (có thể điều chỉnh từng biến thể sau)</li>
+                </ul>
+            </div>
+
+            <form method="post" action="/admin/productdetail/addvariant" id="formAddVariants">
+                @Html.AntiForgeryToken()
+
+                <div class="row">
+                    <!-- ========== CỘT TRÁI: SIZE & COLOR ========== -->
+                    <div class="col-md-6">
+                        <!-- ========== SIZE ========== -->
+                        <div class="card">
+                            <div class="card-header bg-secondary">
+                                <h3 class="card-title"><i class="fas fa-ruler"></i> Chọn Size</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="mb-3">
+                                    <label class="font-weight-bold">Size có sẵn:</label>
+                                    <div id="sizeButtons" class="d-flex flex-wrap gap-2 mb-3">
+                                        <!-- Size buttons sẽ được thêm bằng JavaScript -->
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Hoặc thêm size mới:</label>
+                                    <div class="input-group">
+                                        <input type="text" id="newSizeInput" class="form-control" placeholder="VD: XXL, 3XL..." />
+                                        <div class="input-group-append">
+                                            <button type="button" class="btn btn-primary" onclick="addNewSize()">
+                                                <i class="fas fa-plus"></i> Thêm
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Hidden input chứa sizes đã chọn -->
+                                <input type="hidden" name="sizes" id="selectedSizes" required />
+
+                                <!-- Hiển thị sizes đã chọn -->
+                                <div id="selectedSizesDisplay" class="alert alert-success" style="display:none;">
+                                    <strong>Đã chọn:</strong> <span id="sizeList"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ========== COLOR ========== -->
+                        <div class="card">
+                            <div class="card-header bg-secondary">
+                                <h3 class="card-title"><i class="fas fa-palette"></i> Chọn Màu sắc</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="mb-3">
+                                    <label class="font-weight-bold">Màu có sẵn:</label>
+                                    <div id="colorPalette" class="d-flex flex-wrap gap-2 mb-3">
+                                        <!-- Color buttons sẽ được thêm bằng JavaScript -->
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Hoặc thêm màu tùy chỉnh:</label>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <input type="text" id="newColorName" class="form-control" placeholder="Tên màu (VD: Xanh Navy)" />
+                                        </div>
+                                        <div class="col-md-4">
+                                            <input type="color" id="newColorCode" class="form-control" value="#000000" />
+                                        </div>
+                                        <div class="col-md-2">
+                                            <button type="button" class="btn btn-primary btn-block" onclick="addNewColor()">
+                                                <i class="fas fa-plus"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Hidden input chứa colors đã chọn -->
+                                <input type="hidden" name="colors" id="selectedColors" required />
+
+                                <!-- Hiển thị colors đã chọn -->
+                                <div id="selectedColorsDisplay" class="alert alert-success" style="display:none;">
+                                    <strong>Đã chọn:</strong>
+                                    <div id="colorList" class="d-flex flex-wrap gap-2 mt-2"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Preview số biến thể -->
+                        <div class="alert alert-warning" id="variantPreview" style="display:none;">
+                            <i class="fas fa-info-circle"></i> Sẽ tạo: <strong><span id="totalVariants">0</span> biến thể</strong>
+                            <br>
+                            <small>(<span id="sizeCount">0</span> size × <span id="colorCount">0</span> màu)</small>
+                        </div>
+                    </div>
+
+                    <!-- ========== CỘT PHẢI: GIÁ & SỐ LƯỢNG ========== -->
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header bg-secondary">
+                                <h3 class="card-title"><i class="fas fa-dollar-sign"></i> Giá & Số lượng</h3>
+                            </div>
+                            <div class="card-body">
+                                <!-- Giá -->
+                                <div class="form-group">
+                                    <label>Giá sản phẩm <span class="text-danger">*</span></label>
+                                    <div class="input-group">
+                                        <input type="number" name="priceAdjustment" class="form-control" step="1000" placeholder="Nhập giá" value="0" required />
+                                        <div class="input-group-append">
+                                            <span class="input-group-text">đ</span>
+                                        </div>
+                                    </div>
+                                    <small class="text-muted">
+                                        Giá áp dụng cho tất cả biến thể<br>
+                                        Có thể điều chỉnh giá từng biến thể sau khi tạo
+                                    </small>
+                                </div>
+
+                                <!-- Số lượng -->
+                                <div class="form-group">
+                                    <label>Số lượng tồn kho <span class="text-danger">*</span></label>
+                                    <input type="number" name="quantity" class="form-control" min="0" value="10" required />
+                                    <small class="text-muted">Số lượng mặc định cho mỗi biến thể</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ========== UPLOAD ẢNH ========== -->
+                        <div class="card">
+                            <div class="card-header bg-secondary">
+                                <h3 class="card-title"><i class="fas fa-images"></i> Ảnh sản phẩm (Tùy chọn)</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="form-group">
+                                    <label>Upload ảnh</label>
+                                    <input type="file" id="multipleImageUpload" class="form-control" accept="image/*" multiple />
+                                    <button type="button" id="btnUploadImages" class="btn btn-primary btn-block mt-2">
+                                        <i class="fas fa-upload"></i> Upload tất cả
+                                    </button>
+                                </div>
+
+                                <!-- Preview ảnh -->
+                                <div id="imagePreviewContainer" class="row"></div>
+
+                                <!-- Hidden inputs cho ảnh -->
+                                <div id="imageInputs"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ========== NÚT HÀNH ĐỘNG ========== -->
+                <div class="form-group mt-4">
+                    <button type="submit" class="btn btn-success btn-lg" id="btnSubmit" disabled>
+                        <i class="fas fa-check"></i> Lưu sản phẩm và biến thể
+                    </button>
+
+                    <a href="/admin/products/add" class="btn btn-secondary btn-lg">
+                        <i class="fas fa-arrow-left"></i> Quay lại nhập thông tin sản phẩm
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        .size-btn, .color-btn {
+            min-width: 60px;
+            margin: 5px;
+            transition: all 0.3s;
+        }
+
+            .size-btn.active {
+                background-color: #28a745 !important;
+                color: white !important;
+                border-color: #28a745 !important;
+            }
+
+        .color-btn {
+            width: 50px;
+            height: 50px;
+            border: 3px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s;
+        }
+
+            .color-btn.active {
+                border-color: #28a745;
+                border-width: 4px;
+                transform: scale(1.1);
+            }
+
+                .color-btn.active::after {
+                    content: '✓';
+                    position: absolute;
+                    top: 50%;
+                    left: 50%;
+                    transform: translate(-50%, -50%);
+                    color: white;
+                    font-size: 20px;
+                    font-weight: bold;
+                    text-shadow: 0 0 3px black;
+                }
+
+        .color-preview {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            border: 2px solid #333;
+            border-radius: 4px;
+            margin-right: 5px;
+            vertical-align: middle;
+        }
+
+        .gap-2 {
+            gap: 0.5rem !important;
+        }
+    </style>
+    <script>
+        const colorMap = {};
+        const existingSizes = '@ViewBag.ExistingSizes'.split(', ').filter(s => s.trim());
+
+        let existingColorsData = [];
+        try {
+            existingColorsData = @Html.Raw(ViewBag.ExistingColorsJson ?? "[]");
+        } catch(e) {
+            console.error("Error parsing colors JSON:", e);
+        }
+
+        existingColorsData.forEach(color => {
+            colorMap[color.Name] = color.Code;
+        });
+
+        const existingColors = existingColorsData.map(c => c.Name);
+
+        let selectedSizes = [];
+        let selectedColors = [];
+
+        $(document).ready(function() {
+            loadSizeButtons();
+            loadColorPalette();
+        });
+
+        function loadSizeButtons() {
+            const container = $('#sizeButtons');
+            const commonSizes = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
+            const allSizes = [...new Set([...existingSizes, ...commonSizes])];
+
+            allSizes.forEach(size => {
+                if (size) {
+                    const btn = $(`<button type="button" class="btn btn-outline-primary size-btn" data-size="${size}">${size}</button>`);
+                    btn.on('click', function() {
+                        toggleSize(size, $(this));
+                    });
+                    container.append(btn);
+                }
+            });
+        }
+
+        function toggleSize(size, btn) {
+            const index = selectedSizes.indexOf(size);
+            if (index > -1) {
+                selectedSizes.splice(index, 1);
+                btn.removeClass('active');
+            } else {
+                selectedSizes.push(size);
+                btn.addClass('active');
+            }
+            updateSizesDisplay();
+            calculateVariants();
+        }
+
+        function addNewSize() {
+            const newSize = $('#newSizeInput').val().trim().toUpperCase();
+            if (!newSize) {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Chưa nhập!',
+                    text: 'Vui lòng nhập tên size'
+                });
+                return;
+            }
+
+            if (selectedSizes.includes(newSize)) {
+                Swal.fire({
+                    icon: 'info',
+                    title: 'Đã tồn tại!',
+                    text: 'Size này đã được chọn'
+                });
+                return;
+            }
+
+            selectedSizes.push(newSize);
+
+            const btn = $(`<button type="button" class="btn btn-outline-primary size-btn active" data-size="${newSize}">${newSize}</button>`);
+            btn.on('click', function() {
+                toggleSize(newSize, $(this));
+            });
+            $('#sizeButtons').append(btn);
+
+            $('#newSizeInput').val('');
+            updateSizesDisplay();
+            calculateVariants();
+        }
+
+        function updateSizesDisplay() {
+            if (selectedSizes.length > 0) {
+                $('#sizeList').text(selectedSizes.join(', '));
+                $('#selectedSizesDisplay').show();
+                $('#selectedSizes').val(selectedSizes.join(','));
+            } else {
+                $('#selectedSizesDisplay').hide();
+                $('#selectedSizes').val('');
+            }
+            validateForm();
+        }
+
+        function loadColorPalette() {
+            const container = $('#colorPalette');
+
+            const predefinedColors = {
+                'Đen': '#000000',
+                'Trắng': '#FFFFFF',
+                'Đỏ': '#FF0000',
+                'Xanh dương': '#0000FF',
+                'Xanh Navy': '#000080',
+                'Xanh lá': '#00FF00',
+                'Xanh lá cây': '#228B22',
+                'Vàng': '#FFFF00',
+                'Hồng': '#FF69B4',
+                'Cam': '#FFA500',
+                'Tím': '#800080',
+                'Nâu': '#8B4513',
+                'Xám': '#808080',
+                'Be': '#F5F5DC',
+                'Kem': '#FFFDD0'
+            };
+
+            Object.keys(predefinedColors).forEach(name => {
+                colorMap[name] = predefinedColors[name];
+            });
+
+            if (existingColors.length > 0 && existingColors[0] !== '') {
+                existingColors.forEach(colorName => {
+                    if (!colorMap[colorName]) {
+                        colorMap[colorName] = predefinedColors[colorName] || getRandomColor();
+                    }
+                    addColorButton(container, colorName, colorMap[colorName]);
+                });
+            }
+
+            const commonColors = ['Đen', 'Trắng', 'Đỏ', 'Xanh dương', 'Xanh lá', 'Vàng', 'Hồng', 'Cam'];
+            commonColors.forEach(colorName => {
+                if (!existingColors.includes(colorName)) {
+                    addColorButton(container, colorName, colorMap[colorName]);
+                }
+            });
+        }
+
+        function addColorButton(container, colorName, colorCode) {
+            const btn = $(`<div class="color-btn" data-color="${colorName}" data-code="${colorCode}" style="background-color: ${colorCode};" title="${colorName}"></div>`);
+            btn.on('click', function() {
+                toggleColor(colorName, $(this));
+            });
+            container.append(btn);
+        }
+
+        function toggleColor(colorName, btn) {
+            const index = selectedColors.indexOf(colorName);
+            if (index > -1) {
+                selectedColors.splice(index, 1);
+                btn.removeClass('active');
+            } else {
+                selectedColors.push(colorName);
+                btn.addClass('active');
+            }
+            updateColorsDisplay();
+            calculateVariants();
+        }
+
+        function addNewColor() {
+            const colorName = $('#newColorName').val().trim();
+            const colorCode = $('#newColorCode').val();
+
+            if (!colorName) {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Chưa nhập!',
+                    text: 'Vui lòng nhập tên màu'
+                });
+                return;
+            }
+
+            if (selectedColors.includes(colorName)) {
+                Swal.fire({
+                    icon: 'info',
+                    title: 'Đã tồn tại!',
+                    text: 'Màu này đã được chọn'
+                });
+                return;
+            }
+
+            colorMap[colorName] = colorCode;
+            selectedColors.push(colorName);
+
+            addColorButton($('#colorPalette'), colorName, colorCode);
+            $(`.color-btn[data-color="${colorName}"]`).addClass('active');
+
+            $('#newColorName').val('');
+            $('#newColorCode').val('#000000');
+
+            updateColorsDisplay();
+            calculateVariants();
+        }
+
+        function updateColorsDisplay() {
+            if (selectedColors.length > 0) {
+                const colorHtml = selectedColors.map(c => {
+                    const code = colorMap[c];
+                    return `<span class="badge badge-light" style="border: 1px solid #ddd;">
+                        <span class="color-preview" style="background-color: ${code};"></span>
+                        ${c}
+                    </span>`;
+                }).join(' ');
+
+                $('#colorList').html(colorHtml);
+                $('#selectedColorsDisplay').show();
+                $('#selectedColors').val(selectedColors.join(','));
+            } else {
+                $('#selectedColorsDisplay').hide();
+                $('#selectedColors').val('');
+            }
+            validateForm();
+        }
+
+        function getRandomColor() {
+            return '#' + Math.floor(Math.random()*16777215).toString(16).padStart(6, '0');
+        }
+
+        function calculateVariants() {
+            const sizeCount = selectedSizes.length;
+            const colorCount = selectedColors.length;
+            const total = sizeCount * colorCount;
+
+            $('#sizeCount').text(sizeCount);
+            $('#colorCount').text(colorCount);
+            $('#totalVariants').text(total);
+
+            if (total > 0) {
+                $('#variantPreview').show();
+            } else {
+                $('#variantPreview').hide();
+            }
+        }
+
+        function validateForm() {
+            const isValid = selectedSizes.length > 0 && selectedColors.length > 0;
+            $('#btnSubmit').prop('disabled', !isValid);
+        }
+
+        var uploadedImages = [];
+
+        $('#btnUploadImages').on('click', async function() {
+            const files = $('#multipleImageUpload')[0].files;
+            if (files.length === 0) {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Chưa chọn ảnh!',
+                    text: 'Vui lòng chọn ít nhất 1 ảnh'
+                });
+                return;
+            }
+
+            $(this).prop('disabled', true).html('<i class="fas fa-spinner fa-spin"></i> Đang upload...');
+
+            for (let i = 0; i < files.length; i++) {
+                const file = files[i];
+                const formData = new FormData();
+                formData.append('file', file);
+
+                try {
+                    const res = await fetch('/admin/upload/upload', {
+                        method: 'POST',
+                        body: formData
+                    });
+
+                    const data = await res.json();
+                    if (data.location) {
+                        uploadedImages.push(data.location);
+                        addImagePreview(data.location, uploadedImages.length - 1);
+                    }
+                } catch (error) {
+                    console.error('Upload error:', error);
+                }
+            }
+
+            $(this).prop('disabled', false).html('<i class="fas fa-upload"></i> Upload tất cả');
+
+            Swal.fire({
+                icon: 'success',
+                title: 'Thành công!',
+                text: `Đã upload ${uploadedImages.length} ảnh`,
+                timer: 2000,
+                showConfirmButton: false
+            }); 
+        });
+
+        function addImagePreview(url, index) {
+            const preview = `
+                <div class="col-md-4 mb-3" id="img-${index}">
+                    <div class="card">
+                        <img src="${url}" class="card-img-top" style="height:150px; object-fit:cover;" />
+                        <div class="card-body p-2 text-center">
+                            <button type="button" class="btn btn-danger btn-sm" onclick="removeImage(${index})">
+                                <i class="fas fa-trash"></i> Xóa
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            $('#imagePreviewContainer').append(preview);
+            $('#imageInputs').append(`<input type="hidden" name="images" value="${url}" id="input-${index}" />`);
+        }
+
+        window.removeImage = function(index) {
+            $(`#img-${index}`).remove();
+            $(`#input-${index}`).remove();
+            uploadedImages.splice(index, 1);
+        };
+
+        $('#formAddVariants').on('submit', function(e) {
+            if (selectedSizes.length === 0 || selectedColors.length === 0) {
+                e.preventDefault();
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Chưa đủ thông tin!',
+                    text: 'Vui lòng chọn ít nhất 1 size và 1 màu'
+                });
+                return false;
+            }
+
+            e.preventDefault();
+
+            Swal.fire({
+                title: 'Đang xử lý...',
+                text: 'Hệ thống đang lưu sản phẩm và tạo các biến thể',
+                allowOutsideClick: false,
+                didOpen: () => {
+                    Swal.showLoading();
+                }
+            });
+
+            this.submit();
+        });
+
+        $('#newSizeInput').on('keypress', function(e) {
+            if (e.which === 13) {
+                e.preventDefault();
+                addNewSize();
+            }
+        });
+
+        $('#newColorName').on('keypress', function(e) {
+            if (e.which === 13) {
+                e.preventDefault();
+                addNewColor();
+            }
+        });
+    </script>
+}

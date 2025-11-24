@@ -1,0 +1,261 @@
+﻿@using X.PagedList.Mvc.Core
+@using X.PagedList
+@model IPagedList<WebQuanLyBanQuanAo.Models.EF.TbProduct>
+
+@{
+	ViewData["Title"] = "Index";
+	Layout = "~/Views/Shared/_Layout.cshtml";
+
+	// Khai báo các biến từ ViewBag
+	// Biến 'categories' giờ đã được Controller lọc để chỉ chứa danh mục có sản phẩm.
+	var categories = ViewBag.Categories as List<WebQuanLyBanQuanAo.Models.EF.TbProductCategory>;
+	int? selectedCategoryId = ViewBag.SelectedCategoryId;
+	decimal? minPrice = ViewBag.MinPrice;
+	decimal? maxPrice = ViewBag.MaxPrice;
+	int currentPageSize = ViewBag.CurrentPageSize ?? 12; // Mặc định là 12
+}
+
+<link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/Assets/styles/categories_styles.css")">
+<link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/Assets/styles/categories_responsive.css")">
+
+<div class="container product_section_container">
+	<div class="row">
+		<div class="col product_section clearfix">
+
+			<div class="breadcrumbs d-flex flex-row align-items-center">
+				<ul>
+					<li><a href="/">Home</a></li>
+					<li class="active"><a href="@Url.Action("Index", "Product")"><i class="fa fa-angle-right" aria-hidden="true"></i>Products</a></li>
+					@if (selectedCategoryId.HasValue && categories != null)
+					{
+						var selectedCategory = categories.FirstOrDefault(c => c.Id == selectedCategoryId);
+						if (selectedCategory != null)
+						{
+							<li class="active"><a href="@Url.Action("Index", "Product", new { categoryId = selectedCategoryId })"><i class="fa fa-angle-right" aria-hidden="true"></i>@selectedCategory.Title</a></li>
+						}
+					}
+				</ul>
+			</div>
+
+			<div class="sidebar">
+				<div class="sidebar_section">
+					<div class="sidebar_title">
+						<h5>Product Category</h5>
+					</div>
+					<ul class="sidebar_categories">
+						@* Liên kết All Products *@
+						<li class="@(selectedCategoryId == null ? "active" : "")">
+							<a href="@Url.Action("Index", "Product", new { minPrice = minPrice, maxPrice = maxPrice, pageSize = currentPageSize })">
+								All Products
+							</a>
+						</li>
+
+						@* Lặp qua danh mục từ DB (chỉ chứa danh mục có sản phẩm) *@
+						@if (categories != null)
+						{
+							foreach (var category in categories)
+							{
+								var isActive = category.Id == selectedCategoryId ? "active" : "";
+								<li class="@isActive">
+									<a href="@Url.Action("Index", "Product", new { categoryId = category.Id, minPrice = minPrice, maxPrice = maxPrice, pageSize = currentPageSize })">
+										@if (isActive == "active")
+										{
+											<span><i class="fa fa-angle-double-right" aria-hidden="true"></i></span>
+										}
+										@category.Title
+									</a>
+								</li>
+							}
+						}
+					</ul>
+				</div>
+
+				<div class="sidebar_section">
+					<div class="sidebar_title">
+						<h5>Filter by Price</h5>
+					</div>
+					@* Dùng Form để submit MinPrice và MaxPrice *@
+					<form method="get" action="@Url.Action("Index", "Product")">
+						<input type="hidden" name="categoryId" value="@selectedCategoryId" />
+						<input type="hidden" name="pageSize" value="@currentPageSize" /> @* Giữ lại pageSize *@
+						<p>
+							<label for="minPrice">Min Price (VNĐ):</label>
+							<input type="number" id="minPrice" name="minPrice" value="@(minPrice.HasValue? minPrice.Value.ToString("0") : "")" step="any" min="0" style="width: 100px; margin-right: 10px;" />
+						</p>
+						<p>
+							<label for="maxPrice">Max Price (VNĐ):</label>
+							<input type="number" id="maxPrice" name="maxPrice" value="@(maxPrice.HasValue? maxPrice.Value.ToString("0") : "")" step="any" min="0" style="width: 100px;" />
+						</p>
+						<div class="filter_button"><button type="submit" style="border: none; background: none; color: inherit; padding: 0;"><span>filter</span></button></div>
+					</form>
+				</div>
+			</div>
+
+			<div class="main_content">
+
+				<div class="products_iso">
+					<div class="row">
+						<div class="col">
+
+							<div class="product_sorting_container product_sorting_container_top">
+								<ul class="product_sorting">
+									<li>
+										<span class="type_sorting_text">Default Sorting</span>
+										<i class="fa fa-angle-down"></i>
+										<ul class="sorting_type">
+											<li class="type_sorting_btn" data-isotope-option='{ "sortBy": "original-order" }'><span>Default Sorting</span></li>
+											<li class="type_sorting_btn" data-isotope-option='{ "sortBy": "price" }'><span>Price</span></li>
+											<li class="type_sorting_btn" data-isotope-option='{ "sortBy": "name" }'><span>Product Name</span></li>
+										</ul>
+									</li>
+									@* Bắt đầu phần SHOW (PageSize) *@
+									<li>
+										<span>Show</span>
+										<span class="num_sorting_text">@currentPageSize</span>
+										<i class="fa fa-angle-down"></i>
+										<ul class="sorting_num">
+											@{
+												var pageSizes = new List<int> { 6, 12, 24, 36 }; // Các tùy chọn hiển thị
+											}
+											@foreach (var size in pageSizes)
+											{
+												<li class="num_sorting_btn @(size == currentPageSize ? "active" : "")">
+													<a href="@Url.Action("Index", "Product", new { pageSize = size, categoryId = selectedCategoryId, minPrice = minPrice, maxPrice = maxPrice })">
+														<span>@size</span>
+													</a>
+												</li>
+											}
+										</ul>
+									</li>
+									@* Kết thúc phần SHOW *@
+								</ul>
+
+								@* Phân trang trên cùng *@
+								<div class="pages d-flex flex-row align-items-center">
+									@if (Model.PageCount > 1)
+									{
+										<div class="page_current">
+											<span>@Model.PageNumber</span>
+											<ul class="page_selection">
+												@for (int i = 1; i <= Model.PageCount; i++)
+												{
+													@* Truyền pageSize vào link phân trang *@
+													<li><a href="@Url.Action("Index", "Product", new { page = i, pageSize = currentPageSize, categoryId = selectedCategoryId, minPrice = minPrice, maxPrice = maxPrice })">@i</a></li>
+												}
+											</ul>
+										</div>
+										<div class="page_total"><span>of</span> @Model.PageCount</div>
+										@if (Model.HasNextPage)
+										{
+											@* Truyền pageSize vào link next *@
+											<div id="next_page" class="page_next"><a href="@Url.Action("Index", "Product", new { page = Model.PageNumber + 1, pageSize = currentPageSize, categoryId = selectedCategoryId, minPrice = minPrice, maxPrice = maxPrice })"><i class="fa fa-long-arrow-right" aria-hidden="true"></i></a></div>
+										}
+									}
+								</div>
+							</div>
+
+							<div class="product-grid">
+
+								@if (Model != null && Model.Any())
+								{
+									foreach (var product in Model)
+									{
+										// Lấy ảnh mặc định:
+										var defaultImage = product.TbProductImages.FirstOrDefault(x => x.IsDefault)?.Image ?? product.Image;
+										var imageUrl = string.IsNullOrEmpty(defaultImage) ? "/Content/Images/default.png" : defaultImage;
+
+										// Xác định giá và khuyến mãi
+										var isOnSale = product.PriceSale.HasValue && product.PriceSale.Value < product.Price;
+										var displayPrice = isOnSale ? product.PriceSale.Value : product.LowestPrice;
+
+										// Class cho Isotope filter
+										var categoryClass = product.CategoryProduct?.Alias ?? "general";
+
+										<div class="product-item @categoryClass">
+											<div class="product @(isOnSale ? "discount" : "") product_filter">
+
+												@* Product Image *@
+												<div class="product_image">
+													<img src="@imageUrl" alt="@product.Title" onerror="this.onerror=null;this.src='/Content/Images/default.png';">
+												</div>
+
+												<div class="favorite favorite_left"></div>
+
+												@* Sale Bubble *@
+												@if (isOnSale)
+												{
+													var discountPercentage = Math.Round((product.Price - product.PriceSale.Value) / product.Price * 100);
+													<div class="product_bubble product_bubble_right product_bubble_red d-flex flex-column align-items-center">
+														<span>-@discountPercentage%</span>
+													</div>
+												}
+
+												@* Product Info *@
+												<div class="product_info">
+													<h6 class="product_name">
+														<a href="@Url.Action("Detail", "Product", new { id = product.Id, alias = product.Alias })">@product.Title</a>
+													</h6>
+													<div class="product_price">
+														@if (isOnSale)
+														{
+															@(displayPrice.ToString("N0")) <text>VNĐ</text>
+															<span>@product.Price.ToString("N0") VNĐ</span>
+														}
+														else
+														{
+															@displayPrice.ToString("N0") <text>VNĐ</text>
+														}
+													</div>
+												</div>
+											</div>
+											<div class="red_button add_to_cart_button">
+												<a href="@Url.Action("Detail", "Product", new { id = product.Id, alias = product.Alias })">
+													Xem chi tiết
+												</a>
+											</div>
+										</div>
+									}
+								}
+								else
+								{
+									<div class="col-12 text-center py-5">
+										<p>Xin lỗi, không tìm thấy sản phẩm nào phù hợp với tiêu chí lọc của bạn.</p>
+									</div>
+								}
+							</div>
+
+							<div class="product_sorting_container product_sorting_container_bottom clearfix">
+								<span class="showing_results">Showing @Model.FirstItemOnPage–@Model.LastItemOnPage of @Model.TotalItemCount results</span>
+
+								@* Phân trang dưới cùng *@
+								<div class="pages d-flex flex-row align-items-center">
+									@Html.PagedListPager(Model, page => Url.Action("Index", "Product", new { page, pageSize = currentPageSize, categoryId = selectedCategoryId, minPrice = minPrice, maxPrice = maxPrice }),
+									new PagedListRenderOptions
+									{
+										UlElementClasses = new[] { "page_selection" },
+										LiElementClasses = new[] { "page_next" },
+									}
+																		)
+									@if (Model.PageCount > 1)
+									{
+										<div class="page_current"><span>@Model.PageNumber</span></div>
+										<div class="page_total"><span>of</span> @Model.PageCount</div>
+										@if (Model.HasNextPage)
+										{
+											<div id="next_page_1" class="page_next"><a href="@Url.Action("Index", "Product", new { page = Model.PageNumber + 1, pageSize = currentPageSize, categoryId = selectedCategoryId, minPrice = minPrice, maxPrice = maxPrice })"><i class="fa fa-long-arrow-right" aria-hidden="true"></i></a></div>
+										}
+									}
+								</div>
+
+							</div>
+
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+@section Scripts {
+	<script src="~/Content/Assets/js/categories_custom.js"></script>
+}

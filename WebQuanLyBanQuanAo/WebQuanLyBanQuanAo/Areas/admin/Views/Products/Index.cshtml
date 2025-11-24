@@ -1,0 +1,665 @@
+﻿@using X.PagedList
+@using X.PagedList.Mvc.Core
+@model IPagedList<WebQuanLyBanQuanAo.Models.EF.TbProduct>
+
+@{
+    ViewData["Title"] = "Quản lý sản phẩm";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+@section naviheader {
+    <ul class="navbar-nav">
+        <li class="nav-item">
+            <a class="nav-link" data-widget="pushmenu" href="#" role="button"><i class="fas fa-bars"></i></a>
+        </li>
+        <li class="nav-item d-none d-sm-inline-block">
+            <a href="/admin" class="nav-link">Trang chủ</a>
+        </li>
+        <li class="nav-item d-none d-sm-inline-block">
+            <a href="/admin/products/index" class="nav-link active">Sản phẩm</a>
+        </li>
+    </ul>
+}
+
+<section class="content">
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title"><i class="fas fa-box"></i> Quản lý sản phẩm</h3>
+            <div class="card-tools">
+                <button id="btnDeleteAll" class="btn btn-sm btn-danger mr-2" style="display:none;">
+                    <i class="fas fa-trash"></i> Xóa đã chọn (<span id="selectedCount">0</span>)
+                </button>
+                <a href="/admin/products/add" class="btn btn-sm btn-primary">
+                    <i class="fas fa-plus"></i> Thêm mới
+                </a>
+            </div>
+        </div>
+        <div class="card-body p-0">
+            <table class="table table-striped table-hover">
+                <thead>
+                    <tr>
+                        <th style="width: 40px"><input type="checkbox" id="SelectAll" /></th>
+                        <th style="width: 50px">ID</th>
+                        <th style="width: 100px">Ảnh</th>
+                        <th>Tên sản phẩm</th>
+                        <th style="width: 130px">Danh mục</th>
+                        <th style="width: 100px" class="text-center">Tồn kho</th>
+                        <th style="width: 120px" class="text-right">Giá</th>
+                        <th style="width: 140px" class="text-center">Trạng thái</th>
+                        <th style="width: 110px">Ngày tạo</th>
+                        <th style="width: 220px" class="text-center">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        @foreach (var item in Model)
+                        {
+                            <tr id="row-@item.Id">
+                                <td><input type="checkbox" class="cbkItem" value="@item.Id" /></td>
+                                <td>@item.Id</td>
+                                <td>
+                                    @if (!string.IsNullOrEmpty(item.Image))
+                                    {
+                                        <img src="@item.Image" class="img-thumbnail" style="max-width:80px; max-height:60px;" alt="@item.Title" />
+                                    }
+                                    else
+                                    {
+                                        <div class="bg-secondary text-center" style="width:80px; height:60px; line-height:60px;">
+                                            <i class="fas fa-image text-white"></i>
+                                        </div>
+                                    }
+                                </td>
+                                <td>
+                                    <strong>@item.Title</strong>
+                                    @if (!string.IsNullOrEmpty(item.Description))
+                                    {
+                                        <br />
+                                        <small class="text-muted">@(item.Description.Length > 80 ? item.Description.Substring(0, 80) + "..." : item.Description)</small>
+                                    }
+                                </td>
+                                <td>
+                                    @if (item.CategoryProduct != null)
+                                    {
+                                        <span class="badge badge-info">@item.CategoryProduct.Title</span>
+                                    }
+                                </td>
+                                <td class="text-center">
+                                    @{
+                                        var totalQty = item.TotalQuantity;
+                                    }
+                                    @if (totalQty > 0)
+                                    {
+                                        <span class="badge badge-success badge-lg" style="font-size:14px;">@totalQty</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge badge-warning badge-lg" style="font-size:14px;">0</span>
+                                    }
+                                    <br />
+                                    <small class="text-muted">@item.TbDetailProducts.Count biến thể</small>
+                                </td>
+                                <td class="text-right">
+                                    <strong class="text-danger">@item.Price.ToString("N0") đ</strong>
+                                    @if (item.PriceSale.HasValue && item.PriceSale > 0)
+                                    {
+                                        <br />
+                                        <small class="text-muted"><del>@item.PriceSale.Value.ToString("N0") đ</del></small>
+                                    }
+                                </td>
+                                <td class="text-center">
+                                    <!-- Trạng thái Active -->
+                                    <span id="status-badge-@item.Id" class="badge @(item.IsActive == true ? "badge-success" : "badge-secondary")">
+                                        @(item.IsActive == true ? "Hiển thị" : "Ẩn")
+                                    </span>
+                                    <br />
+
+                                    <!-- Badge Sale -->
+                                    <span id="sale-badge-@item.Id" class="badge @(item.IsSale ? "badge-danger" : "badge-light") mt-1" style="font-size: 11px;">
+                                        @(item.IsSale ? "🔥 SALE" : "Không sale")
+                                    </span>
+
+                                    <!-- Badge Home & Feature -->
+                                    <div class="mt-1">
+                                        @if (item.IsHome)
+                                        {
+                                            <span class="badge badge-primary" style="font-size: 10px;">
+                                                <i class="fas fa-home"></i> Home
+                                            </span>
+                                        }
+                                        @if (item.IsFeature)
+                                        {
+                                            <span class="badge badge-warning" style="font-size: 10px;">
+                                                <i class="fas fa-star"></i> Hot
+                                            </span>
+                                        }
+                                    </div>
+                                </td>
+                                <td>
+                                    <small>
+                                        <i class="far fa-calendar-alt"></i>
+                                        @item.CreateDate?.ToString("dd/MM/yyyy")<br />
+                                        <i class="far fa-clock"></i>
+                                        @item.CreateDate?.ToString("HH:mm")
+                                    </small>
+                                </td>
+                                <td class="text-center">
+                                    <!-- Hàng 1: Quản lý chi tiết & Sửa -->
+                                    <div class="btn-group btn-group-sm mb-1">
+                                        <a href="/admin/productdetail/index/@item.Id"
+                                           class="btn btn-primary"
+                                           title="Quản lý Size, Màu sắc, Số lượng, Ảnh">
+                                            <i class="fas fa-cogs"></i>
+                                        </a>
+                                        <a href="/admin/products/edit/@item.Id" class="btn btn-warning" title="Sửa thông tin">
+                                            <i class="fas fa-edit"></i>
+                                        </a>
+                                        <button class="btn btn-danger" onclick="deleteProduct(@item.Id)" title="Xóa">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                    <br />
+
+                                    <!-- Hàng 2: Toggle Active, Sale, Home, Feature -->
+                                    <div class="btn-group btn-group-sm">
+                                        <!-- Toggle Active -->
+                                        <button id="toggle-btn-@item.Id"
+                                                class="btn @(item.IsActive == true ? "btn-success" : "btn-secondary")"
+                                                onclick="toggleActive(@item.Id, @((item.IsActive == true).ToString().ToLower()))"
+                                                title="@(item.IsActive == true ? "Click để ẩn" : "Click để hiển thị")">
+                                            <i id="toggle-icon-@item.Id" class="fas @(item.IsActive == true ? "fa-eye" : "fa-eye-slash")"></i>
+                                        </button>
+
+                                        <!-- Toggle Sale -->
+                                        <button id="sale-btn-@item.Id"
+                                                class="btn @(item.IsSale ? "btn-danger" : "btn-outline-danger")"
+                                                onclick="toggleSale(@item.Id, @item.IsSale.ToString().ToLower())"
+                                                title="@(item.IsSale ? "Click để tắt sale" : "Click để bật sale")">
+                                            <i class="fas fa-percentage"></i>
+                                        </button>
+
+                                        <!-- Toggle Home -->
+                                        <button id="home-btn-@item.Id"
+                                                class="btn @(item.IsHome ? "btn-primary" : "btn-outline-primary")"
+                                                onclick="toggleHome(@item.Id, @item.IsHome.ToString().ToLower())"
+                                                title="@(item.IsHome ? "Đang hiện trang chủ" : "Click để hiện trang chủ")">
+                                            <i class="fas fa-home"></i>
+                                        </button>
+
+                                        <!-- Toggle Feature -->
+                                        <button id="feature-btn-@item.Id"
+                                                class="btn @(item.IsFeature ? "btn-warning" : "btn-outline-warning")"
+                                                onclick="toggleFeature(@item.Id, @item.IsFeature.ToString().ToLower())"
+                                                title="@(item.IsFeature ? "Đang nổi bật" : "Click để làm nổi bật")">
+                                            <i class="fas fa-star"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="10" class="text-center text-muted py-5">
+                                <i class="fas fa-box-open fa-3x mb-3"></i>
+                                <p>Chưa có sản phẩm nào. <a href="/admin/products/add">Thêm mới ngay!</a></p>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        @if (Model != null && Model.PageCount > 1)
+        {
+            <div class="card-footer clearfix">
+                <div class="float-left">
+                    <span class="text-muted">
+                        Hiển thị @Model.FirstItemOnPage - @Model.LastItemOnPage trong tổng số @Model.TotalItemCount sản phẩm
+                    </span>
+                </div>
+                <div class="float-right">
+                    @Html.PagedListPager(Model, page => Url.Action("Index", new { page }), new PagedListRenderOptions
+                    {
+                        DisplayLinkToFirstPage = PagedListDisplayMode.Always,
+                                DisplayLinkToLastPage = PagedListDisplayMode.Always,
+                                DisplayLinkToPreviousPage = PagedListDisplayMode.Always,
+                                DisplayLinkToNextPage = PagedListDisplayMode.Always,
+                                MaximumPageNumbersToDisplay = 5,
+                                LinkToFirstPageFormat = "<<",
+                                LinkToPreviousPageFormat = "<",
+                                LinkToNextPageFormat = ">",
+                                LinkToLastPageFormat = ">>",
+                                UlElementClasses = new[] { "pagination", "pagination-sm", "m-0" },
+                                LiElementClasses = new[] { "page-item" },
+                                PageClasses = new[] { "page-link" }
+                                })
+            </div>
+        </div>
+                }
+    </div>
+</section>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        $(document).ready(function() {
+            // ========== CHECKBOX SELECT ALL ==========
+            $('#SelectAll').on('click', function() {
+                var isChecked = $(this).prop('checked');
+                $('.cbkItem').prop('checked', isChecked);
+                updateSelectedCount();
+            });
+
+            $('body').on('change', '.cbkItem', function() {
+                updateSelectedCount();
+                if (!$(this).prop('checked')) {
+                    $('#SelectAll').prop('checked', false);
+                }
+                if ($('.cbkItem:checked').length === $('.cbkItem').length) {
+                    $('#SelectAll').prop('checked', true);
+                }
+            });
+
+            function updateSelectedCount() {
+                var count = $('.cbkItem:checked').length;
+                $('#selectedCount').text(count);
+                if (count > 0) {
+                    $('#btnDeleteAll').show();
+                } else {
+                    $('#btnDeleteAll').hide();
+                }
+            }
+
+            // ========== XÓA NHIỀU ==========
+            $('#btnDeleteAll').on('click', function() {
+                var selectedIds = [];
+                $('.cbkItem:checked').each(function() {
+                    selectedIds.push($(this).val());
+                });
+
+                if (selectedIds.length === 0) {
+                    Swal.fire({
+                        icon: 'warning',
+                        title: 'Chưa chọn!',
+                        text: 'Vui lòng chọn ít nhất 1 sản phẩm để xóa!'
+                    });
+                    return;
+                }
+
+                Swal.fire({
+                    title: 'Xác nhận xóa?',
+                    text: `Bạn có chắc muốn xóa ${selectedIds.length} sản phẩm đã chọn?`,
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#d33',
+                    cancelButtonColor: '#3085d6',
+                    confirmButtonText: '<i class="fas fa-trash"></i> Xóa tất cả',
+                    cancelButtonText: '<i class="fas fa-times"></i> Hủy'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        Swal.fire({
+                            title: 'Đang xóa...',
+                            allowOutsideClick: false,
+                            didOpen: () => {
+                                Swal.showLoading();
+                            }
+                        });
+
+                        var deletePromises = selectedIds.map(id => {
+                            return fetch('/admin/products/delete', {
+                                method: 'POST',
+                                headers: {
+                                    'Content-Type': 'application/x-www-form-urlencoded',
+                                },
+                                body: new URLSearchParams({
+                                    'id': id,
+                                    '__RequestVerificationToken': $('input[name="__RequestVerificationToken"]').val()
+                                })
+                            }).then(response => response.json());
+                        });
+
+                        Promise.all(deletePromises).then(results => {
+                            var successCount = results.filter(r => r.success).length;
+                            selectedIds.forEach(id => {
+                                $('#row-' + id).fadeOut(300, function() {
+                                    $(this).remove();
+                                });
+                            });
+
+                            Swal.fire({
+                                icon: 'success',
+                                title: 'Hoàn thành!',
+                                text: `Đã xóa ${successCount}/${selectedIds.length} sản phẩm!`,
+                                timer: 2000,
+                                showConfirmButton: false
+                            });
+
+                            $('#SelectAll').prop('checked', false);
+                            updateSelectedCount();
+                        }).catch(error => {
+                            console.error('Error:', error);
+                            Swal.fire({
+                                icon: 'error',
+                                title: 'Lỗi!',
+                                text: 'Có lỗi xảy ra khi xóa sản phẩm!'
+                            });
+                        });
+                    }
+                });
+            });
+        });
+
+        // ========== THÔNG BÁO ==========
+        @if (TempData["Success"] != null)
+        {
+                <text>
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Thành công!',
+                    text: '@TempData["Success"]',
+                    timer: 2000,
+                    showConfirmButton: false
+                });
+                </text>
+        }
+
+        @if (TempData["Error"] != null)
+        {
+                <text>
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Lỗi!',
+                    text: '@TempData["Error"]'
+                });
+                </text>
+        }
+
+        // ========== TOGGLE ACTIVE ==========
+        function toggleActive(id, currentStatus) {
+            const actionText = currentStatus ? 'ẩn sản phẩm này' : 'hiển thị sản phẩm này';
+
+            Swal.fire({
+                title: 'Xác nhận?',
+                text: `Bạn có chắc muốn ${actionText}?`,
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonColor: currentStatus ? '#6c757d' : '#28a745',
+                cancelButtonColor: '#3085d6',
+                confirmButtonText: `<i class="fas fa-check"></i> ${currentStatus ? 'Ẩn' : 'Hiển thị'}`,
+                cancelButtonText: '<i class="fas fa-times"></i> Hủy'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    fetch('/admin/products/toggleactive', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                        },
+                        body: new URLSearchParams({
+                            'id': id,
+                            '__RequestVerificationToken': $('input[name="__RequestVerificationToken"]').val()
+                        })
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            const btn = $('#toggle-btn-' + id);
+                            const icon = $('#toggle-icon-' + id);
+                            const badge = $('#status-badge-' + id);
+
+                            if (data.isActive) {
+                                btn.removeClass('btn-secondary').addClass('btn-success');
+                                btn.attr('title', 'Click để ẩn');
+                                icon.removeClass('fa-eye-slash').addClass('fa-eye');
+                                badge.removeClass('badge-secondary').addClass('badge-success').text('Hiển thị');
+                            } else {
+                                btn.removeClass('btn-success').addClass('btn-secondary');
+                                btn.attr('title', 'Click để hiển thị');
+                                icon.removeClass('fa-eye').addClass('fa-eye-slash');
+                                badge.removeClass('badge-success').addClass('badge-secondary').text('Ẩn');
+                            }
+
+                            btn.attr('onclick', `toggleActive(${id}, ${data.isActive})`);
+
+                            Swal.fire({
+                                icon: 'success',
+                                title: 'Thành công!',
+                                text: data.message,
+                                timer: 1500,
+                                showConfirmButton: false
+                            });
+                        }
+                    });
+                }
+            });
+        }
+
+        // ========== TOGGLE SALE ==========
+        function toggleSale(id, currentStatus) {
+            const actionText = currentStatus ? 'tắt sale' : 'bật sale';
+
+            Swal.fire({
+                title: 'Xác nhận?',
+                text: `Bạn có chắc muốn ${actionText} cho sản phẩm này?`,
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonColor: currentStatus ? '#6c757d' : '#dc3545',
+                cancelButtonColor: '#3085d6',
+                confirmButtonText: `<i class="fas fa-check"></i> ${currentStatus ? 'Tắt' : 'Bật'} Sale`,
+                cancelButtonText: '<i class="fas fa-times"></i> Hủy'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    fetch('/admin/products/togglesale', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                        },
+                        body: new URLSearchParams({
+                            'id': id,
+                            '__RequestVerificationToken': $('input[name="__RequestVerificationToken"]').val()
+                        })
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            const btn = $('#sale-btn-' + id);
+                            const badge = $('#sale-badge-' + id);
+
+                            if (data.isSale) {
+                                btn.removeClass('btn-outline-danger').addClass('btn-danger');
+                                btn.attr('title', 'Click để tắt sale');
+                                badge.removeClass('badge-light').addClass('badge-danger').text('🔥 SALE');
+                            } else {
+                                btn.removeClass('btn-danger').addClass('btn-outline-danger');
+                                btn.attr('title', 'Click để bật sale');
+                                badge.removeClass('badge-danger').addClass('badge-light').text('Không sale');
+                            }
+
+                            btn.attr('onclick', `toggleSale(${id}, ${data.isSale})`);
+
+                            Swal.fire({
+                                icon: 'success',
+                                title: 'Thành công!',
+                                text: data.message,
+                                timer: 1500,
+                                showConfirmButton: false
+                            });
+                        }
+                    });
+                }
+            });
+        }
+
+        // ========== TOGGLE HOME ==========
+        function toggleHome(id, currentStatus) {
+            const actionText = currentStatus ? 'ẩn khỏi trang chủ' : 'hiển thị trên trang chủ';
+
+            Swal.fire({
+                title: 'Xác nhận?',
+                text: `Bạn có chắc muốn ${actionText}?`,
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonColor: '#007bff',
+                cancelButtonColor: '#6c757d',
+                confirmButtonText: '<i class="fas fa-check"></i> Đồng ý',
+                cancelButtonText: '<i class="fas fa-times"></i> Hủy'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    fetch('/admin/products/togglehome', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                        },
+                        body: new URLSearchParams({
+                            'id': id,
+                            '__RequestVerificationToken': $('input[name="__RequestVerificationToken"]').val()
+                        })
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            const btn = $('#home-btn-' + id);
+
+                            if (data.isHome) {
+                                btn.removeClass('btn-outline-primary').addClass('btn-primary');
+                                btn.attr('title', 'Đang hiện trang chủ');
+                            } else {
+                                btn.removeClass('btn-primary').addClass('btn-outline-primary');
+                                btn.attr('title', 'Click để hiện trang chủ');
+                            }
+
+                            btn.attr('onclick', `toggleHome(${id}, ${data.isHome})`);
+
+                            Swal.fire({
+                                icon: 'success',
+                                title: 'Thành công!',
+                                text: data.message,
+                                timer: 1500,
+                                showConfirmButton: false
+                            });
+
+                            // Reload để cập nhật badge
+                            setTimeout(() => location.reload(), 1500);
+                        }
+                    });
+                }
+            });
+        }
+
+        // ========== TOGGLE FEATURE ==========
+        function toggleFeature(id, currentStatus) {
+            const actionText = currentStatus ? 'bỏ nổi bật' : 'làm nổi bật';
+
+            Swal.fire({
+                title: 'Xác nhận?',
+                text: `Bạn có chắc muốn ${actionText} sản phẩm này?`,
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonColor: '#ffc107',
+                cancelButtonColor: '#6c757d',
+                confirmButtonText: '<i class="fas fa-check"></i> Đồng ý',
+                cancelButtonText: '<i class="fas fa-times"></i> Hủy'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    fetch('/admin/products/togglefeature', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                        },
+                        body: new URLSearchParams({
+                            'id': id,
+                            '__RequestVerificationToken': $('input[name="__RequestVerificationToken"]').val()
+                        })
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            const btn = $('#feature-btn-' + id);
+
+                            if (data.isFeature) {
+                                btn.removeClass('btn-outline-warning').addClass('btn-warning');
+                                btn.attr('title', 'Đang nổi bật');
+                            } else {
+                                btn.removeClass('btn-warning').addClass('btn-outline-warning');
+                                btn.attr('title', 'Click để làm nổi bật');
+                            }
+
+                            btn.attr('onclick', `toggleFeature(${id}, ${data.isFeature})`);
+
+                            Swal.fire({
+                                icon: 'success',
+                                title: 'Thành công!',
+                                text: data.message,
+                                timer: 1500,
+                                showConfirmButton: false
+                            });
+
+                            // Reload để cập nhật badge
+                            setTimeout(() => location.reload(), 1500);
+                        }
+                    });
+                }
+            });
+        }
+
+        // ========== XÓA SẢN PHẨM ==========
+        function deleteProduct(id) {
+            Swal.fire({
+                title: 'Xác nhận xóa?',
+                text: "Bạn có chắc muốn xóa sản phẩm này? Hành động này không thể hoàn tác!",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#3085d6',
+                confirmButtonText: '<i class="fas fa-trash"></i> Xóa',
+                cancelButtonText: '<i class="fas fa-times"></i> Hủy'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    Swal.fire({
+                        title: 'Đang xóa...',
+                        allowOutsideClick: false,
+                        didOpen: () => {
+                            Swal.showLoading();
+                        }
+                    });
+
+                    fetch('/admin/products/delete', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                        },
+                        body: new URLSearchParams({
+                            'id': id,
+                            '__RequestVerificationToken': $('input[name="__RequestVerificationToken"]').val()
+                        })
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            $('#row-' + id).fadeOut(300, function() {
+                                $(this).remove();
+                            });
+
+                            Swal.fire({
+                                icon: 'success',
+                                title: 'Đã xóa!',
+                                text: data.message,
+                                timer: 1500,
+                                showConfirmButton: false
+                            });
+                        } else {
+                            Swal.fire({
+                                icon: 'error',
+                                title: 'Lỗi!',
+                                text: data.message
+                            });
+                        }
+                    });
+                }
+            });
+        }
+    </script>
+
+    @Html.AntiForgeryToken()
+}

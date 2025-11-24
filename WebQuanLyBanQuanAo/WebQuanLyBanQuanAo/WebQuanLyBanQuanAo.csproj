@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+	<PropertyGroup>
+		<TargetFramework>net6.0</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+	</PropertyGroup>
+
+	<ItemGroup>
+	  <Compile Remove="wwwroot\Content\ckfinder\**" />
+	  <Content Remove="wwwroot\Content\ckfinder\**" />
+	  <EmbeddedResource Remove="wwwroot\Content\ckfinder\**" />
+	  <None Remove="wwwroot\Content\ckfinder\**" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Humanizer" Version="2.14.1" />
+		<PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="6.0.29" />
+		<PackageReference Include="Microsoft.Build.Tasks.Core" Version="17.14.28" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore" Version="6.0.29" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="6.0.29" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="6.0.0">
+			<PrivateAssets>all</PrivateAssets>
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
+
+		<!-- ✅ THÊM DÒNG NÀY -->
+		<PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="6.0.18" />
+		<PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+		<PackageReference Include="X.PagedList.Mvc.Core" Version="10.5.9" />
+		
+		
+	</ItemGroup>
+
+	<ItemGroup>
+		<Folder Include="Areas\admin\Data\" />
+		<Folder Include="Areas\admin\Models\" />
+		<Folder Include="wwwroot\uploads\Categories\" />
+		<Folder Include="wwwroot\uploads\products\" />
+		<Folder Include="wwwroot\uploads\news\" />
+	</ItemGroup>
+
+</Project>

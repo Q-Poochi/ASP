@@ -1,0 +1,310 @@
+﻿@model List<WebQuanLyBanQuanAo.Models.EF.TbDetailProduct>
+@{
+    ViewData["Title"] = "Quản lý chi tiết sản phẩm";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+    var product = ViewBag.Product as WebQuanLyBanQuanAo.Models.EF.TbProduct;
+}
+
+@section naviheader {
+    <ul class="navbar-nav">
+        <li class="nav-item">
+            <a class="nav-link" data-widget="pushmenu" href="#" role="button"><i class="fas fa-bars"></i></a>
+        </li>
+        <li class="nav-item d-none d-sm-inline-block">
+            <a href="/admin" class="nav-link">Trang chủ</a>
+        </li>
+        <li class="nav-item d-none d-sm-inline-block">
+            <a href="/admin/products" class="nav-link">Sản phẩm</a>
+        </li>
+        <li class="nav-item d-none d-sm-inline-block">
+            <a href="#" class="nav-link active">Chi tiết sản phẩm</a>
+        </li>
+    </ul>
+}
+
+<section class="content">
+    <div class="card">
+        <div class="card-header bg-primary">
+            <h3 class="card-title">
+                <i class="fas fa-cogs"></i> Chi tiết sản phẩm: <strong>@product?.Title</strong>
+            </h3>
+            <div class="card-tools">
+                <a href="/admin/productdetail/add/@product.Id" class="btn btn-success btn-sm">
+                    <i class="fas fa-plus"></i> Thêm biến thể
+                </a>
+                <a href="/admin/products/index" class="btn btn-secondary btn-sm">
+                    <i class="fas fa-list"></i> Danh sách sản phẩm
+                </a>
+            </div>
+        </div>
+
+        <div class="card-body">
+            <!-- Thông tin tổng quan -->
+            <div class="row mb-3">
+                <div class="col-md-4">
+                    <div class="info-box bg-info">
+                        <span class="info-box-icon"><i class="fas fa-boxes"></i></span>
+                        <div class="info-box-content">
+                            <span class="info-box-text">Tổng số lượng</span>
+                            <span class="info-box-number">@ViewBag.TotalQuantity</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="info-box bg-success">
+                        <span class="info-box-icon"><i class="fas fa-layer-group"></i></span>
+                        <div class="info-box-content">
+                            <span class="info-box-text">Số biến thể</span>
+                            <span class="info-box-number">@ViewBag.TotalVariants</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="info-box bg-warning">
+                        <span class="info-box-icon"><i class="fas fa-tags"></i></span>
+                        <div class="info-box-content">
+                            <span class="info-box-text">Đang khuyến mãi</span>
+                            <span class="info-box-number">@Model.Count(x => x.IsOnSale)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bảng danh sách -->
+            <div class="table-responsive">
+                <table class="table table-striped table-hover table-bordered">
+                    <thead class="thead-dark">
+                        <tr>
+                            <th style="width: 50px">ID</th>
+                            <th style="width: 100px">Size</th>
+                            <th style="width: 150px">Màu sắc</th>
+                            <th style="width: 120px">SKU</th>
+                            <th style="width: 100px" class="text-center">Số lượng</th>
+                            <th style="width: 200px" class="text-right">Giá</th>
+                            <th style="width: 150px" class="text-center">Trạng thái</th>
+                            <th style="width: 150px" class="text-center">Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model != null && Model.Any())
+                        {
+                            @foreach (var item in Model)
+                            {
+                                <tr id="row-@item.Id">
+                                    <td>@item.Id</td>
+                                    <td>
+                                        <span class="badge badge-secondary badge-lg">@item.Size?.SizeName</span>
+                                    </td>
+                                    <td>
+                                        @if (item.Color != null)
+                                        {
+                                            <span class="badge badge-light" style="border: 2px solid #ddd;">
+                                                <span style="display:inline-block; width:20px; height:20px; background-color:@item.Color.ColorCode; border:1px solid #333; border-radius:3px; vertical-align:middle; margin-right:5px;"></span>
+                                                @item.Color.ColorName
+                                            </span>
+                                        }
+                                    </td>
+                                    <td>
+                                        <small class="text-muted">@item.SKU</small>
+                                    </td>
+                                    <td class="text-center">
+                                        @if (item.Quantity > 10)
+                                        {
+                                            <span class="badge badge-success badge-lg">@item.Quantity</span>
+                                        }
+                                        else if (item.Quantity > 0)
+                                        {
+                                            <span class="badge badge-warning badge-lg">@item.Quantity</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge badge-danger badge-lg">Hết hàng</span>
+                                        }
+                                    </td>
+                                    <td class="text-right">
+                                        @if (item.IsOnSale)
+                                        {
+                                            <!-- Đang khuyến mãi -->
+                                            <div>
+                                                <strong class="text-danger" style="font-size: 16px;">
+                                                    @item.SalePrice?.ToString("N0") đ
+                                                </strong>
+                                                <span class="badge badge-danger ml-1">
+                                                    -@item.DiscountPercent%
+                                                </span>
+                                            </div>
+                                            <div>
+                                                <small class="text-muted">
+                                                    <del>@item.PriceAdjustment?.ToString("N0") đ</del>
+                                                </small>
+                                            </div>
+                                            <div>
+                                                <small class="text-success">
+                                                    <i class="fas fa-piggy-bank"></i> Tiết kiệm: @item.SavedAmount.ToString("N0") đ
+                                                </small>
+                                            </div>
+                                        }
+                                        else if (item.SalePrice.HasValue)
+                                        {
+                                            <!-- Có thiết lập sale nhưng chưa đến giờ hoặc hết hạn -->
+                                            <div>
+                                                <strong class="text-dark">@item.PriceAdjustment?.ToString("N0") đ</strong>
+                                            </div>
+                                            <div>
+                                                <small class="text-warning">
+                                                    <i class="fas fa-clock"></i>
+                                                    @if (item.SaleStartDate > DateTime.Now)
+                                                    {
+                                                        <text>Sale từ @item.SaleStartDate?.ToString("dd/MM/yyyy")</text>
+                                                    }
+                                                    else if (item.SaleEndDate < DateTime.Now)
+                                                    {
+                                                        <text>Đã hết hạn sale</text>
+                                                    }
+                                                </small>
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            <!-- Giá thường -->
+                                            <strong class="text-dark">@item.PriceAdjustment?.ToString("N0") đ</strong>
+                                        }
+                                    </td>
+                                    <td class="text-center">
+                                        @if (item.IsOnSale)
+                                        {
+                                            <span class="badge badge-danger badge-lg">
+                                                <i class="fas fa-fire"></i> HOT SALE
+                                            </span>
+                                            <br>
+                                            @if (item.SaleEndDate.HasValue)
+                                            {
+                                                <small class="text-muted">
+                                                    Đến: @item.SaleEndDate?.ToString("dd/MM HH:mm")
+                                                </small>
+                                            }
+                                        }
+                                        else if (item.SalePrice.HasValue)
+                                        {
+                                            <span class="badge badge-warning">
+                                                <i class="fas fa-clock"></i> Chờ sale
+                                            </span>
+                                        }
+                                        else if (item.Quantity > 0)
+                                        {
+                                            <span class="badge badge-success">Sẵn sàng</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge badge-secondary">Hết hàng</span>
+                                        }
+                                    </td>
+                                    <td class="text-center">
+                                        <div class="btn-group btn-group-sm">
+                                            <a href="/admin/productdetail/edit/@product.Id/@item.Id" class="btn btn-warning" title="Sửa">
+                                                <i class="fas fa-edit"></i>
+                                            </a>
+                                            <button class="btn btn-danger" onclick="deleteVariant(@item.Id)" title="Xóa">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="8" class="text-center text-muted py-5">
+                                    <i class="fas fa-inbox fa-3x mb-3"></i>
+                                    <p>Chưa có biến thể nào. <a href="/admin/productdetail/add/@product.Id">Thêm ngay!</a></p>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        // ========== XÓA BIẾN THỂ ==========
+        function deleteVariant(id) {
+            Swal.fire({
+                title: 'Xác nhận xóa?',
+                text: "Bạn có chắc muốn xóa biến thể này?",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#3085d6',
+                confirmButtonText: '<i class="fas fa-trash"></i> Xóa',
+                cancelButtonText: '<i class="fas fa-times"></i> Hủy'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    fetch('/admin/productdetail/delete', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                        },
+                        body: new URLSearchParams({
+                            'id': id,
+                            '__RequestVerificationToken': $('input[name="__RequestVerificationToken"]').val()
+                        })
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            $('#row-' + id).fadeOut(300, function() {
+                                $(this).remove();
+                            });
+
+                            Swal.fire({
+                                icon: 'success',
+                                title: 'Đã xóa!',
+                                text: data.message,
+                                timer: 1500,
+                                showConfirmButton: false
+                            });
+                        } else {
+                            Swal.fire({
+                                icon: 'error',
+                                title: 'Lỗi!',
+                                text: data.message
+                            });
+                        }
+                    });
+                }
+            });
+        }
+
+        // ========== THÔNG BÁO ==========
+        @if (TempData["Success"] != null)
+        {
+                <text>
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Thành công!',
+                    html: '@Html.Raw(TempData["Success"])',
+                    timer: 3000,
+                    showConfirmButton: false
+                });
+                </text>
+        }
+
+        @if (TempData["Error"] != null)
+        {
+                <text>
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Lỗi!',
+                    text: '@TempData["Error"]'
+                });
+                </text>
+        }
+    </script>
+
+    @Html.AntiForgeryToken()
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "ContainingType": "WebQuanLyBanQuanAo.Areas.admin.Controllers.UploadController",
+    "Method": "DeleteProductImage",
+    "RelativePath": "admin/Upload/DeleteProductImage",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "imageUrl",
+        "Type": "System.String",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "WebQuanLyBanQuanAo.Areas.admin.Controllers.UploadController",
+    "Method": "Upload",
+    "RelativePath": "admin/Upload/Upload",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "file",
+        "Type": "Microsoft.AspNetCore.Http.IFormFile",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "WebQuanLyBanQuanAo.Areas.admin.Controllers.UploadController",
+    "Method": "UploadProduct",
+    "RelativePath": "admin/Upload/UploadProduct",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "file",
+        "Type": "Microsoft.AspNetCore.Http.IFormFile",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  }
+]

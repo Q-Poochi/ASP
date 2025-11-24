@@ -1,0 +1,292 @@
+﻿@model WebQuanLyBanQuanAo.Models.EF.TbProduct
+@{
+    ViewData["Title"] = "Chỉnh sửa sản phẩm";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+@section naviheader {
+    <ul class="navbar-nav">
+        <li class="nav-item">
+            <a class="nav-link" data-widget="pushmenu" href="#" role="button"><i class="fas fa-bars"></i></a>
+        </li>
+        <li class="nav-item d-none d-sm-inline-block">
+            <a href="/admin" class="nav-link">Trang chủ</a>
+        </li>
+        <li class="nav-item d-none d-sm-inline-block">
+            <a href="/admin/products" class="nav-link">Sản phẩm</a>
+        </li>
+        <li class="nav-item d-none d-sm-inline-block">
+            <a href="#" class="nav-link">Chỉnh sửa</a>
+        </li>
+    </ul>
+}
+
+<section class="content">
+    <div class="card">
+        <div class="card-header bg-warning">
+            <h3 class="card-title"><i class="fas fa-edit"></i> Chỉnh sửa sản phẩm</h3>
+        </div>
+        <div class="card-body">
+
+            @using (Html.BeginForm("Edit", "Products", FormMethod.Post, new { area = "admin", enctype = "multipart/form-data" }))
+            {
+                @Html.AntiForgeryToken()
+                @Html.HiddenFor(m => m.Id)
+
+                @if (!ViewData.ModelState.IsValid)
+                {
+                    <div class="alert alert-danger">
+                        <h5><i class="icon fas fa-ban"></i> Lỗi!</h5>
+                        @Html.ValidationSummary(false)
+                    </div>
+                }
+
+                <!-- Tabs Navigation -->
+                <ul class="nav nav-tabs" id="productTabs" role="tablist">
+                    <li class="nav-item">
+                        <a class="nav-link active" id="info-tab" data-toggle="tab" href="#info" role="tab">
+                            <i class="fas fa-info-circle"></i> Thông tin chung
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" id="seo-tab" data-toggle="tab" href="#seo" role="tab">
+                            <i class="fas fa-search"></i> SEO
+                        </a>
+                    </li>
+                </ul>
+
+                <div class="tab-content mt-3" id="productTabsContent">
+                    <!-- Tab 1: Thông tin chung -->
+                    <div class="tab-pane fade show active" id="info" role="tabpanel">
+                        <div class="row">
+                            <!-- Cột trái -->
+                            <div class="col-md-8">
+                                <!-- Tên sản phẩm -->
+                                <div class="form-group">
+                                    <label>Tên sản phẩm <span class="text-danger">*</span></label>
+                                    @Html.TextBoxFor(x => x.Title, new { @class = "form-control", placeholder = "Tên sản phẩm", @onkeyup = "updateAlias()" })
+                                    @Html.ValidationMessageFor(x => x.Title, "", new { @class = "text-danger" })
+                                    @Html.HiddenFor(x => x.Alias)
+                                </div>
+
+                                <!-- Mã sản phẩm -->
+                                <div class="form-group">
+                                    <label>Mã sản phẩm (SKU)</label>
+                                    @Html.TextBoxFor(x => x.ProductCode, new { @class = "form-control", @readonly = "readonly" })
+                                    <small class="text-muted">Mã sản phẩm không thể thay đổi sau khi tạo</small>
+                                </div>
+
+                                <!-- Danh mục -->
+                                <div class="form-group">
+                                    <label>Danh mục sản phẩm <span class="text-danger">*</span></label>
+                                    @Html.DropDownListFor(x => x.CategoryProductId,
+                                    (SelectList)ViewBag.CategoryList,
+                                                                "-- Chọn danh mục --",
+                                                                new { @class = "form-control" })
+                                @Html.ValidationMessageFor(x => x.CategoryProductId, "", new { @class = "text-danger" })
+                            </div>
+
+                            <!-- Mô tả ngắn -->
+                            <div class="form-group">
+                                <label>Mô tả ngắn</label>
+                                @Html.TextAreaFor(x => x.Description, new { @class = "form-control", rows = "3", placeholder = "Mô tả ngắn về sản phẩm..." })
+                            </div>
+
+                            <!-- Chi tiết -->
+                            <div class="form-group">
+                                <label>Mô tả chi tiết</label>
+                                @Html.TextAreaFor(x => x.Detail, new { @class = "form-control", id = "txtDetail" })
+                            </div>
+                        </div>
+
+                        <!-- Cột phải -->
+                        <div class="col-md-4">
+                            <!-- Ảnh đại diện -->
+                            <div class="form-group">
+                                <label>Ảnh sản phẩm</label>
+                                <div class="input-group">
+                                    <input type="file" id="imageUpload" class="form-control" accept="image/*" />
+                                    <div class="input-group-append">
+                                        <button type="button" id="btnUpload" class="btn btn-primary">
+                                            <i class="fas fa-upload"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                @Html.HiddenFor(x => x.Image, new { id = "txtImage" })
+                                <div id="imagePreview" style="margin-top:10px;">
+                                    @if (!string.IsNullOrEmpty(Model.Image))
+                                        {
+                                            <img src="@Model.Image" class="img-thumbnail" style="max-width:100%; max-height:200px;" />
+                                        }
+                                    </div>
+                                </div>
+
+                                <!-- Link quản lý biến thể -->
+                                <div class="alert alert-primary">
+                                    <strong><i class="fas fa-cogs"></i> Quản lý biến thể:</strong>
+                                    <p class="mb-2 mt-2">Để chỉnh sửa Size, Màu, Giá, Số lượng, Ảnh theo màu:</p>
+                                    <a href="/admin/productdetail/index/@Model.Id" class="btn btn-primary btn-block">
+                                        <i class="fas fa-cogs"></i> Quản lý chi tiết sản phẩm
+                                    </a>
+                                </div>
+
+                                <!-- Trạng thái -->
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h3 class="card-title">Trạng thái</h3>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="custom-control custom-switch mb-2">
+                                            @Html.CheckBoxFor(x => x.IsActive, new { @class = "custom-control-input", @id = "isActiveSwitch" })
+                                            <label class="custom-control-label" for="isActiveSwitch">Hiển thị</label>
+                                        </div>
+
+                                        <div class="custom-control custom-switch mb-2">
+                                            @Html.CheckBoxFor(x => x.IsHome, new { @class = "custom-control-input", @id = "isHomeSwitch" })
+                                            <label class="custom-control-label" for="isHomeSwitch">Trang chủ</label>
+                                        </div>
+
+                                        <div class="custom-control custom-switch mb-2">
+                                            @Html.CheckBoxFor(x => x.IsFeature, new { @class = "custom-control-input", @id = "isFeatureSwitch" })
+                                            <label class="custom-control-label" for="isFeatureSwitch">Nổi bật</label>
+                                        </div>
+
+                                        <div class="custom-control custom-switch">
+                                            @Html.CheckBoxFor(x => x.IsSale, new { @class = "custom-control-input", @id = "isSaleSwitch" })
+                                            <label class="custom-control-label" for="isSaleSwitch">Giảm giá</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tab 2: SEO -->
+                    <div class="tab-pane fade" id="seo" role="tabpanel">
+                        <div class="form-group">
+                            <label>SEO Title</label>
+                            @Html.TextBoxFor(x => x.SeoTitle, new { @class = "form-control", maxlength = "250" })
+                            <small class="form-text text-muted">Tiêu đề hiển thị trên Google Search</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label>SEO Description</label>
+                            @Html.TextAreaFor(x => x.SeoDescription, new { @class = "form-control", rows = "3", maxlength = "400" })
+                            <small class="form-text text-muted">Mô tả ngắn gọn hiển thị trên kết quả tìm kiếm</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label>SEO Keywords</label>
+                            @Html.TextBoxFor(x => x.SeoKeyword, new { @class = "form-control", maxlength = "400" })
+                            <small class="form-text text-muted">Các từ khóa liên quan, phân cách bằng dấu phẩy</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Nút hành động -->
+                <div class="form-group mt-4">
+                    <button type="submit" class="btn btn-success btn-lg">
+                        <i class="fas fa-save"></i> Lưu thay đổi
+                    </button>
+
+                    <a href="/admin/productdetail/index/@Model.Id" class="btn btn-primary btn-lg">
+                        <i class="fas fa-cogs"></i> Quản lý biến thể
+                    </a>
+
+                    <a href="/admin/products/index" class="btn btn-secondary btn-lg">
+                        <i class="fas fa-arrow-left"></i> Quay lại
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script src="https://cdn.tiny.cloud/1/9nonl6wtq2qitmkyy40927xzkp8qj766jfpcfdzq6g20tldx/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>
+    <script>
+        // Tự động tạo Alias
+        function updateAlias() {
+            var title = $("#Title").val();
+            var alias = title.toLowerCase()
+                .replace(/[áàảãạâấầẩẫậăắằẳẵặ]/g, 'a')
+                .replace(/[éèẻẽẹêếềểễệ]/g, 'e')
+                .replace(/[íìỉĩị]/g, 'i')
+                .replace(/[óòỏõọôốồổỗộơớờởỡợ]/g, 'o')
+                .replace(/[úùủũụưứừửữự]/g, 'u')
+                .replace(/[ýỳỷỹỵ]/g, 'y')
+                .replace(/đ/g, 'd')
+                .replace(/[^a-z0-9\s-]/g, '')
+                .replace(/\s+/g, '-')
+                .replace(/-+/g, '-')
+                .replace(/^-|-$/g, '');
+            $("#Alias").val(alias);
+        }
+
+        // TinyMCE
+        tinymce.init({
+            selector: '#txtDetail',
+            height: 500,
+            plugins: 'image link media table code lists advlist autolink charmap preview anchor searchreplace visualblocks fullscreen insertdatetime',
+            toolbar: 'undo redo | formatselect | bold italic underline strikethrough | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | link image media | code preview fullscreen',
+            menubar: false,
+            automatic_uploads: true,
+            images_upload_url: '/admin/upload/upload',
+            file_picker_types: 'image',
+            content_style: 'body { font-family: Arial, sans-serif; font-size: 14px; }'
+        });
+
+        // Upload ảnh
+        $('#btnUpload').on('click', async function () {
+            const file = $('#imageUpload')[0].files[0];
+            if (!file) {
+                alert("Vui lòng chọn ảnh trước!");
+                return;
+            }
+
+            const validImageTypes = ["image/jpeg", "image/png", "image/gif", "image/webp"];
+            if (!validImageTypes.includes(file.type)) {
+                alert("Chỉ cho phép: JPG, PNG, GIF, WEBP!");
+                return;
+            }
+
+            if (file.size > 5 * 1024 * 1024) {
+                alert("Kích thước ảnh không được vượt quá 5MB!");
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('file', file);
+
+            $('#imagePreview').html('<div class="text-info"><i class="fas fa-spinner fa-spin"></i> Đang upload...</div>');
+            $('#btnUpload').prop('disabled', true);
+
+            try {
+                const res = await fetch('/admin/upload/upload', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (!res.ok) throw new Error('Upload failed');
+
+                const data = await res.json();
+
+                if (data.location) {
+                    $('#txtImage').val(data.location);
+                    $('#imagePreview').html(
+                        '<div class="alert alert-success"><i class="fas fa-check"></i> Upload thành công!</div>' +
+                        '<img src="' + data.location + '" class="img-thumbnail" style="max-width:100%; max-height:200px;">'
+                    );
+                } else {
+                    throw new Error('No location returned');
+                }
+            } catch (error) {
+                console.error('Upload error:', error);
+                alert("Upload lỗi! Vui lòng thử lại.");
+                $('#imagePreview').html('<div class="alert alert-danger"><i class="fas fa-times"></i> Upload thất bại!</div>');
+            } finally {
+                $('#btnUpload').prop('disabled', false);
+            }
+        });
+    </script>
+}

@@ -1,0 +1,119 @@
+﻿@model WebQuanLyBanQuanAo.Models.ViewModels.MenuArrivalsViewModel
+
+@if (Model != null && Model.Products.Any())
+{
+    <div class="row">
+        <div class="col text-center">
+            <div class="section_title new_arrivals_title">
+                <h2>New Arrivals</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="row align-items-center">
+        <div class="col text-center">
+            <div class="new_arrivals_sorting">
+                <ul class="arrivals_grid_sorting clearfix button-group filters-button-group">
+                    <li class="grid_sorting_button button d-flex flex-column justify-content-center align-items-center active is-checked" data-filter="*">all</li>
+                    @foreach (var category in Model.Categories)
+                    {
+                        <li class="grid_sorting_button button d-flex flex-column justify-content-center align-items-center"
+                            data-filter=".@category.Alias">
+                            @category.Title
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col">
+            <div class="product-grid" data-isotope='{ "itemSelector": ".product-item", "layoutMode": "fitRows" }'>
+
+                @foreach (var item in Model.Products)
+                {
+                    <!-- Product Item -->
+                    <div class="product-item @item.CategoryAlias">
+                        <div class="product @(item.HasActiveSale ? "discount" : "") product_filter">
+                            <div class="product_image">
+                                <img src="@item.GetImageUrl()" alt="@item.Title" />
+                            </div>
+
+                            @if (item.TotalQuantity > 0)
+                            {
+                                <div class="favorite @(item.IsFeature ? "favorite_left" : "")"></div>
+                            }
+
+                            @* Badge hiển thị *@
+                            @if (item.HasActiveSale && item.GetSaveAmount() > 0)
+                            {
+                                <div class="product_bubble product_bubble_right product_bubble_red d-flex flex-column align-items-center">
+                                    <span>-@item.GetSaveAmount().ToString("N0")đ</span>
+                                </div>
+                            }
+                            else if (item.IsNew())
+                            {
+                                <div class="product_bubble product_bubble_left product_bubble_green d-flex flex-column align-items-center">
+                                    <span>new</span>
+                                </div>
+                            }
+                            else if (item.IsSale && !item.HasActiveSale)
+                            {
+                                <div class="product_bubble product_bubble_right product_bubble_red d-flex flex-column align-items-center">
+                                    <span>sale</span>
+                                </div>
+                            }
+
+                            <div class="product_info">
+                                <h6 class="product_name">
+                                    @* Link tới Product/Detail *@
+                                    <a href="/Product/Detail/@(item.Alias)-@item.Id">@item.Title</a>
+                                </h6>
+
+                                <div class="product_price">
+                                    @if (item.HasActiveSale)
+                                    {
+                                        @:@item.MinPrice.ToString("N0")đ
+                                        <span>@item.OriginalPrice.ToString("N0")đ</span>
+                                    }
+                                    else if (item.MinPrice != item.MaxPrice)
+                                    {
+                                        @:@item.MinPrice.ToString("N0")đ - @item.MaxPrice.ToString("N0")đ
+                                    }
+                                    else
+                                    {
+                                        @:@item.MinPrice.ToString("N0")đ
+                                    }
+                                </div>
+                            </div>
+                        </div>
+
+                        @if (item.TotalQuantity > 0)
+                        {
+                            <div class="red_button add_to_cart_button">
+                                @* SỬA LINK: Dùng DetailController *@
+                                <a href="/Detail/Index/@(item.Alias)-@item.Id">xem chi tiết</a>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="red_button add_to_cart_button disabled-button">
+                                <a href="javascript:void(0);">hết hàng</a>
+                            </div>
+                        }
+                    </div>
+                }
+
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <div class="row">
+        <div class="col text-center py-5">
+            <p class="text-muted">Chưa có sản phẩm nào</p>
+        </div>
+    </div>
+}

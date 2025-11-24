@@ -1,0 +1,537 @@
+﻿@model WebQuanLyBanQuanAo.Models.EF.TbDetailProduct
+@{
+    ViewData["Title"] = "Chỉnh sửa biến thể";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+    var product = ViewBag.Product as WebQuanLyBanQuanAo.Models.EF.TbProduct;
+    var existingImages = Model.ProductImages?.OrderBy(x => x.SortOrder).ToList() ?? new List<WebQuanLyBanQuanAo.Models.EF.TbProductImage>();
+}
+
+@section naviheader {
+    <ul class="navbar-nav">
+        <li class="nav-item">
+            <a class="nav-link" data-widget="pushmenu" href="#" role="button"><i class="fas fa-bars"></i></a>
+        </li>
+        <li class="nav-item d-none d-sm-inline-block">
+            <a href="/admin" class="nav-link">Trang chủ</a>
+        </li>
+        <li class="nav-item d-none d-sm-inline-block">
+            <a href="/admin/products" class="nav-link">Sản phẩm</a>
+        </li>
+        <li class="nav-item d-none d-sm-inline-block">
+            <a href="/admin/productdetail/index/@Model.ProductID" class="nav-link">Chi tiết</a>
+        </li>
+        <li class="nav-item d-none d-sm-inline-block">
+            <a href="#" class="nav-link">Chỉnh sửa</a>
+        </li>
+    </ul>
+}
+
+<section class="content">
+    <div class="card">
+        <div class="card-header bg-warning">
+            <h3 class="card-title">
+                <i class="fas fa-edit"></i> Chỉnh sửa biến thể: <strong>@product?.Title</strong>
+                <span class="badge badge-secondary ml-2">@Model.Size?.SizeName</span>
+                <span class="badge badge-light ml-1" style="border: 2px solid @Model.Color?.ColorCode;">
+                    <span style="display:inline-block; width:15px; height:15px; background:@Model.Color?.ColorCode; border-radius:3px; margin-right:5px;"></span>
+                    @Model.Color?.ColorName
+                </span>
+            </h3>
+        </div>
+        <div class="card-body">
+            <form id="formEdit">
+                @Html.AntiForgeryToken()
+                @Html.HiddenFor(m => m.Id)
+
+                <div class="row">
+                    <!-- ========== CỘT TRÁI: THÔNG TIN CƠ BẢN ========== -->
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header bg-info">
+                                <h3 class="card-title"><i class="fas fa-info-circle"></i> Thông tin biến thể</h3>
+                            </div>
+                            <div class="card-body">
+                                <!-- Size -->
+                                <div class="form-group">
+                                    <label>Size <span class="text-danger">*</span></label>
+                                    <select name="sizeId" class="form-control" required>
+                                        <option value="">-- Chọn size --</option>
+                                        @foreach (var size in ViewBag.AllSizes)
+                                        {
+                                            <option value="@size.SizeID" @(size.SizeID == Model.SizeID ? "selected" : "")>
+                                                @size.SizeName
+                                            </option>
+                                        }
+                                    </select>
+                                </div>
+
+                                <!-- Color -->
+                                <div class="form-group">
+                                    <label>Màu sắc <span class="text-danger">*</span></label>
+                                    <select name="colorId" id="colorSelect" class="form-control" required>
+                                        <option value="">-- Chọn màu --</option>
+                                        @foreach (var color in ViewBag.AllColors)
+                                        {
+                                            <option value="@color.ColorID" @(color.ColorID == Model.ColorID ? "selected" : "")>
+                                                @color.ColorName
+                                            </option>
+                                        }
+                                    </select>
+                                    <small class="text-muted">Ảnh sản phẩm nên khớp với màu này</small>
+                                </div>
+
+                                <!-- SKU -->
+                                <div class="form-group">
+                                    <label>SKU</label>
+                                    <input type="text" name="sku" class="form-control" value="@Model.SKU" readonly />
+                                </div>
+
+                                <!-- Số lượng -->
+                                <div class="form-group">
+                                    <label>Số lượng tồn kho <span class="text-danger">*</span></label>
+                                    <input type="number" name="quantity" class="form-control" min="0" value="@Model.Quantity" required />
+                                </div>
+
+                                <!-- Giá gốc -->
+                                <div class="form-group">
+                                    <label>Giá bán <span class="text-danger">*</span></label>
+                                    <div class="input-group">
+                                        <input type="number" name="priceAdjustment" id="priceAdjustment" class="form-control" min="0" step="1000" value="@Model.PriceAdjustment" required />
+                                        <div class="input-group-append">
+                                            <span class="input-group-text">đ</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ========== KHUYẾN MÃI ========== -->
+                        <div class="card">
+                            <div class="card-header bg-danger">
+                                <h3 class="card-title"><i class="fas fa-tags"></i> Khuyến mãi</h3>
+                                <div class="card-tools">
+                                    <div class="custom-control custom-switch">
+                                        <input type="checkbox" class="custom-control-input" id="enableSale" @(Model.SalePrice.HasValue ? "checked" : "") />
+                                        <label class="custom-control-label text-white" for="enableSale">Bật khuyến mãi</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-body" id="saleSection" style="@(Model.SalePrice.HasValue ? "" : "display:none;")">
+                                <!-- Phần trăm giảm -->
+                                <div class="form-group">
+                                    <label>Giảm giá (%)</label>
+                                    <div class="input-group">
+                                        <input type="number" id="discountPercent" class="form-control" min="0" max="100" value="@Model.DiscountPercent" placeholder="VD: 20" />
+                                        <div class="input-group-append">
+                                            <button type="button" class="btn btn-primary" onclick="calculateSalePrice()">
+                                                <i class="fas fa-calculator"></i> Tính
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Giá sau giảm -->
+                                <div class="form-group">
+                                    <label>Giá sau giảm <span class="text-danger">*</span></label>
+                                    <div class="input-group">
+                                        <input type="number" name="salePrice" id="salePrice" class="form-control" min="0" step="1000" value="@Model.SalePrice" />
+                                        <div class="input-group-append">
+                                            <span class="input-group-text">đ</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Preview tiết kiệm -->
+                                <div id="savePreview" class="alert alert-success" style="display:none;">
+                                    <strong><i class="fas fa-piggy-bank"></i> Tiết kiệm:</strong>
+                                    <span id="savedAmount" class="badge badge-success badge-lg">0 đ</span>
+                                    (<span id="savedPercent">0</span>%)
+                                </div>
+
+                                <hr>
+
+                                <!-- Thời gian khuyến mãi -->
+                                <div class="form-group">
+                                    <label>Ngày bắt đầu</label>
+                                    <input type="datetime-local" name="saleStartDate" id="saleStartDate" class="form-control"
+                                           value="@(Model.SaleStartDate?.ToString("yyyy-MM-ddTHH:mm"))" />
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Ngày kết thúc</label>
+                                    <input type="datetime-local" name="saleEndDate" id="saleEndDate" class="form-control"
+                                           value="@(Model.SaleEndDate?.ToString("yyyy-MM-ddTHH:mm"))" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== CỘT PHẢI: ẢNH BIẾN THỂ ========== -->
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header bg-primary">
+                                <h3 class="card-title">
+                                    <i class="fas fa-images"></i> Ảnh biến thể
+                                    <span class="badge badge-light ml-2">Màu: @Model.Color?.ColorName</span>
+                                </h3>
+                            </div>
+                            <div class="card-body">
+                                <!-- Upload ảnh -->
+                                <div class="form-group">
+                                    <label>Upload ảnh cho biến thể này</label>
+                                    <input type="file" id="variantImageUpload" class="form-control" accept="image/*" multiple />
+                                    <button type="button" id="btnUploadVariantImages" class="btn btn-primary btn-block mt-2">
+                                        <i class="fas fa-upload"></i> Upload ảnh
+                                    </button>
+                                    <small class="text-muted">
+                                        <i class="fas fa-info-circle"></i> Ảnh nên thể hiện đúng màu sắc của biến thể
+                                    </small>
+                                </div>
+
+                                <!-- Danh sách ảnh hiện có -->
+                                <div id="existingImages" class="row">
+                                    @if (existingImages.Any())
+                                    {
+                                        @foreach (var img in existingImages)
+                                        {
+                                            <div class="col-md-6 mb-3" id="existing-img-@img.Id">
+                                                <div class="card">
+                                                    <img src="@img.Image" class="card-img-top" style="height:150px; object-fit:cover;" />
+                                                    <div class="card-body p-2">
+                                                        <div class="custom-control custom-checkbox mb-2">
+                                                            <input type="checkbox" class="custom-control-input" id="default-@img.Id"
+                                                                   @(img.IsDefault ? "checked" : "")
+                                                                   onchange="setDefaultImage(@img.Id)" />
+                                                            <label class="custom-control-label" for="default-@img.Id">Ảnh mặc định</label>
+                                                        </div>
+                                                        <button type="button" class="btn btn-danger btn-sm btn-block" onclick="deleteImage(@img.Id)">
+                                                            <i class="fas fa-trash"></i> Xóa
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <div class="col-12">
+                                            <div class="alert alert-warning">
+                                                <i class="fas fa-exclamation-triangle"></i> Chưa có ảnh nào cho biến thể này
+                                            </div>
+                                        </div>
+                                    }
+                                </div>
+
+                                <!-- Preview ảnh mới upload -->
+                                <div id="newImagesPreview" class="row"></div>
+
+                                <!-- Hidden inputs cho ảnh mới -->
+                                <div id="newImageInputs"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ========== NÚT HÀNH ĐỘNG ========== -->
+                <div class="form-group mt-4">
+                    <button type="submit" class="btn btn-success btn-lg">
+                        <i class="fas fa-save"></i> Lưu thay đổi
+                    </button>
+
+                    <a href="/admin/productdetail/index/@Model.ProductID" class="btn btn-secondary btn-lg">
+                        <i class="fas fa-arrow-left"></i> Quay lại
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        var newUploadedImages = [];
+        var deletedImageIds = [];
+
+        $(document).ready(function() {
+            // ========== BẬT/TẮT KHUYẾN MÃI ==========
+            $('#enableSale').on('change', function() {
+                if ($(this).is(':checked')) {
+                    $('#saleSection').slideDown();
+                } else {
+                    $('#saleSection').slideUp();
+                    $('#salePrice').val('');
+                    $('#discountPercent').val('');
+                    $('#saleStartDate').val('');
+                    $('#saleEndDate').val('');
+                }
+            });
+
+            $('#discountPercent').on('input', function() {
+                const percent = parseFloat($(this).val());
+                if (percent >= 0 && percent <= 100) {
+                    calculateSalePrice();
+                }
+            });
+
+            $('#salePrice').on('input', function() {
+                updateSavePreview();
+            });
+
+            $('#priceAdjustment').on('input', function() {
+                updateSavePreview();
+            });
+
+            if ($('#salePrice').val()) {
+                updateSavePreview();
+            }
+        });
+
+        // ========== TÍNH GIÁ SALE ==========
+        function calculateSalePrice() {
+            const originalPrice = parseFloat($('#priceAdjustment').val()) || 0;
+            const discountPercent = parseFloat($('#discountPercent').val()) || 0;
+
+            if (originalPrice <= 0) {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Chưa có giá gốc!',
+                    text: 'Vui lòng nhập giá bán trước'
+                });
+                return;
+            }
+
+            const salePrice = originalPrice - (originalPrice * discountPercent / 100);
+            $('#salePrice').val(Math.round(salePrice / 1000) * 1000);
+            updateSavePreview();
+        }
+
+        function updateSavePreview() {
+            const originalPrice = parseFloat($('#priceAdjustment').val()) || 0;
+            const salePrice = parseFloat($('#salePrice').val()) || 0;
+
+            if (originalPrice > 0 && salePrice > 0 && salePrice < originalPrice) {
+                const saved = originalPrice - salePrice;
+                const percent = ((saved / originalPrice) * 100).toFixed(1);
+
+                $('#savedAmount').text(saved.toLocaleString('vi-VN') + ' đ');
+                $('#savedPercent').text(percent);
+                $('#savePreview').fadeIn();
+                $('#discountPercent').val(Math.round(percent));
+            } else {
+                $('#savePreview').fadeOut();
+            }
+        }
+
+        // ========== UPLOAD ẢNH BIẾN THỂ ==========
+        $('#btnUploadVariantImages').on('click', async function() {
+            const files = $('#variantImageUpload')[0].files;
+            if (files.length === 0) {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Chưa chọn ảnh!',
+                    text: 'Vui lòng chọn ít nhất 1 ảnh'
+                });
+                return;
+            }
+
+            $(this).prop('disabled', true).html('<i class="fas fa-spinner fa-spin"></i> Đang upload...');
+
+            for (let i = 0; i < files.length; i++) {
+                const file = files[i];
+                const formData = new FormData();
+                formData.append('file', file);
+
+                try {
+                    const res = await fetch('/admin/upload/upload', {
+                        method: 'POST',
+                        body: formData
+                    });
+
+                    const data = await res.json();
+                    if (data.location) {
+                        newUploadedImages.push(data.location);
+                        addNewImagePreview(data.location, newUploadedImages.length - 1);
+                    }
+                } catch (error) {
+                    console.error('Upload error:', error);
+                }
+            }
+
+            $(this).prop('disabled', false).html('<i class="fas fa-upload"></i> Upload ảnh');
+
+            Swal.fire({
+                icon: 'success',
+                title: 'Thành công!',
+                text: `Đã upload ${newUploadedImages.length} ảnh mới`,
+                timer: 2000,
+                showConfirmButton: false
+            });
+        });
+
+        function addNewImagePreview(url, index) {
+            const preview = `
+                <div class="col-md-6 mb-3" id="new-img-${index}">
+                    <div class="card border-success">
+                        <div class="card-header bg-success text-white p-1 text-center">
+                            <small><i class="fas fa-star"></i> Mới</small>
+                        </div>
+                        <img src="${url}" class="card-img-top" style="height:150px; object-fit:cover;" />
+                        <div class="card-body p-2 text-center">
+                            <button type="button" class="btn btn-danger btn-sm" onclick="removeNewImage(${index})">
+                                <i class="fas fa-trash"></i> Xóa
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            $('#newImagesPreview').append(preview);
+            $('#newImageInputs').append(`<input type="hidden" name="newImages" value="${url}" id="new-input-${index}" />`);
+        }
+
+        function removeNewImage(index) {
+            $(`#new-img-${index}`).remove();
+            $(`#new-input-${index}`).remove();
+            newUploadedImages.splice(index, 1);
+        }
+
+        // ========== XÓA ẢNH CŨ ==========
+        function deleteImage(imageId) {
+            Swal.fire({
+                title: 'Xác nhận xóa?',
+                text: "Ảnh sẽ bị xóa vĩnh viễn!",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#3085d6',
+                confirmButtonText: 'Xóa',
+                cancelButtonText: 'Hủy'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    deletedImageIds.push(imageId);
+                    $(`#existing-img-${imageId}`).fadeOut(300, function() {
+                        $(this).remove();
+                    });
+                }
+            });
+        }
+
+        // ========== ĐẶT ẢNH MẶC ĐỊNH ==========
+        function setDefaultImage(imageId) {
+            // Uncheck tất cả các checkbox khác
+            $('input[id^="default-"]').not(`#default-${imageId}`).prop('checked', false);
+        }
+
+        // ========== SUBMIT FORM ==========
+        $('#formEdit').on('submit', function(e) {
+            e.preventDefault;
+
+            // Validate
+            if ($('#enableSale').is(':checked')) {
+                const originalPrice = parseFloat($('#priceAdjustment').val()) || 0;
+                const salePrice = parseFloat($('#salePrice').val()) || 0;
+
+                if (!salePrice) {
+                    Swal.fire({
+                        icon: 'warning',
+                        title: 'Thiếu thông tin!',
+                        text: 'Vui lòng nhập giá sau giảm'
+                    });
+                    return false;
+                }
+
+                if (salePrice >= originalPrice) {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Giá không hợp lệ!',
+                        text: 'Giá sale phải nhỏ hơn giá gốc'
+                    });
+                    return false;
+                }
+            } else {
+                $('input[name="salePrice"]').val('');
+                $('input[name="saleStartDate"]').val('');
+                $('input[name="saleEndDate"]').val('');
+            }
+
+            Swal.fire({
+                title: 'Đang lưu...',
+                allowOutsideClick: false,
+                didOpen: () => {
+                    Swal.showLoading();
+                }
+            });
+
+            // Thu thập dữ liệu
+            const formData = new URLSearchParams({
+                id: $('input[name="Id"]').val(),
+                sizeId: $('select[name="sizeId"]').val(),
+                colorId: $('select[name="colorId"]').val(),
+                quantity: $('input[name="quantity"]').val(),
+                priceAdjustment: $('input[name="priceAdjustment"]').val(),
+                salePrice: $('input[name="salePrice"]').val() || '',
+                discountPercent: $('#discountPercent').val() || '',
+                saleStartDate: $('input[name="saleStartDate"]').val() || '',
+                saleEndDate: $('input[name="saleEndDate"]').val() || '',
+                sku: $('input[name="sku"]').val(),
+                __RequestVerificationToken: $('input[name="__RequestVerificationToken"]').val()
+            });
+
+            // Thêm ảnh mới
+            newUploadedImages.forEach(img => {
+                formData.append('newImages', img);
+            });
+
+            // Thêm ảnh bị xóa
+            deletedImageIds.forEach(id => {
+                formData.append('deletedImageIds', id);
+            });
+
+            // Thêm ảnh default
+            const defaultImageId = $('input[id^="default-"]:checked').attr('id')?.replace('default-', '');
+            if (defaultImageId) {
+                formData.append('defaultImageId', defaultImageId);
+            }
+
+            fetch('/admin/productdetail/edit', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Thành công!',
+                        text: data.message || 'Cập nhật thành công',
+                        timer: 1500,
+                        showConfirmButton: false
+                    }).then(() => {
+                        if (data.redirect) {
+                            window.location.href = data.redirect;
+                        }
+                    });
+                } else {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Lỗi!',
+                        text: data.message
+                    });
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Lỗi!',
+                    text: 'Có lỗi xảy ra khi lưu dữ liệu'
+                });
+            });
+
+            return false;
+        });
+    </script>
+}

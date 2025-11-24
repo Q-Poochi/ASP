@@ -1,0 +1,118 @@
+﻿@model IEnumerable<WebQuanLyBanQuanAo.Models.EF.TbProduct>
+
+@if (Model != null && Model.Any())
+{
+    <div class="best_sellers">
+        <div class="container">
+            <div class="row">
+                <div class="col text-center">
+                    <div class="section_title new_arrivals_title">
+                        <h2>Best Sellers</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col">
+                    <div class="product_slider_container">
+                        <div class="owl-carousel owl-theme product_slider">
+
+                            @foreach (var product in Model)
+                            {
+                                var mainImage = product.TbProductImages?.FirstOrDefault(x => x.IsDefault)?.Image
+                                ?? product.TbProductImages?.FirstOrDefault()?.Image
+                                ?? product.Image
+                                ?? "/images/no-image.png";
+
+                                var hasDiscount = product.PriceSale.HasValue && product.PriceSale < product.LowestPrice;
+                                var discountAmount = hasDiscount ? product.LowestPrice - product.PriceSale.Value : 0;
+                                var isNew = product.CreateDate.HasValue && (DateTime.Now - product.CreateDate.Value).TotalDays <= 30;
+
+                                <div class="owl-item product_slider_item">
+                                    <div class="product-item">
+                                        <div class="product @(hasDiscount ? "discount" : "")">
+                                            <!-- Ảnh sản phẩm -->
+                                            <div class="product_image">
+                                                <img src="@mainImage" alt="@product.Title">
+                                            </div>
+
+                                            <!-- Icon yêu thích -->
+                                            <div class="favorite @(hasDiscount ? "favorite_left" : "")"></div>
+
+                                            <!-- Badge giảm giá -->
+                                            @if (hasDiscount && discountAmount > 0)
+                                            {
+                                                <div class="product_bubble product_bubble_right product_bubble_red d-flex flex-column align-items-center">
+                                                    <span>-@(discountAmount.ToString("N0"))đ</span>
+                                                </div>
+                                            }
+                                            else if (isNew)
+                                            {
+                                                <div class="product_bubble product_bubble_left product_bubble_green d-flex flex-column align-items-center">
+                                                    <span>new</span>
+                                                </div>
+                                            }
+                                            else if (product.IsSale)
+                                            {
+                                                <div class="product_bubble product_bubble_right product_bubble_red d-flex flex-column align-items-center">
+                                                    <span>sale</span>
+                                                </div>
+                                            }
+
+                                            <!-- Thông tin sản phẩm -->
+                                            <div class="product_info">
+                                                <h6 class="product_name">
+                                                    <a asp-controller="Product"
+                                                       asp-action="Detail"
+                                                       asp-route-alias="@product.Alias"
+                                                       title="@product.Title">
+                                                        @product.Title
+                                                    </a>
+                                                </h6>
+                                                <div class="product_price">
+                                                    @if (hasDiscount)
+                                                    {
+                                                        <text>@product.PriceSale.Value.ToString("N0")đ</text>
+                                                        <span>@product.LowestPrice.ToString("N0")đ</span>
+                                                    }
+                                                    else
+                                                    {
+                                                        <text>@product.LowestPrice.ToString("N0")đ</text>
+                                                    }
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+
+                        </div>
+
+                        <!-- Slider Navigation -->
+                        <div class="product_slider_nav_left product_slider_nav d-flex align-items-center justify-content-center flex-column">
+                            <i class="fa fa-chevron-left" aria-hidden="true"></i>
+                        </div>
+                        <div class="product_slider_nav_right product_slider_nav d-flex align-items-center justify-content-center flex-column">
+                            <i class="fa fa-chevron-right" aria-hidden="true"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <!-- Fallback nếu không có sản phẩm sale -->
+    <div class="best_sellers">
+        <div class="container">
+            <div class="row">
+                <div class="col text-center py-5">
+                    <div class="section_title new_arrivals_title">
+                        <h2>Best Sellers</h2>
+                    </div>
+                    <p class="text-muted mt-4">Hiện chưa có sản phẩm giảm giá nào.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+}

@@ -1,0 +1,98 @@
+/* _content/WebQuanLyBanQuanAo/Areas/admin/Views/Shared/_Layout.cshtml.rz.scp.css */
+/* Please see documentation at https://docs.microsoft.com/aspnet/core/client-side/bundling-and-minification
+for details on configuring this project to bundle and minify static web assets. */
+
+a.navbar-brand[b-7pb4eluil8] {
+  white-space: normal;
+  text-align: center;
+  word-break: break-all;
+}
+
+a[b-7pb4eluil8] {
+  color: #0077cc;
+}
+
+.btn-primary[b-7pb4eluil8] {
+  color: #fff;
+  background-color: #1b6ec2;
+  border-color: #1861ac;
+}
+
+.nav-pills .nav-link.active[b-7pb4eluil8], .nav-pills .show > .nav-link[b-7pb4eluil8] {
+  color: #fff;
+  background-color: #1b6ec2;
+  border-color: #1861ac;
+}
+
+.border-top[b-7pb4eluil8] {
+  border-top: 1px solid #e5e5e5;
+}
+.border-bottom[b-7pb4eluil8] {
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.box-shadow[b-7pb4eluil8] {
+  box-shadow: 0 .25rem .75rem rgba(0, 0, 0, .05);
+}
+
+button.accept-policy[b-7pb4eluil8] {
+  font-size: 1rem;
+  line-height: inherit;
+}
+
+.footer[b-7pb4eluil8] {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  white-space: nowrap;
+  line-height: 60px;
+}
+/* _content/WebQuanLyBanQuanAo/Views/Shared/_Layout.cshtml.rz.scp.css */
+/* Please see documentation at https://docs.microsoft.com/aspnet/core/client-side/bundling-and-minification
+for details on configuring this project to bundle and minify static web assets. */
+
+a.navbar-brand[b-jdsjyzc4gl] {
+  white-space: normal;
+  text-align: center;
+  word-break: break-all;
+}
+
+a[b-jdsjyzc4gl] {
+  color: #0077cc;
+}
+
+.btn-primary[b-jdsjyzc4gl] {
+  color: #fff;
+  background-color: #1b6ec2;
+  border-color: #1861ac;
+}
+
+.nav-pills .nav-link.active[b-jdsjyzc4gl], .nav-pills .show > .nav-link[b-jdsjyzc4gl] {
+  color: #fff;
+  background-color: #1b6ec2;
+  border-color: #1861ac;
+}
+
+.border-top[b-jdsjyzc4gl] {
+  border-top: 1px solid #e5e5e5;
+}
+.border-bottom[b-jdsjyzc4gl] {
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.box-shadow[b-jdsjyzc4gl] {
+  box-shadow: 0 .25rem .75rem rgba(0, 0, 0, .05);
+}
+
+button.accept-policy[b-jdsjyzc4gl] {
+  font-size: 1rem;
+  line-height: inherit;
+}
+
+.footer[b-jdsjyzc4gl] {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  white-space: nowrap;
+  line-height: 60px;
+}
