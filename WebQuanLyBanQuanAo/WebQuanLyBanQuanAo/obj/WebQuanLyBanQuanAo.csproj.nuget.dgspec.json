@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\ASP.net\\DoAnASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj": {}
+    "C:\\ASP.net\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj": {}
   },
   "projects": {
-    "C:\\ASP.net\\DoAnASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj": {
+    "C:\\ASP.net\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\ASP.net\\DoAnASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj",
+        "projectUniqueName": "C:\\ASP.net\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj",
         "projectName": "WebQuanLyBanQuanAo",
-        "projectPath": "C:\\ASP.net\\DoAnASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj",
+        "projectPath": "C:\\ASP.net\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj",
         "packagesPath": "C:\\Users\\ADMIN\\.nuget\\packages\\",
-        "outputPath": "C:\\ASP.net\\DoAnASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\obj\\",
+        "outputPath": "C:\\ASP.net\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -54,6 +54,10 @@
               "target": "Package",
               "version": "[2.14.1, )"
             },
+            "Microsoft.AspNetCore.Authentication.Cookies": {
+              "target": "Package",
+              "version": "[2.3.0, )"
+            },
             "Microsoft.AspNetCore.Identity.EntityFrameworkCore": {
               "target": "Package",
               "version": "[6.0.29, )"
@@ -74,7 +78,7 @@
               "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
               "suppressParent": "All",
               "target": "Package",
-              "version": "[6.0.0, )"
+              "version": "[6.0.29, )"
             },
             "Microsoft.VisualStudio.Web.CodeGeneration.Design": {
               "target": "Package",

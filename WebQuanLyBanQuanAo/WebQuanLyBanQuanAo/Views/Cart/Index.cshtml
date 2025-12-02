@@ -1,73 +1,708 @@
-﻿@model WebQuanLyBanQuanAo.Models.EF.TbCart
+﻿    @model WebQuanLyBanQuanAo.Models.EF.TbCart
 
-@{
-    ViewData["Title"] = "Giỏ hàng";
-}
+    @{
+        ViewData["Title"] = "Shopping Cart";
+        Layout = "~/Views/Shared/_Layout.cshtml";
+    }
 
-<div class="shopping-cart py-5">
-    <div class="container">
-        <h2 class="page-title mb-4">Giỏ hàng của bạn</h2>
+<style>
+    /* Page Title Section */
+    .page-title-section {
+        background: white;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        margin-bottom: 25px;
+    }
 
-        @if (Model != null && Model.TbCartDetails.Any())
-        {
-            <div class="row">
-                <div class="col-lg-8">
-                    <div class="cart-items">
+    .page-title {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: #2c3e50;
+        margin-bottom: 10px;
+    }
+
+        .page-title i {
+            color: #667eea;
+        }
+
+    .breadcrumb {
+        background: transparent;
+        padding: 0;
+        margin: 0;
+    }
+
+    .breadcrumb-item a {
+        color: #667eea;
+        text-decoration: none;
+    }
+
+        .breadcrumb-item a:hover {
+            text-decoration: underline;
+        }
+
+    .breadcrumb-item.active {
+        color: #6c757d;
+    }
+
+    .breadcrumb-item + .breadcrumb-item::before {
+        color: #6c757d;
+    }
+
+    /* Main Container */
+    .shopping-cart-page {
+        background: #f8f9fa;
+        padding: 30px 0 40px;
+        min-height: calc(100vh - 200px);
+    }
+
+        .shopping-cart-page .container {
+            padding-top: 0;
+        }
+
+    /* Cart Item Card */
+    .cart-item-card {
+        background: white;
+        border-radius: 12px;
+        padding: 20px;
+        margin-bottom: 20px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        transition: all 0.3s ease;
+        border-left: 4px solid transparent;
+    }
+
+        .cart-item-card:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+            border-left-color: #667eea;
+        }
+
+    /* Product Image */
+    .product-image-wrapper {
+        position: relative;
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+    .product-image {
+        width: 100%;
+        max-width: 100px;
+        height: 100px;
+        object-fit: cover;
+        border-radius: 8px;
+    }
+
+    .stock-badge {
+        position: absolute;
+        top: 5px;
+        left: 5px;
+        background: #28a745;
+        color: white;
+        padding: 3px 8px;
+        border-radius: 12px;
+        font-size: 0.7rem;
+        font-weight: 600;
+    }
+
+    /* Product Details */
+    .product-details h5 {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #2c3e50;
+        margin-bottom: 8px;
+    }
+
+        .product-details h5 a {
+            color: #2c3e50;
+            text-decoration: none;
+        }
+
+            .product-details h5 a:hover {
+                color: #667eea;
+            }
+
+    .variant-info {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 10px;
+    }
+
+    .variant-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 4px 10px;
+        background: #f1f3f5;
+        border-radius: 15px;
+        font-size: 0.8rem;
+        color: #495057;
+    }
+
+    .color-dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        border: 2px solid white;
+        box-shadow: 0 0 0 1px #dee2e6;
+    }
+
+    .price-info {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .unit-price {
+        font-size: 1rem;
+        font-weight: 700;
+        color: #e74c3c;
+    }
+
+    .price-label {
+        font-size: 0.8rem;
+        color: #6c757d;
+    }
+
+    /* Quantity Control */
+    .quantity-control {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .qty-btn-group {
+        display: inline-flex;
+        border: 2px solid #e9ecef;
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+    .qty-btn {
+        background: white;
+        border: none;
+        width: 35px;
+        height: 35px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.2s;
+        color: #495057;
+        font-size: 0.9rem;
+    }
+
+        .qty-btn:hover:not(:disabled) {
+            background: #667eea;
+            color: white;
+        }
+
+        .qty-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+    .qty-input {
+        width: 50px;
+        text-align: center;
+        border: none;
+        font-weight: 600;
+        font-size: 0.95rem;
+        background: #f8f9fa;
+        padding: 0;
+    }
+
+        .qty-input:focus {
+            outline: none;
+        }
+
+    /* Total Price */
+    .item-total {
+        text-align: center;
+    }
+
+    .total-label {
+        font-size: 0.75rem;
+        color: #6c757d;
+        margin-bottom: 3px;
+    }
+
+    .total-price {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: #e74c3c;
+    }
+
+    /* Remove Button */
+    .btn-remove {
+        width: 38px;
+        height: 38px;
+        border-radius: 8px;
+        border: 2px solid #dee2e6;
+        background: white;
+        color: #dc3545;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.2s;
+        margin: 0 auto;
+    }
+
+        .btn-remove:hover:not(:disabled) {
+            background: #dc3545;
+            color: white;
+            border-color: #dc3545;
+        }
+
+        .btn-remove:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+    /* Cart Summary */
+    .cart-summary {
+        background: white;
+        border-radius: 12px;
+        padding: 25px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        position: sticky;
+        top: 20px;
+    }
+
+    .summary-title {
+        font-size: 1.4rem;
+        font-weight: 700;
+        margin-bottom: 20px;
+        color: #2c3e50;
+        padding-bottom: 12px;
+        border-bottom: 2px solid #e9ecef;
+    }
+
+    .summary-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 0;
+        font-size: 0.95rem;
+    }
+
+        .summary-row.total {
+            padding-top: 15px;
+            margin-top: 10px;
+            border-top: 2px solid #e9ecef;
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .summary-row .label {
+            color: #6c757d;
+        }
+
+        .summary-row .value {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .summary-row.total .value {
+            color: #e74c3c;
+            font-size: 1.6rem;
+        }
+
+    .item-count {
+        background: #667eea;
+        color: white;
+        padding: 2px 8px;
+        border-radius: 12px;
+        font-size: 0.75rem;
+        margin-left: 8px;
+    }
+
+    /* Discount Section */
+    .discount-section {
+        background: #f8f9fa;
+        padding: 15px;
+        border-radius: 8px;
+        margin: 15px 0;
+    }
+
+        .discount-section label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+    .discount-input-group {
+        display: flex;
+        gap: 8px;
+    }
+
+    .discount-input {
+        flex: 1;
+        padding: 10px;
+        border: 2px solid #e9ecef;
+        border-radius: 6px;
+        font-size: 0.9rem;
+    }
+
+        .discount-input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+    .btn-apply {
+        padding: 10px 20px;
+        background: #28a745;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+        white-space: nowrap;
+    }
+
+        .btn-apply:hover:not(:disabled) {
+            background: #218838;
+        }
+
+        .btn-apply:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+    /* Action Buttons */
+    .action-buttons {
+        margin-top: 20px;
+    }
+
+    .btn-checkout,
+    .btn-continue,
+    .btn-clear {
+        width: 100%;
+        padding: 12px;
+        font-size: 1rem;
+        font-weight: 600;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s;
+        margin-bottom: 10px;
+        border: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        text-decoration: none;
+    }
+
+    .btn-checkout {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+    }
+
+        .btn-checkout:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+            color: white;
+        }
+
+    .btn-continue {
+        background: white;
+        border: 2px solid #667eea;
+        color: #667eea;
+    }
+
+        .btn-continue:hover:not(:disabled) {
+            background: #667eea;
+            color: white;
+        }
+
+    .btn-clear {
+        background: white;
+        border: 2px solid #dc3545;
+        color: #dc3545;
+    }
+
+        .btn-clear:hover:not(:disabled) {
+            background: #dc3545;
+            color: white;
+        }
+
+        .btn-checkout:disabled,
+        .btn-continue:disabled,
+        .btn-clear:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+    /* Empty Cart */
+    .empty-cart {
+        text-align: center;
+        padding: 60px 20px;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    .empty-cart-icon {
+        font-size: 5rem;
+        color: #dee2e6;
+        margin-bottom: 20px;
+    }
+
+    .empty-cart h3 {
+        color: #6c757d;
+        margin-bottom: 10px;
+    }
+
+    .empty-cart p {
+        color: #adb5bd;
+        margin-bottom: 25px;
+    }
+
+    /* Loading Spinner */
+    .loading-spinner {
+        display: inline-block;
+        width: 14px;
+        height: 14px;
+        border: 2px solid rgba(255,255,255,0.3);
+        border-top-color: white;
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+    }
+
+    @@keyframes spin {
+        to
+
+    {
+        transform: rotate(360deg);
+    }
+
+    }
+
+    /* Responsive */
+    @@media (max-width: 991px) {
+        .cart-summary
+
+    {
+        position: static;
+        margin-top: 30px;
+    }
+
+    }
+
+    @@media (max-width: 767px) {
+        .shopping-cart-page
+
+    {
+        padding: 20px 0 40px;
+    }
+
+    .page-title-section {
+        padding: 15px;
+        margin-bottom: 20px;
+    }
+
+    .page-title {
+        font-size: 1.4rem;
+    }
+
+    .cart-item-card {
+        padding: 15px;
+    }
+
+    .product-image {
+        max-width: 70px;
+        height: 70px;
+    }
+
+    .product-details h5 {
+        font-size: 0.95rem;
+    }
+
+    .variant-info {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .variant-badge {
+        font-size: 0.75rem;
+        padding: 3px 8px;
+    }
+
+    .qty-btn-group {
+        margin: 10px 0;
+    }
+
+    .qty-btn {
+        width: 32px;
+        height: 32px;
+    }
+
+    .qty-input {
+        width: 45px;
+    }
+
+    .item-total {
+        margin-top: 10px;
+    }
+
+    .total-price {
+        font-size: 1.1rem;
+    }
+
+    .btn-remove {
+        margin-top: 10px;
+        width: 35px;
+        height: 35px;
+    }
+
+    .cart-summary {
+        padding: 20px;
+    }
+
+    .summary-title {
+        font-size: 1.2rem;
+    }
+
+    .summary-row.total .value {
+        font-size: 1.4rem;
+    }
+
+    }
+</style>
+
+    <div class="shopping-cart-page">
+        <div class="container">
+            <!-- Page Title -->
+            <div class="page-title-section mb-4">
+                <h2 class="page-title">
+                    <i class="fas fa-shopping-cart me-2"></i>
+                    Shopping Cart
+                </h2>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb mb-0">
+                        <li class="breadcrumb-item"><a href="/">Home</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Cart</li>
+                    </ol>
+                </nav>
+            </div>
+
+            @if (Model != null && Model.TbCartDetails.Any())
+            {
+                <div class="row">
+                    <!-- Cart Items -->
+                    <div class="col-lg-8">
                         @foreach (var item in Model.TbCartDetails)
                         {
-                            <div class="cart-item mb-3 p-3 bg-white rounded shadow-sm" data-id="@item.CartDetailID">
+                            <div class="cart-item-card" data-id="@item.CartDetailID">
                                 <div class="row align-items-center">
-                                    <!-- Ảnh sản phẩm -->
-                                    <div class="col-md-2">
-                                        <img src="@item.ImageUrl" alt="@item.Product?.Title" class="img-fluid rounded" />
-                                    </div>
-
-                                    <!-- Thông tin sản phẩm -->
-                                    <div class="col-md-4">
-                                        <h5>@item.Product?.Title</h5>
-                                        @if (item.DetailProduct != null)
-                                        {
-                                            <p class="text-muted mb-1">
-                                                @if (item.DetailProduct.Color != null)
-                                                {
-                                                    <span class="me-2">
-                                                        <i class="fas fa-circle" style="color: @item.DetailProduct.Color.ColorCode"></i>
-                                                        @item.DetailProduct.Color.ColorName
-                                                    </span>
-                                                }
-                                                @if (item.DetailProduct.Size != null)
-                                                {
-                                                    <span>
-                                                        <i class="fas fa-ruler"></i>
-                                                        @item.DetailProduct.Size.SizeName
-                                                    </span>
-                                                }
-                                            </p>
-                                        }
-                                        <p class="text-danger fw-bold mb-0">@item.Price.ToString("N0")đ</p>
-                                    </div>
-
-                                    <!-- Số lượng -->
-                                    <div class="col-md-3">
-                                        <div class="input-group">
-                                            <button class="btn btn-outline-secondary qty-btn" data-action="decrease" data-id="@item.CartDetailID">
-                                                <i class="fas fa-minus"></i>
-                                            </button>
-                                            <input type="text" class="form-control text-center" value="@item.Quantity" readonly />
-                                            <button class="btn btn-outline-secondary qty-btn" data-action="increase" data-id="@item.CartDetailID">
-                                                <i class="fas fa-plus"></i>
-                                            </button>
+                                    <!-- Product Image -->
+                                    <div class="col-md-2 col-3">
+                                        <div class="product-image-wrapper">
+                                            <img src="@item.ImageUrl"
+                                                 alt="@item.Product?.Title"
+                                                 class="product-image" />
+                                            @if (item.DetailProduct != null && item.DetailProduct.Quantity > 0)
+                                            {
+                                                <span class="stock-badge">In Stock</span>
+                                            }
                                         </div>
                                     </div>
 
-                                    <!-- Thành tiền -->
-                                    <div class="col-md-2 text-center">
-                                        <strong class="text-danger">@item.TotalPrice.ToString("N0")đ</strong>
+
+
+                                    <!-- Product Details -->
+                                    <div class="col-md-4 col-9 mb-3 mb-md-0">
+                                        <div class="product-details">
+                                            <h5>
+                                                <a href="/Detail/Index/@(item.Product?.Alias)-@item.Product?.Id">
+                                                    @item.Product?.Title
+                                                </a>
+                                            </h5>
+
+                                            @if (item.DetailProduct != null)
+                                            {
+                                                <div class="variant-info">
+                                                    @if (item.DetailProduct.Color != null)
+                                                    {
+                                                        <span class="variant-badge">
+                                                            <span class="color-dot" style="background: @item.DetailProduct.Color.ColorCode"></span>
+                                                            @item.DetailProduct.Color.ColorName
+                                                        </span>
+                                                    }
+                                                    @if (item.DetailProduct.Size != null)
+                                                    {
+                                                        <span class="variant-badge">
+                                                            <i class="fas fa-ruler-combined"></i>
+                                                            @item.DetailProduct.Size.SizeName
+                                                        </span>
+                                                    }
+                                                </div>
+                                            }
+
+                                            <div class="price-info">
+                                                <span class="price-label">Unit:</span>
+                                                <span class="unit-price">@item.Price.ToString("N0")₫</span>
+                                            </div>
+                                        </div>
                                     </div>
 
-                                    <!-- Nút xóa -->
-                                    <div class="col-md-1 text-center">
-                                        <button class="btn btn-link text-danger btn-remove" data-id="@item.CartDetailID">
+                                    <!-- Quantity Control -->
+                                
+                                    <div class="col-md-3 col-6">
+                                        <div class="quantity-control">
+                                            <div class="qty-btn-group">
+                                                <button class="qty-btn" data-action="decrease" data-id="@item.CartDetailID">
+                                                    <i class="fas fa-minus"></i>
+                                                </button>
+                                                <input type="text"
+                                                       class="qty-input"
+                                                       value="@item.Quantity"
+                                                       readonly />
+                                                <button class="qty-btn" data-action="increase" data-id="@item.CartDetailID">
+                                                    <i class="fas fa-plus"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    @if (item.DetailProduct != null && item.DetailProduct.Quantity <= 0)
+                                    {
+                                        <div class="alert alert-danger mt-2" style="font-size: 0.85rem; padding: 8px;">
+                                            <i class="fas fa-exclamation-triangle"></i>
+                                            <strong>Out of Stock!</strong> This item is no longer available.
+                                            <button class="btn btn-sm btn-danger float-end"
+                                                    onclick="removeOutOfStock(@item.CartDetailID)">
+                                                Remove
+                                            </button>
+                                        </div>
+                                    }
+                                    else if (item.DetailProduct != null && item.Quantity > item.DetailProduct.Quantity)
+                                    {
+                                        <div class="alert alert-warning mt-2" style="font-size: 0.85rem; padding: 8px;">
+                                            <i class="fas fa-exclamation-circle"></i>
+                                            <strong>Limited Stock!</strong> Only @item.DetailProduct.Quantity left.
+                                            <button class="btn btn-sm btn-warning float-end"
+                                                    onclick="adjustToStock(@item.CartDetailID, @item.DetailProduct.Quantity)">
+                                                Adjust
+                                            </button>
+                                        </div>
+                                    }
+
+                                    <!-- Total Price -->
+                                    <div class="col-md-2 col-4">
+                                        <div class="item-total">
+                                            <div class="total-label">Total</div>
+                                            <div class="total-price">@item.TotalPrice.ToString("N0")₫</div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Remove Button -->
+                                    <div class="col-md-1 col-2">
+                                        <button class="btn-remove"
+                                                data-id="@item.CartDetailID"
+                                                title="Remove">
                                             <i class="fas fa-trash-alt"></i>
                                         </button>
                                     </div>
@@ -75,115 +710,388 @@
                             </div>
                         }
                     </div>
-                </div>
 
-                <!-- Tổng tiền -->
-                <div class="col-lg-4">
-                    <div class="cart-summary bg-white p-4 rounded shadow-sm sticky-top" style="top: 20px;">
-                        <h4 class="mb-4">Tổng đơn hàng</h4>
+                    <!-- Cart Summary -->
+                    <div class="col-lg-4">
+                        <div class="cart-summary">
+                            <h4 class="summary-title">Order Summary</h4>
 
-                        <div class="d-flex justify-content-between mb-2">
-                            <span>Số lượng:</span>
-                            <strong>@Model.TotalItems sản phẩm</strong>
+                            <div class="summary-row">
+                                <span class="label">Subtotal</span>
+                                <span class="value">@Model.TotalAmount.ToString("N0")₫</span>
+                            </div>
+
+                            <div class="summary-row">
+                                <span class="label">Items</span>
+                                <span class="value">
+                                    @Model.TotalItems
+                                    <span class="item-count">@Model.TbCartDetails.Count() products</span>
+                                </span>
+                            </div>
+
+                            <div class="summary-row">
+                                <span class="label">Shipping</span>
+                                <span class="value text-success">Free</span>
+                            </div>
+
+                            <!-- Discount Code -->
+                            <div class="discount-section">
+                                <label>Discount Code</label>
+                                <div class="discount-input-group">
+                                    <input type="text"
+                                           class="discount-input"
+                                           placeholder="Enter code"
+                                           id="discountCode" />
+                                    <button class="btn-apply" id="btnApplyDiscount">Apply</button>
+                                </div>
+                            </div>
+
+                            <div class="summary-row total">
+                                <span class="label">Total</span>
+                                <span class="value">@Model.TotalAmount.ToString("N0")₫</span>
+                            </div>
+
+                            <!-- Action Buttons -->
+                            <div class="action-buttons">
+                                <a href="/checkout" class="btn-checkout">
+                                    <i class="fas fa-lock"></i>
+                                    <span>Proceed to Checkout</span>
+                                </a>
+                                <a href="/Product" class="btn-continue">
+                                    <i class="fas fa-arrow-left"></i>
+                                    <span>Continue Shopping</span>
+                                </a>
+                                <button class="btn-clear" id="btnClearCart">
+                                    <i class="fas fa-trash"></i>
+                                    <span>Clear Cart</span>
+                                </button>
+                           
+                            </div>
+                        
+                            <!-- Security Info -->
+                            <div class="text-center mt-3 pt-3" style="border-top: 1px solid #e9ecef;">
+                                <small class="text-muted d-block mb-1">
+                                    <i class="fas fa-lock me-1"></i>
+                                    Secure Checkout
+                                </small>
+                                <small class="text-muted d-block">
+                                    <i class="fas fa-shield-alt me-1"></i>
+                                    Safe Payment
+                                </small>
+                            </div>
                         </div>
-
-                        <hr />
-
-                        <div class="d-flex justify-content-between mb-4">
-                            <h5>Tổng tiền:</h5>
-                            <h5 class="text-danger">@Model.TotalAmount.ToString("N0")đ</h5>
-                        </div>
-
-                        <a href="/checkout" class="btn btn-success w-100 mb-2">
-                            <i class="fas fa-credit-card me-2"></i>Thanh toán
-                        </a>
-
-                        <button class="btn btn-outline-danger w-100" id="btnClearCart">
-                            <i class="fas fa-trash me-2"></i>Xóa giỏ hàng
-                        </button>
                     </div>
                 </div>
-            </div>
-        }
-        else
-        {
-            <div class="empty-cart text-center py-5">
-                <i class="fas fa-shopping-cart fa-5x text-muted mb-4"></i>
-                <h3 class="text-muted mb-3">Giỏ hàng trống</h3>
-                <p class="text-muted mb-4">Bạn chưa có sản phẩm nào trong giỏ hàng</p>
-                <a href="/san-pham" class="btn btn-primary">
-                    <i class="fas fa-shopping-bag me-2"></i>Tiếp tục mua sắm
-                </a>
-            </div>
-        }
-    </div>
-</div>
-
-@section Scripts {
-    <script>
-        // Tăng/giảm số lượng
-        document.querySelectorAll('.qty-btn').forEach(btn => {
-            btn.addEventListener('click', function() {
-                const cartDetailId = this.dataset.id;
-                const cartItem = this.closest('.cart-item');
-                const input = cartItem.querySelector('input');
-                let quantity = parseInt(input.value);
-
-                if (this.dataset.action === 'increase') {
-                    quantity++;
-                } else if (this.dataset.action === 'decrease' && quantity > 1) {
-                    quantity--;
-                }
-
-                updateQuantity(cartDetailId, quantity);
-            });
-        });
-
-        // Xóa sản phẩm
-        document.querySelectorAll('.btn-remove').forEach(btn => {
-            btn.addEventListener('click', function() {
-                if (confirm('Xóa sản phẩm này khỏi giỏ hàng?')) {
-                    removeItem(this.dataset.id);
-                }
-            });
-        });
-
-        // Xóa giỏ hàng
-        document.getElementById('btnClearCart')?.addEventListener('click', function() {
-            if (confirm('Xóa tất cả sản phẩm trong giỏ hàng?')) {
-                clearCart();
             }
+            else
+            {
+                <!-- Empty Cart -->
+                <div class="empty-cart">
+                    <div class="empty-cart-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <h3>Your Cart is Empty</h3>
+                    <p>You haven't added anything to your cart yet</p>
+                    <a href="/Product" class="btn-checkout" style="width: auto; display: inline-flex;">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span>Start Shopping</span>
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+
+    @section Scripts {
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+
+    
+ 
+    <script>
+        toastr.options = {
+            "closeButton": true,
+            "progressBar": true,
+            "positionClass": "toast-top-right",
+            "timeOut": "3000"
+        };
+
+        $(document).ready(function() {
+            console.log('Cart script loaded');
+
+            // ===== QUANTITY CONTROLS =====
+            $(document).on('click', '.qty-btn', function(e) {
+                e.preventDefault();
+                const $btn = $(this);
+
+                if ($btn.prop('disabled')) return;
+
+                const action = $btn.data('action');
+                const cartDetailId = $btn.data('id');
+                const $card = $btn.closest('.cart-item-card');
+                const $input = $btn.siblings('.qty-input');
+                let quantity = parseInt($input.val());
+
+                if (action === 'increase') {
+                    quantity++;
+                } else if (action === 'decrease' && quantity > 1) {
+                    quantity--;
+                } else {
+                    return;
+                }
+
+                const $btnGroup = $btn.closest('.qty-btn-group');
+                $btnGroup.find('.qty-btn').prop('disabled', true);
+                
+                const originalIcon = $btn.html();
+                $btn.html('<span class="loading-spinner"></span>');
+
+                updateQuantity(cartDetailId, quantity, $btnGroup, $card, originalIcon);
+            });
+
+            // ===== REMOVE ITEM =====
+            $(document).on('click', '.btn-remove', function(e) {
+                e.preventDefault();
+                const $btn = $(this);
+
+                if ($btn.prop('disabled')) return;
+
+                const cartDetailId = $btn.data('id');
+
+                Swal.fire({
+                    title: '🗑️ Xóa sản phẩm?',
+                    text: 'Bạn có chắc muốn xóa sản phẩm này khỏi giỏ hàng?',
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: 'Xóa',
+                    cancelButtonText: 'Hủy',
+                    confirmButtonColor: '#dc3545',
+                    cancelButtonColor: '#6c757d'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        $btn.prop('disabled', true);
+                        $btn.html('<span class="loading-spinner"></span>');
+                        removeItem(cartDetailId);
+                    }
+                });
+            });
+
+            // ===== CLEAR CART =====
+            $(document).on('click', '#btnClearCart', function(e) {
+                e.preventDefault();
+                const $btn = $(this);
+
+                if ($btn.prop('disabled')) return;
+
+                Swal.fire({
+                    title: '🗑️ Xóa toàn bộ giỏ hàng?',
+                    html: '<p>Tất cả <strong>sản phẩm</strong> trong giỏ hàng sẽ bị xóa!</p>',
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: 'Xóa tất cả',
+                    cancelButtonText: 'Hủy',
+                    confirmButtonColor: '#dc3545',
+                    cancelButtonColor: '#6c757d'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        $btn.prop('disabled', true);
+                        $btn.html('<span class="loading-spinner"></span><span>Clearing...</span>');
+                        clearCart();
+                    }
+                });
+            });
+
+            // ===== APPLY DISCOUNT =====
+            $(document).on('click', '#btnApplyDiscount', function(e) {
+                e.preventDefault();
+                const $btn = $(this);
+                const code = $('#discountCode').val().trim();
+
+                if (!code) {
+                    Swal.fire({
+                        icon: 'warning',
+                        title: 'Thiếu mã giảm giá',
+                        text: 'Vui lòng nhập mã giảm giá!',
+                        confirmButtonColor: '#667eea'
+                    });
+                    return;
+                }
+
+                $btn.prop('disabled', true);
+                $btn.html('<span class="loading-spinner"></span>');
+
+                setTimeout(() => {
+                    toastr.error('❌ Mã giảm giá không hợp lệ');
+                    $btn.prop('disabled', false);
+                    $btn.html('Apply');
+                }, 1000);
+            });
         });
 
-        function updateQuantity(cartDetailId, quantity) {
-            fetch('/Cart/UpdateQuantity', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ cartDetailId, quantity })
-            })
-            .then(r => r.json())
-            .then(data => {
-                if (data.success) location.reload();
-                else alert(data.message || 'Lỗi cập nhật');
+        // ===== UPDATE QUANTITY WITHOUT RELOAD =====
+        function updateQuantity(cartDetailId, quantity, $btnGroup, $card, originalIcon) {
+            $.ajax({
+                url: '/Cart/UpdateQuantity',
+                type: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify({ cartDetailId, quantity }),
+                success: function(response) {
+                    if (response.success) {
+                        // ✅ Cập nhật quantity input
+                        $btnGroup.find('.qty-input').val(quantity);
+
+                        // ✅ Lấy giá từ card
+                        const priceText = $card.find('.unit-price').text().replace(/[₫,.]/g, '');
+                        const price = parseInt(priceText);
+                        const newTotal = price * quantity;
+
+                        // ✅ Cập nhật tổng tiền của item
+                        $card.find('.total-price').text(newTotal.toLocaleString('vi-VN') + '₫');
+
+                        // ✅ Cập nhật tổng giỏ hàng
+                        updateCartSummary();
+
+                        // ✅ Hiển thị thông báo
+                        toastr.success('✓ Đã cập nhật số lượng');
+
+                        // ✅ Re-enable buttons
+                        $btnGroup.find('.qty-btn').prop('disabled', false);
+                        $btnGroup.find('.qty-btn[data-action="increase"]').html('<i class="fas fa-plus"></i>');
+                        $btnGroup.find('.qty-btn[data-action="decrease"]').html('<i class="fas fa-minus"></i>');
+                    } else {
+                        toastr.error('✗ ' + response.message);
+
+                        // ✅ Nếu vượt quá stock, set về max
+                        if (response.maxQuantity) {
+                            $btnGroup.find('.qty-input').val(response.maxQuantity);
+                            toastr.warning(`Chỉ còn ${response.maxQuantity} sản phẩm`);
+                        }
+
+                        // ✅ Re-enable buttons
+                        $btnGroup.find('.qty-btn').prop('disabled', false);
+                        $btnGroup.find('.qty-btn').each(function() {
+                            const action = $(this).data('action');
+                            $(this).html('<i class="fas fa-' + (action === 'increase' ? 'plus' : 'minus') + '"></i>');
+                        });
+                    }
+                },
+                error: function() {
+                    toastr.error('✗ Có lỗi xảy ra');
+                    
+                    // ✅ Restore original state
+                    $btnGroup.find('.qty-btn').prop('disabled', false);
+                    $btnGroup.find('.qty-btn').each(function() {
+                        const action = $(this).data('action');
+                        $(this).html('<i class="fas fa-' + (action === 'increase' ? 'plus' : 'minus') + '"></i>');
+                    });
+                }
             });
         }
 
+        // ===== UPDATE CART SUMMARY =====
+        function updateCartSummary() {
+            let subtotal = 0;
+            let totalItems = 0;
+
+            // ✅ Tính tổng từ tất cả items
+            $('.cart-item-card').each(function() {
+                const totalPriceText = $(this).find('.total-price').text().replace(/[₫,.]/g, '');
+                const quantity = parseInt($(this).find('.qty-input').val());
+                
+                subtotal += parseInt(totalPriceText);
+                totalItems += quantity;
+            });
+
+            // ✅ Cập nhật summary
+            $('.summary-row:first .value').text(subtotal.toLocaleString('vi-VN') + '₫');
+            $('.summary-row:nth-child(2) .value').html(`
+                ${totalItems}
+                <span class="item-count">${$('.cart-item-card').length} products</span>
+            `);
+            $('.summary-row.total .value').text(subtotal.toLocaleString('vi-VN') + '₫');
+
+            // ✅ Cập nhật cart count trong header
+            updateCartCount();
+        }
+
+        // ===== REMOVE ITEM =====
         function removeItem(cartDetailId) {
-            fetch('/Cart/Remove', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ cartDetailId })
-            })
-            .then(r => r.json())
-            .then(data => {
-                if (data.success) location.reload();
-                else alert('Lỗi xóa sản phẩm');
+            $.ajax({
+                url: '/Cart/Remove',
+                type: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify({ cartDetailId }),
+                success: function(response) {
+                    if (response.success) {
+                        // ✅ Animation fadeOut rồi remove
+                        const $card = $(`.cart-item-card[data-id="${cartDetailId}"]`);
+                        $card.fadeOut(300, function() {
+                            $(this).remove();
+
+                            // ✅ Kiểm tra nếu giỏ hàng rỗng
+                            if ($('.cart-item-card').length === 0) {
+                                location.reload(); // Reload để hiện empty cart message
+                            } else {
+                                updateCartSummary();
+                                toastr.success('✓ Đã xóa sản phẩm');
+                            }
+                        });
+                    } else {
+                        toastr.error('✗ Không thể xóa sản phẩm');
+                    }
+                },
+                error: function() {
+                    toastr.error('✗ Không thể xóa sản phẩm');
+                }
             });
         }
 
+        // ===== CLEAR CART =====
         function clearCart() {
-            fetch('/Cart/Clear', { method: 'POST' })
-            .then(() => location.reload());
+            $.ajax({
+                url: '/Cart/Clear',
+                type: 'POST',
+                success: function() {
+                    Swal.fire({
+                        toast: true,
+                        position: 'top-end',
+                        icon: 'success',
+                        title: 'Đã xóa toàn bộ giỏ hàng',
+                        showConfirmButton: false,
+                        timer: 2000
+                    }).then(() => {
+                        location.reload();
+                    });
+                },
+                error: function() {
+                    toastr.error('✗ Không thể xóa giỏ hàng');
+                    $('#btnClearCart').prop('disabled', false);
+                    $('#btnClearCart').html('<i class="fas fa-trash"></i><span>Clear Cart</span>');
+                }
+            });
+        }
+
+        // ===== UPDATE CART COUNT =====
+        function updateCartCount() {
+            $.ajax({
+                url: '/Cart/GetCount',
+                type: 'GET',
+                success: function(data) {
+                    if (data && typeof data.count !== 'undefined') {
+                        $('#checkout_items').text(data.count);
+                    }
+                }
+            });
+        }
+
+        // ===== HELPER FUNCTIONS =====
+        function removeOutOfStock(cartDetailId) {
+            removeItem(cartDetailId);
+        }
+
+        function adjustToStock(cartDetailId, maxQuantity) {
+            const $card = $(`.cart-item-card[data-id="${cartDetailId}"]`);
+            const $btnGroup = $card.find('.qty-btn-group');
+            updateQuantity(cartDetailId, maxQuantity, $btnGroup, $card, '');
         }
     </script>
 }

@@ -22,7 +22,7 @@ namespace WebQuanLyBanQuanAo.Controllers
                 return NotFound();
             }
 
-            // Tách productId từ slug (format: ao-len-nam-83)
+            // Tách productId từ slug
             var parts = id.Split('-');
             if (parts.Length == 0 || !int.TryParse(parts[^1], out int productId))
             {
@@ -43,7 +43,7 @@ namespace WebQuanLyBanQuanAo.Controllers
                 return NotFound();
             }
 
-            // Lấy danh sách Size và Color có sẵn cho sản phẩm này
+            // Load sizes và colors
             ViewBag.AvailableSizes = product.TbDetailProducts
                 .Where(x => x.Size != null)
                 .Select(x => x.Size)
@@ -61,8 +61,7 @@ namespace WebQuanLyBanQuanAo.Controllers
             return View(product);
         }
 
-        // GET: /Detail/GetVariantDetails
-        // AJAX endpoint được gọi từ JavaScript
+        // GET: /Detail/GetVariantDetails (AJAX)
         [HttpGet]
         public IActionResult GetVariantDetails(int productId, int sizeId, int colorId)
         {

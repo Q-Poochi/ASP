@@ -91,6 +91,19 @@ namespace WebQuanLyBanQuanAo.Controllers
             {
                 Console.WriteLine($"[UpdateQuantity] CartDetailID: {request.CartDetailId}, Quantity: {request.Quantity}");
 
+                // ✅ VALIDATE TRƯỚC KHI UPDATE
+                var validation = await _cartService.ValidateCartItemAsync(request.CartDetailId, request.Quantity);
+
+                if (!validation.Success)
+                {
+                    return Json(new
+                    {
+                        success = false,
+                        message = validation.Message,
+                        maxQuantity = validation.MaxQuantity
+                    });
+                }
+
                 var result = await _cartService.UpdateQuantityAsync(request.CartDetailId, request.Quantity);
 
                 if (result)
@@ -131,6 +144,7 @@ namespace WebQuanLyBanQuanAo.Controllers
                 return Json(new { success = false, message = ex.Message });
             }
         }
+
 
         // POST: /Cart/Clear
         [HttpPost]
@@ -181,7 +195,8 @@ namespace WebQuanLyBanQuanAo.Controllers
         }
     }
 
-    // Request models for JSON deserialization
+
+    // ✅ REQUEST MODELS
     public class UpdateQuantityRequest
     {
         public int CartDetailId { get; set; }

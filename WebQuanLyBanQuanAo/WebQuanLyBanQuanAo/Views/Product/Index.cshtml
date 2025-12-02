@@ -193,7 +193,8 @@
 												@* Product Info *@
 												<div class="product_info">
 													<h6 class="product_name">
-														<a href="@Url.Action("Detail", "Product", new { id = product.Id, alias = product.Alias })">@product.Title</a>
+														@* SỬA: Từ Product/Detail sang Detail/Index *@
+														<a href="/Detail/Index/@(product.Alias)-@product.Id">@product.Title</a>
 													</h6>
 													<div class="product_price">
 														@if (isOnSale)
@@ -209,9 +210,8 @@
 												</div>
 											</div>
 											<div class="red_button add_to_cart_button">
-												<a href="@Url.Action("Detail", "Product", new { id = product.Id, alias = product.Alias })">
-													Xem chi tiết
-												</a>
+												@* SỬA: Từ Product/Detail sang Detail/Index *@
+												<a href="/Detail/Index/@(product.Alias)-@product.Id">Xem chi tiết</a>
 											</div>
 										</div>
 									}

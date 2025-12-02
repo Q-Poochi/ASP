@@ -20,10 +20,10 @@ namespace WebQuanLyBanQuanAo.Models.EF
         public int CartID { get; set; }
 
         [StringLength(450)]
-        public string? UserID { get; set; } // Null nếu chưa login (Guest)
+        public string? UserID { get; set; }
 
         [StringLength(100)]
-        public string? SessionID { get; set; } // Cho guest user
+        public string? SessionID { get; set; }
 
         [Column(TypeName = "datetime")]
         public DateTime CreateDate { get; set; }
@@ -33,10 +33,13 @@ namespace WebQuanLyBanQuanAo.Models.EF
 
         public bool IsActive { get; set; } = true;
 
-        // Navigation
+        [ForeignKey("UserID")]
+        public virtual ApplicationUser? User { get; set; }
+
+        // Navigation Property
         public virtual ICollection<TbCartDetail> TbCartDetails { get; set; }
 
-        // Calculated properties
+        // Các thuộc tính không ánh xạ vào DB (NotMapped)
         [NotMapped]
         public int TotalItems => TbCartDetails?.Sum(x => x.Quantity) ?? 0;
 

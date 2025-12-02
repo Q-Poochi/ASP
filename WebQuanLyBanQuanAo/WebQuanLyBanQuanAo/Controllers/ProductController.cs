@@ -99,7 +99,7 @@ namespace WebQuanLyBanQuanAo.Controllers
                 .OrderBy(x => x.SortOrder)
                 .ToList();
 
-            return View(product);
+            return RedirectToAction("Index", "Detail", new { id = slug });
         }
 
         // GET: /Product/GetVariantDetails

@@ -1,29 +1,28 @@
 ﻿using Microsoft.AspNetCore.Identity;
-using System;
 using System.ComponentModel.DataAnnotations;
+using WebQuanLyBanQuanAo.Models.EF;
 
 namespace WebQuanLyBanQuanAo.Models
 {
     public class ApplicationUser : IdentityUser
     {
-        [Required(ErrorMessage = "Họ tên không được để trống")]
-        [StringLength(100)]
-        public string FullName { get; set; } = string.Empty;
+        [MaxLength(100)]
+        public string? FullName { get; set; }
 
-        [StringLength(200)]
+        [MaxLength(255)]
         public string? Address { get; set; }
 
-        [DataType(DataType.Date)]
         public DateTime? DateOfBirth { get; set; }
 
-        [StringLength(10)]
+        [MaxLength(20)]
         public string? Gender { get; set; }
 
-        [StringLength(255)]
-        public string? AvatarUrl { get; set; }
+        public DateTime CreatedDate { get; set; } = DateTime.Now;
 
         public bool IsActive { get; set; } = true;
 
-        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+        // Navigation
+        public virtual ICollection<TbCart>? TbCarts { get; set; }
+        public virtual ICollection<TbOrder>? TbOrders { get; set; }
     }
 }

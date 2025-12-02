@@ -5,6 +5,7 @@ using WebQuanLyBanQuanAo.Models.EF;
 
 namespace WebQuanLyBanQuanAo.Services
 {
+    // ✅ INTERFACE - CHỈ ĐỊNH NGHĨA 1 LẦN DUY NHẤT
     public interface ICartService
     {
         Task<TbCart> GetOrCreateCartAsync(string? userId, string sessionId);
@@ -14,8 +15,12 @@ namespace WebQuanLyBanQuanAo.Services
         Task<bool> ClearCartAsync(string? userId, string sessionId);
         Task<TbCart?> GetCartWithDetailsAsync(string? userId, string sessionId);
         Task<int> GetCartItemCountAsync(string? userId, string sessionId);
+
+        // ✅ THÊM METHOD MỚI CHO VALIDATION
+        Task<(bool Success, string Message, int MaxQuantity)> ValidateCartItemAsync(int cartDetailId, int requestedQuantity);
     }
 
+    // ✅ IMPLEMENTATION CLASS
     public class CartService : ICartService
     {
         private readonly ApplicationDbContext _context;
@@ -112,7 +117,7 @@ namespace WebQuanLyBanQuanAo.Services
                         return false;
 
                     existingItem.Quantity += quantity;
-                    existingItem.Price = price; // Cập nhật giá mới
+                    existingItem.Price = price;
                 }
                 else
                 {
@@ -124,7 +129,7 @@ namespace WebQuanLyBanQuanAo.Services
                         DetailProductID = detailProductId,
                         Quantity = quantity,
                         Price = price,
-                        AddedDate = DateTime.Now // ✅ ĐÃ SỬA
+                        AddedDate = DateTime.Now
                     };
 
                     _context.TbCartDetails.Add(cartDetail);
@@ -137,7 +142,6 @@ namespace WebQuanLyBanQuanAo.Services
             }
             catch (Exception ex)
             {
-                // Log error nếu cần
                 Console.WriteLine($"Error in AddToCartAsync: {ex.Message}");
                 return false;
             }
@@ -168,7 +172,6 @@ namespace WebQuanLyBanQuanAo.Services
                     cartDetail.Quantity = quantity;
                 }
 
-                // Cập nhật ModifiedDate của Cart
                 if (cartDetail.Cart != null)
                 {
                     cartDetail.Cart.ModifiedDate = DateTime.Now;
@@ -184,6 +187,27 @@ namespace WebQuanLyBanQuanAo.Services
             }
         }
 
+        // ✅ VALIDATION METHOD
+        public async Task<(bool Success, string Message, int MaxQuantity)> ValidateCartItemAsync(int cartDetailId, int requestedQuantity)
+        {
+            var cartDetail = await _context.TbCartDetails
+                .Include(cd => cd.DetailProduct)
+                .FirstOrDefaultAsync(cd => cd.CartDetailID == cartDetailId);
+
+            if (cartDetail == null)
+                return (false, "Cart item not found", 0);
+
+            if (cartDetail.DetailProduct == null)
+                return (false, "Product variant not found", 0);
+
+            var availableStock = cartDetail.DetailProduct.Quantity;
+
+            if (requestedQuantity > availableStock)
+                return (false, $"Only {availableStock} items available", availableStock);
+
+            return (true, "OK", availableStock);
+        }
+
         public async Task<bool> RemoveFromCartAsync(int cartDetailId)
         {
             try
@@ -197,7 +221,6 @@ namespace WebQuanLyBanQuanAo.Services
 
                 _context.TbCartDetails.Remove(cartDetail);
 
-                // Cập nhật ModifiedDate của Cart
                 if (cartDetail.Cart != null)
                 {
                     cartDetail.Cart.ModifiedDate = DateTime.Now;

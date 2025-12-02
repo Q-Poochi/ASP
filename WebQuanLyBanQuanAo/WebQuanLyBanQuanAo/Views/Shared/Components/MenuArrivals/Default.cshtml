@@ -1,5 +1,6 @@
 ﻿@model WebQuanLyBanQuanAo.Models.ViewModels.MenuArrivalsViewModel
 
+
 @if (Model != null && Model.Products.Any())
 {
     <div class="row">
@@ -68,7 +69,7 @@
                             <div class="product_info">
                                 <h6 class="product_name">
                                     @* Link tới Product/Detail *@
-                                    <a href="/Product/Detail/@(item.Alias)-@item.Id">@item.Title</a>
+                                    <a href="/Detail/Index/@(item.Alias)-@item.Id">@item.Title</a>
                                 </h6>
 
                                 <div class="product_price">
