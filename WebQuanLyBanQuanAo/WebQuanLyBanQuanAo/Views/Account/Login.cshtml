@@ -20,7 +20,7 @@
             padding: 0;
             box-sizing: border-box;
         }
-        <h1> Hello  </h1>
+        
 
         body {
             font-family: 'Poppins', sans-serif;
@@ -828,14 +828,23 @@
             </div>
 
             <div class="social-login">
-                <button class="social-btn">
-                    <i class="fab fa-google google"></i>
-                    <span>Google</span>
-                </button>
-                <button class="social-btn">
-                    <i class="fab fa-facebook-f facebook"></i>
-                    <span>Facebook</span>
-                </button>
+                @* Google Login *@
+                <form asp-controller="Account" asp-action="LoginWithGoogle" method="get" style="flex: 1;">
+                    <input type="hidden" name="returnUrl" value="@ViewData["ReturnUrl"]" />
+                    <button type="submit" class="social-btn">
+                        <i class="fab fa-google" style="color: #DB4437;"></i>
+                        <span>Google</span>
+                    </button>
+                </form>
+
+                @* Facebook Login *@
+                <form asp-controller="Account" asp-action="LoginWithFacebook" method="get" style="flex: 1;">
+                    <input type="hidden" name="returnUrl" value="@ViewData["ReturnUrl"]" />
+                    <button type="submit" class="social-btn">
+                        <i class="fab fa-facebook-f" style="color: #4267B2;"></i>
+                        <span>Facebook</span>
+                    </button>
+                </form>
             </div>
 
             < <div class="register-link">
@@ -843,5 +852,56 @@
             </div>
         </div>
     </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        // Show success/error messages
+        @if (TempData["Success"] != null)
+        {
+                <text>
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Đăng nhập để đặt hàng!',
+                  
+                    confirmButtonColor: '#dc2626',s
+                    timer: 3000,
+                    showConfirmButton: false
+                });
+                </text>
+        }
+
+        @if (TempData["Error"] != null)
+        {
+                <text>
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Lỗi!',
+                    text: '@TempData["Error"]',
+                    confirmButtonColor: '#dc2626'
+                });
+                </text>
+        }
+
+        // Handle OAuth errors from query string
+        const urlParams = new URLSearchParams(window.location.search);
+        const error = urlParams.get('error');
+
+        if (error === 'google_failed') {
+            Swal.fire({
+                icon: 'error',
+                title: 'Đăng nhập Google thất bại',
+                text: 'Vui lòng thử lại hoặc sử dụng phương thức khác.',
+                confirmButtonColor: '#dc2626'
+            });
+        } else if (error === 'facebook_failed') {
+            Swal.fire({
+                icon: 'error',
+                title: 'Đăng nhập Facebook thất bại',
+                text: 'Vui lòng thử lại hoặc sử dụng phương thức khác.',
+                confirmButtonColor: '#dc2626'
+            });
+        }
+    </script>
+
 </body>
 </html>

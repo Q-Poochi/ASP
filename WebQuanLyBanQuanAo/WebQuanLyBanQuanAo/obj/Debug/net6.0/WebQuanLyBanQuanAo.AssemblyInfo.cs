@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("WebQuanLyBanQuanAo")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c1d2fdf72e303f141f722ae4c79ea5da04e25083")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+873a35bcef4db0fb2efb29de0a837d26f13067fe")]
 [assembly: System.Reflection.AssemblyProductAttribute("WebQuanLyBanQuanAo")]
 [assembly: System.Reflection.AssemblyTitleAttribute("WebQuanLyBanQuanAo")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -1,0 +1,17 @@
+﻿@{
+    ViewData["Title"] = "Kết quả thanh toán";
+}
+
+<div class="container text-center mt-5">
+    <h2>Kết quả giao dịch</h2>
+    <div class="alert alert-info">
+        @ViewBag.Message
+    </div>
+
+    @if (ViewBag.Amount != null)
+    {
+        <p>Số tiền: @(long.Parse(ViewBag.Amount) / 100) VND</p>
+    }
+
+    <a href="/" class="btn btn-primary">Về trang chủ</a>
+</div>

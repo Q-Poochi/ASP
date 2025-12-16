@@ -337,6 +337,7 @@ namespace WebQuanLyBanQuanAo.Areas.admin.Controllers
                     return Json(new { success = false, message = "Không tìm thấy sản phẩm!" });
                 }
 
+                // ✅ BƯỚC 1: Kiểm tra sản phẩm đã có trong đơn hàng chưa
                 var hasOrders = await _dbconnect.TbOrderDetails
                     .AnyAsync(x => x.ProductID == id);
 
@@ -349,34 +350,62 @@ namespace WebQuanLyBanQuanAo.Areas.admin.Controllers
                     });
                 }
 
+                // ✅ BƯỚC 2: Lấy danh sách DetailProduct IDs
                 var detailProductIds = await _dbconnect.TbDetailProducts
                     .Where(x => x.ProductID == id)
                     .Select(x => x.Id)
                     .ToListAsync();
 
+                Console.WriteLine($"[Delete Product] Found {detailProductIds.Count} detail products for product ID {id}");
+
+                // ✅ BƯỚC 3: XÓA CARTDETAIL TRƯỚC TIÊN (QUAN TRỌNG!)
+                if (detailProductIds.Any())
+                {
+                    var cartDetailsToRemove = await _dbconnect.TbCartDetails
+                        .Where(cd => detailProductIds.Contains(cd.DetailProductID))
+                        .ToListAsync();
+
+                    if (cartDetailsToRemove.Any())
+                    {
+                        _dbconnect.TbCartDetails.RemoveRange(cartDetailsToRemove);
+                        await _dbconnect.SaveChangesAsync();
+                        Console.WriteLine($"[Delete Product] ✅ Removed {cartDetailsToRemove.Count} cart items");
+                    }
+                    else
+                    {
+                        Console.WriteLine($"[Delete Product] No cart items found");
+                    }
+                }
+
+                // ✅ BƯỚC 4: Xóa hình ảnh của DetailProduct
                 if (detailProductIds.Any())
                 {
                     var detailImages = await _dbconnect.TbProductImages
-                        .Where(x => x.DetailProductId.HasValue && detailProductIds.Contains(x.DetailProductId.Value))
+// Kiểm tra khác null và lấy giá trị
+.Where(x => x.DetailProductId != null && detailProductIds.Contains(x.DetailProductId.Value))
                         .ToListAsync();
 
                     if (detailImages.Any())
                     {
                         _dbconnect.TbProductImages.RemoveRange(detailImages);
                         await _dbconnect.SaveChangesAsync();
+                        Console.WriteLine($"[Delete Product] ✅ Removed {detailImages.Count} detail product images");
                     }
                 }
 
+                // ✅ BƯỚC 5: Xóa hình ảnh của Product chính (FIXED)
                 var productImages = await _dbconnect.TbProductImages
-                    .Where(x => x.ProductId == id && !x.DetailProductId.HasValue)
+                    .Where(x => x.ProductId == id && (!x.DetailProductId.HasValue || x.DetailProductId.Value == 0))
                     .ToListAsync();
 
                 if (productImages.Any())
                 {
                     _dbconnect.TbProductImages.RemoveRange(productImages);
                     await _dbconnect.SaveChangesAsync();
+                    Console.WriteLine($"[Delete Product] ✅ Removed {productImages.Count} product images");
                 }
 
+                // ✅ BƯỚC 6: Xóa DetailProducts
                 if (detailProductIds.Any())
                 {
                     var detailProducts = await _dbconnect.TbDetailProducts
@@ -385,10 +414,14 @@ namespace WebQuanLyBanQuanAo.Areas.admin.Controllers
 
                     _dbconnect.TbDetailProducts.RemoveRange(detailProducts);
                     await _dbconnect.SaveChangesAsync();
+                    Console.WriteLine($"[Delete Product] ✅ Removed {detailProducts.Count} detail products");
                 }
 
+                // ✅ BƯỚC 7: Xóa Product
                 _dbconnect.TbProducts.Remove(item);
                 await _dbconnect.SaveChangesAsync();
+
+                Console.WriteLine($"[Delete Product] ✅ Successfully deleted product '{item.Title}' (ID: {id})");
 
                 var message = $"Đã xóa sản phẩm '{item.Title}' thành công!";
                 if (detailProductIds.Any())
@@ -400,6 +433,9 @@ namespace WebQuanLyBanQuanAo.Areas.admin.Controllers
             }
             catch (Exception ex)
             {
+                Console.WriteLine($"[Delete Product] ❌ Error: {ex.Message}");
+                Console.WriteLine($"[Delete Product] Stack Trace: {ex.StackTrace}");
+
                 return Json(new
                 {
                     success = false,

@@ -1,0 +1,445 @@
+﻿@model IEnumerable<WebQuanLyBanQuanAo.Models.EF.TbProductReview>
+@{
+    ViewData["Title"] = "Quản lý đánh giá";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+    var currentStatus = ViewBag.CurrentStatus as string;
+}
+<div class="content-header">
+    <div class="container-fluid">
+        <div class="row mb-2">
+            <div class="col-sm-6">
+                <h1 class="m-0">Quản lý đánh giá sản phẩm</h1>
+            </div>
+            <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-right">
+                    <li class="breadcrumb-item"><a href="/Admin">Dashboard</a></li>
+                    <li class="breadcrumb-item active">Reviews</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="content">
+    <div class="container-fluid">
+
+        <!-- Statistics Cards - Centered -->
+        <div class="row justify-content-center mb-4">
+            <div class="col-lg-10">
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="small-box bg-warning">
+                            <div class="inner">
+                                <h3>@ViewBag.PendingCount</h3>
+                                <p>Chờ duyệt</p>
+                            </div>
+                            <div class="icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <a href="/Admin/ReviewManagement?status=pending" class="small-box-footer">
+                                Xem chi tiết <i class="fas fa-arrow-circle-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="small-box bg-success">
+                            <div class="inner">
+                                <h3>@ViewBag.ApprovedCount</h3>
+                                <p>Đã duyệt</p>
+                            </div>
+                            <div class="icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <a href="/Admin/ReviewManagement?status=approved" class="small-box-footer">
+                                Xem chi tiết <i class="fas fa-arrow-circle-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="small-box bg-danger">
+                            <div class="inner">
+                                <h3>@ViewBag.RejectedCount</h3>
+                                <p>Đã từ chối</p>
+                            </div>
+                            <div class="icon">
+                                <i class="fas fa-times-circle"></i>
+                            </div>
+                            <a href="/Admin/ReviewManagement?status=rejected" class="small-box-footer">
+                                Xem chi tiết <i class="fas fa-arrow-circle-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="small-box bg-info">
+                            <div class="inner">
+                                <h3>@ViewBag.TotalReviews</h3>
+                                <p>Tổng cộng</p>
+                            </div>
+                            <div class="icon">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <a href="/Admin/ReviewManagement?status=all" class="small-box-footer">
+                                Xem tất cả <i class="fas fa-arrow-circle-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content - Centered -->
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="card">
+                    <div class="card-header">
+                        <ul class="nav nav-pills">
+                            <li class="nav-item">
+                                <a class="nav-link @(currentStatus == "pending" ? "active" : "")"
+                                   href="/Admin/ReviewManagement?status=pending">
+                                    <i class="fas fa-clock"></i> Chờ duyệt
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link @(currentStatus == "approved" ? "active" : "")"
+                                   href="/Admin/ReviewManagement?status=approved">
+                                    <i class="fas fa-check"></i> Đã duyệt
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link @(currentStatus == "rejected" ? "active" : "")"
+                                   href="/Admin/ReviewManagement?status=rejected">
+                                    <i class="fas fa-times"></i> Đã từ chối
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link @(currentStatus == "all" ? "active" : "")"
+                                   href="/Admin/ReviewManagement?status=all">
+                                    <i class="fas fa-list"></i> Tất cả
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="card-body">
+                        @if (currentStatus == "pending")
+                        {
+                            <div class="mb-3">
+                                <button type="button" class="btn btn-success btn-lg" onclick="bulkApprove()">
+                                    <i class="fas fa-check"></i> Duyệt đã chọn
+                                </button>
+                                <button type="button" class="btn btn-outline-secondary btn-lg" onclick="selectAll()">
+                                    <i class="fas fa-check-square"></i> Chọn tất cả
+                                </button>
+                            </div>
+                        }
+
+                        <div class="table-responsive">
+                            <table class="table table-hover table-bordered align-middle">
+                                <thead class="bg-light text-center">
+                                    <tr>
+                                        @if (currentStatus == "pending")
+                                        {
+                                            <th width="50"><input type="checkbox" id="checkAll"></th>
+                                        }
+                                        <th width="200">Sản phẩm</th>
+                                        <th width="180">Người đánh giá</th>
+                                        <th width="120">Đánh giá</th>
+                                        <th>Nội dung</th>
+                                        <th width="130">Ngày tạo</th>
+                                        <th width="100">Trạng thái</th>
+                                        <th width="180">Thao tác</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var review in Model)
+                                    {
+                                        var images = string.IsNullOrEmpty(review.ReviewImages)
+                                        ? new List<string>()
+                                        : System.Text.Json.JsonSerializer.Deserialize<List<string>>(review.ReviewImages);
+
+                                        <tr data-review-id="@review.ReviewID">
+                                            @if (currentStatus == "pending")
+                                            {
+                                                <td class="text-center">
+                                                    <input type="checkbox" class="review-checkbox" value="@review.ReviewID">
+                                                </td>
+                                            }
+                                            <td class="text-left">
+                                                <a href="/Detail/Index/@review.ProductID" target="_blank">
+                                                    @review.Product?.Title
+                                                </a>
+                                            </td>
+                                            <td class="text-left">
+                                                <div>
+                                                    <strong>@(review.ReviewerName ?? "Anonymous")</strong>
+                                                    @if (review.IsVerifiedPurchase)
+                                                    {
+                                                        <span class="badge badge-success badge-sm ml-1">
+                                                            <i class="fas fa-check"></i> Đã mua
+                                                        </span>
+                                                    }
+                                                </div>
+                                                <small class="text-muted">@review.ReviewerEmail</small>
+                                            </td>
+                                            <td class="text-center">
+                                                <div class="rating">
+                                                    @for (int i = 1; i <= 5; i++)
+                                                    {
+                                                        <i class="@(i <= review.Rating ? "fas" : "far") fa-star text-warning"></i>
+                                                    }
+                                                </div>
+                                                <small class="text-muted">@review.Rating/5 sao</small>
+                                            </td>
+                                            <td class="text-left">
+                                                @if (!string.IsNullOrEmpty(review.ReviewTitle))
+                                                {
+                                                    <strong class="d-block mb-1">@review.ReviewTitle</strong>
+                                                }
+                                            <div class="review-content">
+                                                @(review.ReviewContent.Length > 150
+                                                                                                ? review.ReviewContent.Substring(0, 150) + "..."
+                                                                                                : review.ReviewContent)
+                                            </div>
+                                            @if (images != null && images.Any())
+                                                {
+                                                    <div class="mt-2">
+                                                        @foreach (var img in images.Take(3))
+                                                        {
+                                                            <img src="@img" class="img-thumbnail"
+                                                                 style="width: 50px; height: 50px; object-fit: cover; margin-right: 5px;">
+                                                        }
+                                                        @if (images.Count > 3)
+                                                        {
+                                                            <span class="badge badge-info">+@(images.Count - 3)</span>
+                                                        }
+                                                    </div>
+                                                }
+                                            </td>
+                                            <td class="text-center">
+                                                <small>@review.CreatedDate.ToString("dd/MM/yyyy")<br />@review.CreatedDate.ToString("HH:mm")</small>
+                                            </td>
+                                            <td class="text-center">
+                                                @if (review.IsApproved && review.IsActive)
+                                                {
+                                                    <span class="badge badge-success badge-lg">Đã duyệt</span>
+                                                }
+                                                else if (!review.IsActive)
+                                                {
+                                                    <span class="badge badge-danger badge-lg">Đã từ chối</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="badge badge-warning badge-lg">Chờ duyệt</span>
+                                                }
+                                            </td>
+                                            <td>
+                                                <div class="btn-group-vertical btn-group-sm w-100">
+                                                    <a href="/Admin/ReviewManagement/Details/@review.ReviewID"
+                                                       class="btn btn-info">
+                                                        <i class="fas fa-eye"></i> Xem
+                                                    </a>
+                                                    @if (!review.IsApproved && review.IsActive)
+                                                    {
+                                                        <button class="btn btn-success"
+                                                                onclick="approveReview(@review.ReviewID)">
+                                                            <i class="fas fa-check"></i> Duyệt
+                                                        </button>
+                                                        <button class="btn btn-danger"
+                                                                onclick="rejectReview(@review.ReviewID)">
+                                                            <i class="fas fa-times"></i> Từ chối
+                                                        </button>
+                                                    }
+                                                    else if (review.IsApproved && review.IsActive)
+                                                    {
+                                                        <button class="btn btn-warning"
+                                                                onclick="rejectReview(@review.ReviewID)">
+                                                            <i class="fas fa-ban"></i> Hủy duyệt
+                                                        </button>
+                                                    }
+                                                    <button class="btn btn-outline-danger"
+                                                            onclick="deleteReview(@review.ReviewID)">
+                                                        <i class="fas fa-trash"></i> Xóa
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+
+                        @if (ViewBag.TotalPages > 1)
+                        {
+                            <nav class="mt-4">
+                                <ul class="pagination justify-content-center">
+                                    @for (int i = 1; i <= ViewBag.TotalPages; i++)
+                                    {
+                                        <li class="page-item @(i == ViewBag.CurrentPage ? "active" : "")">
+                                            <a class="page-link" href="/Admin/ReviewManagement?status=@currentStatus&page=@i">@i</a>
+                                        </li>
+                                    }
+                                </ul>
+                            </nav>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+
+@section Scripts {
+    <script>
+        $('#checkAll').on('change', function() {
+            $('.review-checkbox').prop('checked', this.checked);
+        });
+
+        function selectAll() {
+            $('.review-checkbox').prop('checked', true);
+        }
+
+        function approveReview(reviewId) {
+            if (!confirm('Bạn có chắc muốn duyệt review này?')) return;
+
+            $.ajax({
+                url: '/Admin/ReviewManagement/Approve/' + reviewId,
+                type: 'POST',
+                success: function(response) {
+                    if (response.success) {
+                        toastr.success(response.message);
+                        setTimeout(() => location.reload(), 1000);
+                    } else {
+                        toastr.error(response.message || 'Có lỗi xảy ra');
+                    }
+                },
+                error: function() {
+                    toastr.error('Có lỗi xảy ra');
+                }
+            });
+        }
+
+        function rejectReview(reviewId) {
+            if (!confirm('Bạn có chắc muốn từ chối review này?')) return;
+
+            $.ajax({
+                url: '/Admin/ReviewManagement/Reject/' + reviewId,
+                type: 'POST',
+                success: function(response) {
+                    if (response.success) {
+                        toastr.success(response.message);
+                        setTimeout(() => location.reload(), 1000);
+                    } else {
+                        toastr.error(response.message || 'Có lỗi xảy ra');
+                    }
+                },
+                error: function() {
+                    toastr.error('Có lỗi xảy ra');
+                }
+            });
+        }
+
+        function deleteReview(reviewId) {
+            if (!confirm('Bạn có chắc muốn xóa vĩnh viễn review này?')) return;
+
+            $.ajax({
+                url: '/Admin/ReviewManagement/Delete/' + reviewId,
+                type: 'POST',
+                success: function(response) {
+                    if (response.success) {
+                        toastr.success(response.message);
+                        $('tr[data-review-id="' + reviewId + '"]').fadeOut(400, function() {
+                            $(this).remove();
+                        });
+                    } else {
+                        toastr.error(response.message || 'Có lỗi xảy ra');
+                    }
+                },
+                error: function() {
+                    toastr.error('Có lỗi xảy ra');
+                }
+            });
+        }
+
+        function bulkApprove() {
+            var selectedIds = $('.review-checkbox:checked').map(function() {
+                return parseInt($(this).val());
+            }).get();
+
+            if (selectedIds.length === 0) {
+                toastr.warning('Vui lòng chọn ít nhất 1 review');
+                return;
+            }
+
+            if (!confirm(`Bạn có chắc muốn duyệt ${selectedIds.length} review đã chọn?`)) return;
+
+            $.ajax({
+                url: '/Admin/ReviewManagement/BulkApprove',
+                type: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify(selectedIds),
+                success: function(response) {
+                    if (response.success) {
+                        toastr.success(response.message);
+                        setTimeout(() => location.reload(), 1000);
+                    } else {
+                        toastr.error(response.message || 'Có lỗi xảy ra');
+                    }
+                },
+                error: function() {
+                    toastr.error('Có lỗi xảy ra');
+                }
+            });
+        }
+    </script>
+}
+
+<style>
+    .small-box {
+        border-radius: 0.5rem;
+        box-shadow: 0 0 1px rgba(0,0,0,.125), 0 1px 3px rgba(0,0,0,.2);
+        transition: transform 0.2s;
+    }
+
+        .small-box:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 8px rgba(0,0,0,.2);
+        }
+
+    .review-content {
+        word-wrap: break-word;
+        line-height: 1.5;
+    }
+
+    .btn-group-vertical .btn {
+        margin-bottom: 3px;
+        font-weight: 500;
+    }
+
+    .table td, .table th {
+        vertical-align: middle;
+        padding: 12px 8px;
+    }
+
+    .badge-lg {
+        font-size: 0.9rem;
+        padding: 0.4rem 0.8rem;
+    }
+
+    .card {
+        box-shadow: 0 0 1px rgba(0,0,0,.125), 0 1px 3px rgba(0,0,0,.2);
+    }
+
+    .nav-pills .nav-link {
+        font-weight: 500;
+        margin-right: 5px;
+    }
+
+        .nav-pills .nav-link:hover {
+            background-color: #f4f6f9;
+        }
+
+        .nav-pills .nav-link.active {
+            font-weight: 600;
+        }
+</style>

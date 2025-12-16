@@ -95,7 +95,13 @@ namespace WebQuanLyBanQuanAo.Areas.admin.Controllers
         [HttpPost]
         [ValidateAntiForgeryToken]
         [Route("addvariant")]
-        public async Task<IActionResult> AddVariant(string sizes, string colors, int quantity, decimal? priceAdjustment, List<string> images)
+        public async Task<IActionResult> AddVariant(
+            string sizes,
+            string colors,
+            string colorCodes,
+            int quantity,
+            decimal? priceAdjustment,
+            List<string> images)
         {
             try
             {
@@ -110,6 +116,21 @@ namespace WebQuanLyBanQuanAo.Areas.admin.Controllers
 
                 var product = JsonConvert.DeserializeObject<TbProduct>(productDataJson);
 
+                // ✅ VALIDATE DỮ LIỆU TRƯỚC KHI LƯU
+                if (string.IsNullOrWhiteSpace(product?.Title))
+                {
+                    TempData["Error"] = "Tên sản phẩm không được để trống!";
+                    TempData["ProductData"] = productDataJson;
+                    return RedirectToAction("Add");
+                }
+
+                if (product.Title.Length > 150)
+                {
+                    TempData["Error"] = "Tên sản phẩm không được quá 150 ký tự!";
+                    TempData["ProductData"] = productDataJson;
+                    return RedirectToAction("Add");
+                }
+
                 // ========== BƯỚC 1: LƯU SẢN PHẨM ==========
                 product.CreateDate = DateTime.Now;
                 product.ModifierDate = DateTime.Now;
@@ -118,8 +139,25 @@ namespace WebQuanLyBanQuanAo.Areas.admin.Controllers
                 product.Price = 0;
                 product.PriceSale = null;
 
+                // ✅ ĐẢM BẢO CÁC TRƯỜNG BẮT BUỘC
+                if (string.IsNullOrWhiteSpace(product.Alias))
+                {
+                    product.Alias = product.Title;
+                }
+
                 _dbconnect.TbProducts.Add(product);
-                await _dbconnect.SaveChangesAsync();
+
+                try
+                {
+                    await _dbconnect.SaveChangesAsync();
+                }
+                catch (DbUpdateException dbEx)
+                {
+                    var innerMsg = dbEx.InnerException?.InnerException?.Message ?? dbEx.InnerException?.Message ?? dbEx.Message;
+                    TempData["Error"] = $"Lỗi lưu sản phẩm: {innerMsg}";
+                    TempData["ProductData"] = productDataJson;
+                    return RedirectToAction("Add");
+                }
 
                 int productId = product.Id;
 
@@ -175,6 +213,24 @@ namespace WebQuanLyBanQuanAo.Areas.admin.Controllers
                     return RedirectToAction("Add");
                 }
 
+                // ✅ TẠO DICTIONARY ÁNH XẠ TÊN MÀU -> MÃ MÀU
+                var colorCodeDict = new Dictionary<string, string>();
+                if (!string.IsNullOrEmpty(colorCodes))
+                {
+                    try
+                    {
+                        var colorCodePairs = JsonConvert.DeserializeObject<Dictionary<string, string>>(colorCodes);
+                        if (colorCodePairs != null)
+                        {
+                            colorCodeDict = colorCodePairs;
+                        }
+                    }
+                    catch
+                    {
+                        // Nếu parse lỗi, tiếp tục với dictionary rỗng
+                    }
+                }
+
                 var colorIds = new List<int>();
                 foreach (var colorName in colorList)
                 {
@@ -187,8 +243,10 @@ namespace WebQuanLyBanQuanAo.Areas.admin.Controllers
                     }
                     else
                     {
-                        var random = new Random();
-                        var colorCode = $"#{random.Next(0x1000000):X6}";
+                        // ✅ SỬ DỤNG MÃ MÀU TỪ CLIENT GỬI LÊN
+                        var colorCode = colorCodeDict.ContainsKey(colorName)
+                            ? colorCodeDict[colorName]
+                            : "#000000";
 
                         var newColor = new TbColorManage
                         {
@@ -212,14 +270,26 @@ namespace WebQuanLyBanQuanAo.Areas.admin.Controllers
                         var size = await _dbconnect.TbSizeManages.FindAsync(sizeId);
                         var color = await _dbconnect.TbColorManages.FindAsync(colorId);
 
+                        // ✅ TẠO SKU UNIQUE
+                        var timestamp = DateTime.Now.Ticks;
+                        var uniqueId = Guid.NewGuid().ToString().Substring(0, 8);
+                        var sku = $"{product.ProductCode ?? "SP"}-{size?.SizeName}-{color?.ColorName}-{uniqueId}";
+
+                        // ✅ GIỚI HẠN ĐỘ DÀI SKU (max 100 ký tự)
+                        if (sku.Length > 100)
+                        {
+                            sku = sku.Substring(0, 100);
+                        }
+
                         var detail = new TbDetailProduct
                         {
                             ProductID = productId,
                             SizeID = sizeId,
                             ColorID = colorId,
-                            Quantity = quantity,
-                            PriceAdjustment = priceAdjustment,
-                            SKU = $"{product.ProductCode ?? "SP"}-{size?.SizeName}-{color?.ColorName}-{DateTime.Now.Ticks}"
+                            Quantity = quantity, // ✅ Đảm bảo có giá trị
+                            PriceAdjustment = priceAdjustment ?? 0, // ✅ Nếu null thì set = 0
+                            SKU = sku,
+                            IsActive = true
                         };
 
                         _dbconnect.TbDetailProducts.Add(detail);
@@ -227,7 +297,16 @@ namespace WebQuanLyBanQuanAo.Areas.admin.Controllers
                     }
                 }
 
-                await _dbconnect.SaveChangesAsync();
+                try
+                {
+                    await _dbconnect.SaveChangesAsync();
+                }
+                catch (DbUpdateException dbEx)
+                {
+                    var innerMsg = dbEx.InnerException?.InnerException?.Message ?? dbEx.InnerException?.Message ?? dbEx.Message;
+                    TempData["Error"] = $"Lỗi lưu biến thể: {innerMsg}";
+                    return RedirectToAction("Index", new { productId });
+                }
 
                 // ========== BƯỚC 5: XỬ LÝ ẢNH ==========
                 if (images != null && images.Any())
@@ -250,7 +329,20 @@ namespace WebQuanLyBanQuanAo.Areas.admin.Controllers
             }
             catch (Exception ex)
             {
-                TempData["Error"] = $"Có lỗi xảy ra: {ex.Message}";
+                // ✅ HIỂN THỊ CHI TIẾT LỖI
+                var errorMessage = ex.Message;
+
+                if (ex.InnerException != null)
+                {
+                    errorMessage += " | Inner: " + ex.InnerException.Message;
+
+                    if (ex.InnerException.InnerException != null)
+                    {
+                        errorMessage += " | Inner 2: " + ex.InnerException.InnerException.Message;
+                    }
+                }
+
+                TempData["Error"] = $"Có lỗi xảy ra: {errorMessage}";
                 return RedirectToAction("Add", "Products");
             }
         }
@@ -289,14 +381,21 @@ namespace WebQuanLyBanQuanAo.Areas.admin.Controllers
             ViewBag.ExistingColorsJson = JsonConvert.SerializeObject(colorsWithCodes);
             ViewBag.ExistingColors = string.Join(", ", colorsWithCodes.Select(c => c.Name));
 
-            return View("Add"); // View Add.cshtml gốc
+            return View("Add");
         }
 
         // ========== ADD - POST (Cho sản phẩm đã có) ==========
         [HttpPost]
         [ValidateAntiForgeryToken]
         [Route("add/{productId}")]
-        public async Task<IActionResult> AddToExisting(int productId, string sizes, string colors, int quantity, decimal? priceAdjustment, List<string> images)
+        public async Task<IActionResult> AddToExisting(
+            int productId,
+            string sizes,
+            string colors,
+            string colorCodes,
+            int quantity,
+            decimal? priceAdjustment,
+            List<string> images)
         {
             try
             {
@@ -357,6 +456,24 @@ namespace WebQuanLyBanQuanAo.Areas.admin.Controllers
                     return RedirectToAction("AddToExisting", new { productId });
                 }
 
+                // ✅ TẠO DICTIONARY ÁNH XẠ TÊN MÀU -> MÃ MÀU
+                var colorCodeDict = new Dictionary<string, string>();
+                if (!string.IsNullOrEmpty(colorCodes))
+                {
+                    try
+                    {
+                        var colorCodePairs = JsonConvert.DeserializeObject<Dictionary<string, string>>(colorCodes);
+                        if (colorCodePairs != null)
+                        {
+                            colorCodeDict = colorCodePairs;
+                        }
+                    }
+                    catch
+                    {
+                        // Nếu parse lỗi, tiếp tục với dictionary rỗng
+                    }
+                }
+
                 var colorIds = new List<int>();
                 foreach (var colorName in colorList)
                 {
@@ -369,8 +486,10 @@ namespace WebQuanLyBanQuanAo.Areas.admin.Controllers
                     }
                     else
                     {
-                        var random = new Random();
-                        var colorCode = $"#{random.Next(0x1000000):X6}";
+                        // ✅ SỬ DỤNG MÃ MÀU TỪ CLIENT GỬI LÊN
+                        var colorCode = colorCodeDict.ContainsKey(colorName)
+                            ? colorCodeDict[colorName]
+                            : "#000000";
 
                         var newColor = new TbColorManage
                         {

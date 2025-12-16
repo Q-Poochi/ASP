@@ -1,191 +1,207 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using System;
-using System.Linq;
-using System.Threading.Tasks;
 using WebQuanLyBanQuanAo.Data;
+using WebQuanLyBanQuanAo.Models.EF;
+using WebQuanLyBanQuanAo.ViewModel;
 
 namespace WebQuanLyBanQuanAo.ViewComponents
 {
-    public class MenuSaleViewComponent : ViewComponent
+    public class MenuSale : ViewComponent
     {
         private readonly ApplicationDbContext _context;
 
-        public MenuSaleViewComponent(ApplicationDbContext context)
+        public MenuSale(ApplicationDbContext context)
         {
             _context = context;
         }
 
-        // ========================================
-        // CHỌN 1 TRONG 3 PHIÊN BẢN
-        // ========================================
-
-        // ✅ PHIÊN BẢN 1: Sản phẩm đang Sale (IsSale = true)
-        // Hiển thị các sản phẩm được đánh dấu là đang sale
-        public async Task<IViewComponentResult> InvokeAsync()
+        /// <summary>
+        /// Hiển thị sản phẩm giảm giá
+        /// </summary>
+        /// <param name="count">Số lượng sản phẩm hiển thị</param>
+        /// <param name="featuredOnly">Chỉ hiển thị sản phẩm nổi bật</param>
+        public async Task<IViewComponentResult> InvokeAsync(int? count = null, bool featuredOnly = false)
         {
-            try
-            {
-                var saleProducts = await _context.TbProducts
-                    .Where(x => x.IsSale && x.IsActive)
-                    .Include(x => x.CategoryProduct)
-                    .Include(x => x.TbDetailProducts)
-                    .Include(x => x.TbProductImages)
-                    .OrderByDescending(x => x.CreateDate)
-                    .Take(10) // Lấy 10 sản phẩm mới nhất
-                    .ToListAsync();
+            var now = DateTime.Now;
 
-                System.Diagnostics.Debug.WriteLine($"✅ MenuSale: Loaded {saleProducts.Count} sale products");
+            // Lấy danh mục sản phẩm đang active
+            var categories = await _context.TbProductCategories
+                .Where(x => x.IsActive)
+                .OrderBy(x => x.Position)
+                .ToListAsync();
 
-                return View(saleProducts);
-            }
-            catch (Exception ex)
+            // Query sản phẩm có giảm giá
+            var query = _context.TbProducts
+                .Where(x => x.IsActive)
+                .Include(x => x.CategoryProduct)
+                .Include(x => x.TbDetailProducts)
+                    .ThenInclude(d => d.Color)
+                .Include(x => x.TbDetailProducts)
+                    .ThenInclude(d => d.Size)
+                .Include(x => x.TbDetailProducts)
+                    .ThenInclude(d => d.ProductImages)
+                .Where(p => p.TbDetailProducts.Any(dp =>
+                    dp.SalePrice.HasValue &&
+                    dp.PriceAdjustment.HasValue &&
+                    dp.SalePrice < dp.PriceAdjustment &&
+                    dp.Quantity > 0 &&
+                    (
+                        (dp.SaleStartDate.HasValue && dp.SaleEndDate.HasValue &&
+                         now >= dp.SaleStartDate && now <= dp.SaleEndDate) ||
+                        (dp.SaleStartDate.HasValue && !dp.SaleEndDate.HasValue &&
+                         now >= dp.SaleStartDate) ||
+                        (!dp.SaleStartDate.HasValue && dp.SaleEndDate.HasValue &&
+                         now <= dp.SaleEndDate) ||
+                        (!dp.SaleStartDate.HasValue && !dp.SaleEndDate.HasValue)
+                    )
+                ));
+
+            // Nếu chỉ lấy sản phẩm nổi bật
+            if (featuredOnly)
             {
-                System.Diagnostics.Debug.WriteLine($"❌ MenuSale Error: {ex.Message}");
-                return View(new System.Collections.Generic.List<WebQuanLyBanQuanAo.Models.EF.TbProduct>());
+                query = query.Where(x => x.IsFeature);
             }
+
+            query = query.OrderByDescending(x => x.IsFeature)
+                         .ThenByDescending(x => x.CreateDate);
+
+            // Lấy data về client
+            var products = count.HasValue
+                ? await query.Take(count.Value).ToListAsync()
+                : await query.ToListAsync();
+
+            // Xử lý dữ liệu
+            var productItems = new List<ProductItemViewModel>();
+
+            foreach (var p in products)
+            {
+                var item = new ProductItemViewModel
+                {
+                    Id = p.Id,
+                    Title = p.Title,
+                    Alias = p.Alias,
+                    Image = p.Image,
+                    Price = p.Price,
+                    PriceSale = p.PriceSale,
+                    IsSale = p.IsSale,
+                    IsFeature = p.IsFeature,
+                    IsHome = p.IsHome,
+                    CreateDate = p.CreateDate,
+                    CategoryAlias = p.CategoryProduct?.Alias ?? "",
+                    CategoryName = p.CategoryProduct?.Title ?? ""
+                };
+
+                // Tính toán giá từ biến thể
+                if (p.TbDetailProducts != null && p.TbDetailProducts.Any())
+                {
+                    var finalPrices = new List<decimal>();
+                    var originalPrices = new List<decimal>();
+                    var hasAnySale = false;
+                    var maxDiscount = 0;
+
+                    foreach (var detail in p.TbDetailProducts)
+                    {
+                        var isOnSale = IsOnSale(detail, now);
+                        var finalPrice = GetFinalPrice(detail, now);
+                        var originalPrice = detail.PriceAdjustment ?? p.Price;
+
+                        finalPrices.Add(finalPrice);
+                        originalPrices.Add(originalPrice);
+
+                        if (isOnSale)
+                        {
+                            hasAnySale = true;
+                            if (detail.DiscountPercent.HasValue && detail.DiscountPercent.Value > maxDiscount)
+                            {
+                                maxDiscount = detail.DiscountPercent.Value;
+                            }
+                        }
+                    }
+
+                    item.MinPrice = finalPrices.Min();
+                    item.MaxPrice = finalPrices.Max();
+                    item.OriginalPrice = originalPrices.Min();
+                    item.HasActiveSale = hasAnySale;
+                    item.MaxDiscountPercent = maxDiscount;
+                    item.TotalQuantity = p.TbDetailProducts.Sum(d => d.Quantity);
+                }
+                else
+                {
+                    item.MinPrice = p.Price;
+                    item.MaxPrice = p.Price;
+                    item.OriginalPrice = p.Price;
+                    item.HasActiveSale = false;
+                    item.MaxDiscountPercent = 0;
+                    item.TotalQuantity = 0;
+                }
+
+                // Lấy ảnh chính
+                item.MainImage = GetMainImage(p);
+
+                productItems.Add(item);
+            }
+
+            var viewModel = new MenuArrivalsViewModel
+            {
+                Categories = categories,
+                Products = productItems
+            };
+
+            return View(viewModel);
         }
 
-        /*
-        // ✅ PHIÊN BẢN 2: Sản phẩm bán chạy (Theo số lượng đơn hàng)
-        // Hiển thị sản phẩm có nhiều đơn hàng nhất
-        public async Task<IViewComponentResult> InvokeAsync()
+        // Helper: Kiểm tra sale
+        private bool IsOnSale(TbDetailProduct detail, DateTime now)
         {
-            try
-            {
-                var bestSellerProducts = await _context.TbProducts
-                    .Where(x => x.IsActive)
-                    .Include(x => x.CategoryProduct)
-                    .Include(x => x.TbDetailProducts)
-                    .Include(x => x.TbProductImages)
-                    .Include(x => x.TbOrderDetails)
-                    .OrderByDescending(x => x.TbOrderDetails.Sum(o => o.Quantity))
-                    .Take(10)
-                    .ToListAsync();
+            if (!detail.SalePrice.HasValue || detail.SalePrice >= detail.PriceAdjustment)
+                return false;
 
-                System.Diagnostics.Debug.WriteLine($"✅ MenuSale: Loaded {bestSellerProducts.Count} best seller products");
-
-                return View(bestSellerProducts);
-            }
-            catch (Exception ex)
+            if (detail.SaleStartDate.HasValue && detail.SaleEndDate.HasValue)
             {
-                System.Diagnostics.Debug.WriteLine($"❌ MenuSale Error: {ex.Message}");
-                return View(new System.Collections.Generic.List<WebQuanLyBanQuanAo.Models.EF.TbProduct>());
+                return now >= detail.SaleStartDate && now <= detail.SaleEndDate;
             }
+
+            if (detail.SaleStartDate.HasValue)
+            {
+                return now >= detail.SaleStartDate;
+            }
+
+            if (detail.SaleEndDate.HasValue)
+            {
+                return now <= detail.SaleEndDate;
+            }
+
+            return true;
         }
-        */
 
-        /*
-        // ✅ PHIÊN BẢN 3: Sản phẩm nổi bật (IsFeature = true)
-        // Hiển thị sản phẩm được đánh dấu nổi bật
-        public async Task<IViewComponentResult> InvokeAsync()
+        // Helper: Tính giá cuối cùng
+        private decimal GetFinalPrice(TbDetailProduct detail, DateTime now)
         {
-            try
+            if (IsOnSale(detail, now) && detail.SalePrice.HasValue)
             {
-                var featuredProducts = await _context.TbProducts
-                    .Where(x => x.IsFeature && x.IsActive)
-                    .Include(x => x.CategoryProduct)
-                    .Include(x => x.TbDetailProducts)
-                    .Include(x => x.TbProductImages)
-                    .OrderByDescending(x => x.CreateDate)
-                    .Take(10)
-                    .ToListAsync();
-
-                System.Diagnostics.Debug.WriteLine($"✅ MenuSale: Loaded {featuredProducts.Count} featured products");
-
-                return View(featuredProducts);
+                return detail.SalePrice.Value;
             }
-            catch (Exception ex)
-            {
-                System.Diagnostics.Debug.WriteLine($"❌ MenuSale Error: {ex.Message}");
-                return View(new System.Collections.Generic.List<WebQuanLyBanQuanAo.Models.EF.TbProduct>());
-            }
+            return detail.PriceAdjustment ?? 0;
         }
-        */
 
-        /*
-        // ✅ PHIÊN BẢN 4: Sản phẩm có giảm giá (PriceSale < Price)
-        // Hiển thị sản phẩm thực sự có giảm giá
-        public async Task<IViewComponentResult> InvokeAsync()
+            
+        // Helper: Lấy ảnh chính
+        private string GetMainImage(TbProduct product)
         {
-            try
-            {
-                var discountProducts = await _context.TbProducts
-                    .Where(x => x.IsActive && x.PriceSale.HasValue && x.PriceSale < x.Price)
-                    .Include(x => x.CategoryProduct)
-                    .Include(x => x.TbDetailProducts)
-                    .Include(x => x.TbProductImages)
-                    .OrderByDescending(x => (x.Price - x.PriceSale.Value)) // Giảm nhiều nhất
-                    .Take(10)
-                    .ToListAsync();
+            if (product.TbDetailProducts == null || !product.TbDetailProducts.Any())
+                return product.Image;
 
-                System.Diagnostics.Debug.WriteLine($"✅ MenuSale: Loaded {discountProducts.Count} discount products");
+            var detailImages = product.TbDetailProducts
+                .SelectMany(d => d.ProductImages ?? new List<TbProductImage>())
+                .Where(img => img != null && !string.IsNullOrEmpty(img.Image))
+                .OrderBy(img => img.IsDefault ? 0 : 1)
+                .ThenBy(img => img.SortOrder)
+                .FirstOrDefault();
 
-                return View(discountProducts);
-            }
-            catch (Exception ex)
-            {
-                System.Diagnostics.Debug.WriteLine($"❌ MenuSale Error: {ex.Message}");
-                return View(new System.Collections.Generic.List<WebQuanLyBanQuanAo.Models.EF.TbProduct>());
-            }
+            if (detailImages != null)
+                return detailImages.Image;
+
+            return product.Image;
         }
-        */
-
-        /*
-        // ✅ PHIÊN BẢN 5: Kết hợp (Sale + Feature + Bán chạy)
-        // Hiển thị sản phẩm theo nhiều tiêu chí
-        public async Task<IViewComponentResult> InvokeAsync()
-        {
-            try
-            {
-                var products = await _context.TbProducts
-                    .Where(x => x.IsActive && (x.IsSale || x.IsFeature))
-                    .Include(x => x.CategoryProduct)
-                    .Include(x => x.TbDetailProducts)
-                    .Include(x => x.TbProductImages)
-                    .Include(x => x.TbOrderDetails)
-                    .OrderByDescending(x => x.IsFeature) // Nổi bật trước
-                    .ThenByDescending(x => x.IsSale) // Sale tiếp theo
-                    .ThenByDescending(x => x.TbOrderDetails.Sum(o => o.Quantity)) // Bán chạy
-                    .Take(10)
-                    .ToListAsync();
-
-                System.Diagnostics.Debug.WriteLine($"✅ MenuSale: Loaded {products.Count} mixed products");
-
-                return View(products);
-            }
-            catch (Exception ex)
-            {
-                System.Diagnostics.Debug.WriteLine($"❌ MenuSale Error: {ex.Message}");
-                return View(new System.Collections.Generic.List<WebQuanLyBanQuanAo.Models.EF.TbProduct>());
-            }
-        }
-        */
     }
 }
-
-// ========================================
-// HƯỚNG DẪN SỬ DỤNG:
-// ========================================
-// 
-// 1. PHIÊN BẢN 1 (Mặc định): Sản phẩm đang sale
-//    - Lấy từ TbProduct.IsSale = true
-//    - Phù hợp: Website thường xuyên có chương trình sale
-//
-// 2. PHIÊN BẢN 2: Sản phẩm bán chạy thực tế
-//    - Dựa vào số lượng bán từ TbOrderDetails
-//    - Phù hợp: Website muốn hiển thị sản phẩm hot
-//
-// 3. PHIÊN BẢN 3: Sản phẩm nổi bật
-//    - Lấy từ TbProduct.IsFeature = true
-//    - Phù hợp: Admin tự chọn sản phẩm nổi bật
-//
-// 4. PHIÊN BẢN 4: Sản phẩm giảm giá thực tế
-//    - Kiểm tra PriceSale < Price
-//    - Phù hợp: Chỉ hiện sản phẩm thực sự giảm giá
-//
-// 5. PHIÊN BẢN 5: Kết hợp nhiều tiêu chí
-//    - Ưu tiên: Feature > Sale > Bán chạy
-//    - Phù hợp: Website muốn đa dạng sản phẩm
-//
-// ========================================

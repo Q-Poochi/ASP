@@ -35,7 +35,7 @@ namespace WebQuanLyBanQuanAo.Models.EF
         public bool IsSale { get; set; }
 
         [Required(ErrorMessage = "Tên sản phẩm không được để trống")]
-        [StringLength(150, ErrorMessage = "Tên sản phẩm không được quá 150 ký tự")]
+        [StringLength(500, ErrorMessage = "Tên sản phẩm không được quá 500 ký tự")]
         public string Title { get; set; }
 
         [StringLength(250)]
@@ -103,6 +103,9 @@ namespace WebQuanLyBanQuanAo.Models.EF
         public DateTime? ModifierDate { get; set; }
 
         public bool IsActive { get; set; }
+
+        public double AverageRating { get; set; } = 0; 
+        public int TotalReviews { get; set; } = 0;
 
         [StringLength(150)]
         public string? ModifierBy { get; set; }

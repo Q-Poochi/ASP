@@ -1,4 +1,4 @@
-/* JS Document */
+﻿/* JS Document */
 
 /******************************
 
@@ -347,16 +347,16 @@ jQuery(document).ready(function($)
 	        });
 
 	        // Show only a selected number of items
-	        sortNums.each(function()
-	        {
-	        	$(this).on('click', function()
-	        	{
-	        		var numSortingText = $(this).text();
-					var numFilter = ':nth-child(-n+' + numSortingText + ')';
-	        		$('.num_sorting_text').text($(this).text());
-    				$('.product-grid').isotope({filter: numFilter });
-	        	});
-	        });	
+	    //    sortNums.each(function()
+	    //    {
+	    //    	$(this).on('click', function()
+	    //    	{
+	    //    		var numSortingText = $(this).text();
+					//var numFilter = ':nth-child(-n+' + numSortingText + ')';
+	    //    		$('.num_sorting_text').text($(this).text());
+    	//			$('.product-grid').isotope({filter: numFilter });
+	    //    	});
+	    //    });	
 
 	        // Filter based on the price range slider
 	        filterButton.on('click', function()

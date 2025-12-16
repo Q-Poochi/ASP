@@ -1,0 +1,328 @@
+﻿@model ProductReviewViewModel
+@using WebQuanLyBanQuanAo.Models.ViewModels
+
+@{
+    ViewData["Title"] = "Đánh giá sản phẩm";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .review-form-container {
+        max-width: 800px;
+        margin: 100px auto 50px;
+        padding: 30px;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+    }
+
+    .review-title {
+        font-size: 28px;
+        font-weight: 700;
+        margin-bottom: 30px;
+        text-align: center;
+        color: #333;
+    }
+
+    .product-info {
+        background: #f8f9fa;
+        padding: 20px;
+        border-radius: 8px;
+        margin-bottom: 30px;
+    }
+
+    /* Star Rating */
+    .star-rating {
+        display: flex;
+        gap: 10px;
+        font-size: 40px;
+        margin: 20px 0;
+        justify-content: center;
+    }
+
+    .star {
+        cursor: pointer;
+        color: #ddd;
+        transition: all 0.2s;
+    }
+
+        .star:hover,
+        .star.active {
+            color: #ffc107;
+            transform: scale(1.1);
+        }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-label {
+        font-weight: 600;
+        margin-bottom: 8px;
+        display: block;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 12px;
+        border: 2px solid #e0e0e0;
+        border-radius: 8px;
+        font-size: 14px;
+    }
+
+        .form-control:focus {
+            border-color: #667eea;
+            outline: none;
+        }
+
+    textarea.form-control {
+        min-height: 150px;
+        resize: vertical;
+    }
+
+    /* Image Upload */
+    .image-upload {
+        border: 2px dashed #ddd;
+        border-radius: 8px;
+        padding: 30px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+
+        .image-upload:hover {
+            border-color: #667eea;
+            background: #f8f9fa;
+        }
+
+    .image-preview {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 20px;
+    }
+
+    .preview-item {
+        position: relative;
+        width: 100px;
+        height: 100px;
+    }
+
+        .preview-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+    .remove-image {
+        position: absolute;
+        top: -8px;
+        right: -8px;
+        background: #e74c3c;
+        color: white;
+        border: none;
+        border-radius: 50%;
+        width: 24px;
+        height: 24px;
+        cursor: pointer;
+    }
+
+    .btn-submit {
+        width: 100%;
+        padding: 15px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+</style>
+
+<div class="review-form-container">
+    <h2 class="review-title">✍️ Đánh giá sản phẩm</h2>
+
+    <div class="product-info">
+        <h4>@(Model?.ProductName ?? "Sản phẩm không xác định")</h4>
+    </div>
+
+    <form asp-action="Create" method="post" enctype="multipart/form-data" id="reviewForm">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="ProductID" />
+
+        <!-- Rating -->
+        <div class="form-group">
+            <label class="form-label">Đánh giá của bạn <span class="text-danger">*</span></label>
+            <div class="star-rating" id="starRating">
+                <span class="star" data-value="1">★</span>
+                <span class="star" data-value="2">★</span>
+                <span class="star" data-value="3">★</span>
+                <span class="star" data-value="4">★</span>
+                <span class="star" data-value="5">★</span>
+            </div>
+            <input type="hidden" asp-for="Rating" id="ratingInput" />
+            <span asp-validation-for="Rating" class="text-danger"></span>
+        </div>
+
+        <!-- Title -->
+        <div class="form-group">
+            <label asp-for="ReviewTitle" class="form-label">Tiêu đề (tùy chọn)</label>
+            <input asp-for="ReviewTitle" class="form-control" placeholder="VD: Sản phẩm rất tốt!" />
+        </div>
+
+        <!-- Content -->
+        <div class="form-group">
+            <label asp-for="ReviewContent" class="form-label">Nội dung đánh giá <span class="text-danger">*</span></label>
+            <textarea asp-for="ReviewContent" class="form-control" placeholder="Chia sẻ trải nghiệm của bạn về sản phẩm..." required></textarea>
+            <span asp-validation-for="ReviewContent" class="text-danger"></span>
+        </div>
+
+        @if (User.Identity == null || !User.Identity.IsAuthenticated)
+        {
+            <!-- Name -->
+            <div class="form-group">
+                <label asp-for="ReviewerName" class="form-label">Tên của bạn <span class="text-danger">*</span></label>
+                <input asp-for="ReviewerName" class="form-control" required />
+            </div>
+
+            <!-- Email -->
+            <div class="form-group">
+                <label asp-for="ReviewerEmail" class="form-label">Email <span class="text-danger">*</span></label>
+                <input asp-for="ReviewerEmail" type="email" class="form-control" required />
+            </div>
+        }
+
+        <!-- Images -->
+        <div class="form-group">
+            <label class="form-label">Hình ảnh (Tối đa 5 ảnh)</label>
+            <div class="image-upload" onclick="document.getElementById('imageInput').click()">
+                <i class="fas fa-camera" style="font-size: 40px; color: #999;"></i>
+                <p>Click để chọn ảnh</p>
+            </div>
+            <input type="file" id="imageInput" name="Images" multiple accept="image/*" style="display: none;" />
+            <div class="image-preview" id="imagePreview"></div>
+        </div>
+
+        <!-- Submit -->
+        <button type="submit" class="btn-submit">
+            <i class="fas fa-paper-plane"></i> Gửi đánh giá
+        </button>
+    </form>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            // Star rating
+            let selectedRating = 0;
+
+            $('.star').on('click', function() {
+                selectedRating = $(this).data('value');
+                $('#ratingInput').val(selectedRating);
+
+                $('.star').removeClass('active');
+                for (let i = 0; i < selectedRating; i++) {
+                    $('.star').eq(i).addClass('active');
+                }
+            });
+
+            // Hover effect
+            $('.star').on('mouseenter', function() {
+                const value = $(this).data('value');
+                $('.star').removeClass('active');
+                for (let i = 0; i < value; i++) {
+                    $('.star').eq(i).addClass('active');
+                }
+            });
+
+            $('.star-rating').on('mouseleave', function() {
+                $('.star').removeClass('active');
+                for (let i = 0; i < selectedRating; i++) {
+                    $('.star').eq(i).addClass('active');
+                }
+            });
+
+            // Image preview và lưu trữ files
+            let selectedFiles = new DataTransfer();
+
+            $('#imageInput').on('change', function(e) {
+                const files = e.target.files;
+                $('#imagePreview').empty();
+
+                if (files.length > 5) {
+                    alert('Chỉ được chọn tối đa 5 ảnh');
+                    this.value = '';
+                    selectedFiles = new DataTransfer();
+                    return;
+                }
+
+                selectedFiles = new DataTransfer();
+                Array.from(files).forEach((file, index) => {
+                    selectedFiles.items.add(file);
+                    
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        const preview = `
+                            <div class="preview-item" data-index="${index}">
+                                <img src="${e.target.result}" />
+                                <button type="button" class="remove-image" data-index="${index}">×</button>
+                            </div>
+                        `;
+                        $('#imagePreview').append(preview);
+                    };
+                    reader.readAsDataURL(file);
+                });
+
+                this.files = selectedFiles.files;
+            });
+
+            // Remove image
+            $(document).on('click', '.remove-image', function(e) {
+                e.preventDefault();
+                const index = $(this).data('index');
+                $(this).closest('.preview-item').remove();
+                
+                // Cập nhật lại file list
+                const newFiles = new DataTransfer();
+                $('#imagePreview .preview-item').each(function() {
+                    const currentIndex = $(this).data('index');
+                    if (currentIndex !== index && selectedFiles.items[currentIndex]) {
+                        newFiles.items.add(selectedFiles.items[currentIndex]);
+                    }
+                });
+                
+                $('#imageInput')[0].files = newFiles.files;
+            });
+
+            // Form validation
+            $('#reviewForm').on('submit', function(e) {
+                if (selectedRating === 0) {
+                    e.preventDefault();
+                    if (typeof Swal !== 'undefined') {
+                        Swal.fire({
+                            icon: 'warning',
+                            title: 'Chưa chọn đánh giá',
+                            text: 'Vui lòng chọn số sao đánh giá',
+                            confirmButtonColor: '#667eea'
+                        });
+                    } else {
+                        alert('Vui lòng chọn số sao đánh giá');
+                    }
+                    return false;
+                }
+            });
+        });
+    </script>
+
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

@@ -24,6 +24,8 @@ namespace WebQuanLyBanQuanAo.Models.EF
 
         public int? SizeID { get; set; }
 
+        public bool IsActive { get; set; } = true;
+
         public int? ColorID { get; set; }
 
         [Required(ErrorMessage = "Số lượng không được để trống")]

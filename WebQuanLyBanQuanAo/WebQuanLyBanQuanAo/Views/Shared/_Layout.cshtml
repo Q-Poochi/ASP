@@ -1,522 +1,708 @@
 ﻿<!DOCTYPE html>
 <html lang="en">
 <head>
-	<title>Colo</title>
-	<meta charset="utf-8">
-	<meta http-equiv="X-UA-Compatible" content="IE=edge">
-	<meta name="description" content="Colo Template">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Colo</title>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="description" content="Colo Template">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
-	<!-- Bootstrap & Plugins -->
-	<link rel="stylesheet" type="text/css" href="~/Content/Assets/styles/bootstrap4/bootstrap.min.css">
-	<link rel="stylesheet" type="text/css" href="~/Content/Assets/plugins/OwlCarousel2-2.2.1/owl.carousel.css">
-	<link rel="stylesheet" type="text/css" href="~/Content/Assets/plugins/OwlCarousel2-2.2.1/owl.theme.default.css">
-	<link rel="stylesheet" type="text/css" href="~/Content/Assets/plugins/OwlCarousel2-2.2.1/animate.css">
-	<link rel="stylesheet" type="text/css" href="~/Content/Assets/styles/main_styles.css">
-	<link rel="stylesheet" type="text/css" href="~/Content/Assets/styles/responsive.css">
-	<link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-	<link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" type="text/css" href="~/Content/Assets/styles/bootstrap4/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="~/Content/Assets/plugins/OwlCarousel2-2.2.1/owl.carousel.css">
+    <link rel="stylesheet" type="text/css" href="~/Content/Assets/plugins/OwlCarousel2-2.2.1/owl.theme.default.css">
+    <link rel="stylesheet" type="text/css" href="~/Content/Assets/plugins/OwlCarousel2-2.2.1/animate.css">
+    <link rel="stylesheet" type="text/css" href="~/Content/Assets/styles/main_styles.css">
+    <link rel="stylesheet" type="text/css" href="~/Content/Assets/styles/responsive.css">
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
 
-	<!-- Font Awesome 6 -->
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            overflow-x: hidden;
+           
+            margin: 0;
+            padding: 0;
+        }
+        /* ================= TOP BAR ================= */
+         .top_nav {
+            background: #1e1e27 !important;
+            padding: 10px 0 !important;
+            font-size: 12px !important;
+            position: fixed !important;
+            top: 0 !important;
+            left: 0 !important;
+            width: 100% !important;
+            z-index: 10000 !important;
+        }
 
-	<!-- Toastr -->
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
+        .top_nav_left {
+            color: #fff !important;
+            text-transform: uppercase !important;
+            font-size: 12px !important;
+        }
+        
+        .top_nav_menu {
+            display: flex !important;
+            list-style: none !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            gap: 25px !important;
+            justify-content: flex-end !important;
+        }
 
-	<!-- SweetAlert2 -->
-	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+            .top_nav_menu > li {
+                position: relative !important;
+            } 
 
-	<!-- ✅ CSS STYLES -->
-	<style>
-		/* ===== FIX SWEETALERT2 - CENTER POPUP ===== */
+               /*  .top_nav_menu > li > a {
+                    color: #fff !important;
+                    text-decoration: none !important;
+                    text-transform: uppercase !important;
+                    font-size: 12px !important;
+                    display: flex !important;
+                    align-items: center !important;
+                    gap: 5px !important;
+                } */
 
-		/* ✅ FORCE CENTER: Container */
-		.swal2-container {
-			z-index: 10000 !important;
-			position: fixed !important;
-			top: 0 !important;
-			right: 0 !important;
-			bottom: 0 !important;
-			left: 0 !important;
-			display: flex !important;
-			flex-direction: row !important;
-			align-items: center !important;
-			justify-content: center !important;
-			padding: 0.625em !important;
-			overflow-x: hidden !important;
-			overflow-y: auto !important;
-		}
+                  /*   .top_nav_menu > li > a:hover {
+                        color: #fe4c50 !important;
+                    }
+ */
+       /*  .currency_selection,
+        .language_selection,
+        .account_selection {
+            position: absolute !important;
+            top: 100% !important;
+            right: 0 !important;
+            background: red !important;
+            min-width: 120px !important;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15) !important;
+            list-style: none !important;
+            padding: 10px 0 !important;
+            margin-top: 10px !important;
+            opacity: 0 !important;
+            visibility: hidden !important;
+            transition: all 0.3s !important;
+        } */
 
-			/* ✅ Backdrop - Nền mờ */
-			.swal2-container.swal2-backdrop-show {
-				background: rgba(0, 0, 0, 0.4) !important;
-			}
+      /*   .top_nav_menu > li:hover .currency_selection,
+        .top_nav_menu > li:hover .language_selection,
+        .top_nav_menu > li:hover .account_selection {
+            opacity: 1 !important;
+            visibility: visible !important;
+        }
 
-		/* ✅ Popup - Căn giữa hoàn hảo */
-		.swal2-popup {
-			position: relative !important;
-			box-sizing: border-box !important;
-			margin: auto !important;
-			transform: none !important;
-			border-radius: 16px !important;
-			padding: 2em !important;
-			box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2) !important;
-		}
+        .currency_selection li a,
+        .language_selection li a,
+        .account_selection li a {
+            display: block !important;
+            padding: 8px 20px !important;
+            color: #1e1e27 !important;
+            text-decoration: none !important;
+            font-size: 13px !important;
+            text-transform: uppercase !important;
+        }
 
-		/* Title Style */
-		.swal2-title {
-			font-size: 1.5rem !important;
-			font-weight: 700 !important;
-			color: #2c3e50 !important;
-			margin-bottom: 1em !important;
-		}
+            .currency_selection li a:hover,
+            .language_selection li a:hover,
+            .account_selection li a:hover {
+                background: #f9f9f9 !important;
+                color: #fe4c50 !important;
+            } */
 
-		/* Content Style */
-		.swal2-html-container {
-			font-size: 1rem !important;
-			color: #6c757d !important;
-			line-height: 1.6 !important;
-			margin: 1em 0 !important;
-		}
+        /* ================= HEADER FIXED ================= */
+        .header {
+            position: fixed !important;
+            top: 40px !important;
+            left: 0 !important;
+            width: 100% !important;
+            height: 100px !important;
+            background: #FFFFFF !important;
+            z-index: 9999 !important;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
 
-		/* Icon Success */
-		.swal2-icon.swal2-success {
-			border-color: #28a745 !important;
-			color: #28a745 !important;
-		}
+        .main_nav_container {
+            height: 100% !important;
+            margin-top: 0 !important;
+            background: transparent !important;
+        }
 
-			.swal2-icon.swal2-success .swal2-success-ring {
-				border-color: rgba(40, 167, 69, 0.3) !important;
-			}
+        .header .container {
+            height: 100%;
+        }
 
-		/* Buttons Container */
-		.swal2-actions {
-			gap: 12px !important;
-			margin-top: 1.5em !important;
-			justify-content: center !important;
-		}
+        .header .row {
+            height: 100%;
+            margin: 0;
+        }
 
-		/* Button Style */
-		.swal2-confirm,
-		.swal2-cancel {
-			border-radius: 8px !important;
-			padding: 12px 28px !important;
-			font-weight: 600 !important;
-			font-size: 0.95rem !important;
-			border: none !important;
-			box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15) !important;
-			transition: all 0.2s ease !important;
-			cursor: pointer !important;
-		}
+        .header .col-lg-12 {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+            height: 100% !important;
+            padding: 0 15px;
+        }
 
-			.swal2-confirm:hover,
-			.swal2-cancel:hover {
-				transform: translateY(-2px) !important;
-				box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25) !important;
-			}
+        /* Logo */
+        .logo_container {
+            position: relative !important;
+            top: auto !important;
+            transform: none !important;
+            height: auto !important;
+            flex-shrink: 0;
+            margin-right: 30px;
+        }
 
-			.swal2-confirm:focus,
-			.swal2-cancel:focus {
-				box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.3) !important;
-			}
+            .logo_container a {
+                font-size: 28px !important;
+                font-weight: 700;
+                color: #1e1e27;
+                text-decoration: none;
+            }
 
-		/* Animation */
-		.swal2-show {
-			animation: swal2-show 0.3s ease-out !important;
-		}
+                .logo_container a span {
+                    color: #fe4c50;
+                }
 
-		.swal2-hide {
-			animation: swal2-hide 0.2s ease-in !important;
-		}
+        /* Menu Wrapper */
+        .navbar {
+            position: relative !important;
+            top: auto !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: flex-end !important;
+            flex-grow: 1;
+            height: 100% !important;
+            margin: 0 !important;
+            width: auto !important;
+        }
 
-		@@keyframes swal2-show {
-			0%
+        /* ================= USER MENU & ICONS ================= */
+        .navbar_user {
+            display: flex !important;
+            align-items: center !important;
+            height: 100% !important;
+            margin-left: 30px !important;
+            gap: 25px !important;
+            list-style: none !important;
+            padding: 0 !important;
+            margin-bottom: 0 !important;
+        }
 
-		{
-			transform: scale(0.7);
-			opacity: 0;
-		}
+            .navbar_user > li {
+                display: flex !important;
+                align-items: center !important;
+                height: auto !important;
+                margin: 0 !important;
+                position: relative !important;
+            }
 
-		100% {
-			transform: scale(1);
-			opacity: 1;
-		}
+                .navbar_user > li > a {
+                    display: flex !important;
+                    align-items: center !important;
+                    justify-content: center !important;
+                    color: #1e1e27 !important;
+                    text-decoration: none !important;
+                    transition: color 0.2s;
+                }
 
-		}
+                    .navbar_user > li > a:hover {
+                        color: #fe4c50 !important;
+                    }
 
-		@@keyframes swal2-hide {
-			0%
+                    .navbar_user > li > a i.fa-search {
+                        font-size: 18px !important;
+                    }
 
-		{
-			transform: scale(1);
-			opacity: 1;
-		}
+        /* ================= USER DROPDOWN ================= */
+        .user-dropdown {
+            position: relative !important;
+        }
 
-		100% {
-			transform: scale(0.5);
-			opacity: 0;
-		}
+            .user-dropdown > a {
+                display: inline-flex !important;
+                align-items: center !important;
+                gap: 8px !important;
+                padding: 8px 12px !important;
+                color: #1e1e27 !important;
+                text-decoration: none !important;
+                white-space: nowrap !important;
+                transition: color 0.2s !important;
+            }
 
-		}
+                .user-dropdown > a:hover {
+                    color: #fe4c50 !important;
+                }
 
-		/* ===== CART COUNT ANIMATION ===== */
-		.checkout_items.bounce {
-			animation: bounceCart 0.5s ease;
-		}
+                .user-dropdown > a i.fa-user-circle {
+                    font-size: 20px !important;
+                }
 
-		@@keyframes bounceCart {
-			0%, 100%
+        .user-name-display {
+            display: inline-block !important;
+            max-width: 120px !important;
+            font-size: 14px !important;
+            font-weight: 600 !important;
+            overflow: hidden !important;
+            text-overflow: ellipsis !important;
+            white-space: nowrap !important;
+        }
 
-		{
-			transform: scale(1);
-		}
+        .user-dropdown > a i.fa-angle-down {
+            font-size: 12px !important;
+        }
 
-		50% {
-			transform: scale(1.3);
-		}
+        /* ================= USER DROPDOWN MENU ================= */
+        .user-dropdown-menu {
+            position: absolute !important;
+            top: 100% !important;
+            right: 0 !important;
+            min-width: 220px !important;
+            background: #fff !important;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15) !important;
+            border-top: 3px solid #fe4c50 !important;
+            padding: 10px 0 !important;
+            margin-top: 15px !important;
+            visibility: hidden !important;
+            opacity: 0 !important;
+            transition: all 0.3s ease !important;
+            z-index: 10000 !important;
+            list-style: none !important;
+        }
 
-		}
+        .user-dropdown:hover .user-dropdown-menu {
+            visibility: visible !important;
+            opacity: 1 !important;
+            margin-top: 8px !important;
+        }
 
-		/* ===== RESPONSIVE ===== */
-		@@media (max-width: 768px) {
-			.swal2-popup
+        .user-dropdown-menu li {
+            display: block !important;
+            margin: 0 !important;
+            width: 100% !important;
+        }
 
-		{
-			width: 90% !important;
-			max-width: 400px !important;
-			padding: 1.5em !important;
-		}
+            .user-dropdown-menu li a,
+            .user-dropdown-menu li button {
+                display: block !important;
+                width: 100% !important;
+                padding: 12px 20px !important;
+                text-align: left !important;
+                color: #333 !important;
+                background: transparent !important;
+                border: none !important;
+                cursor: pointer !important;
+                font-size: 14px !important;
+                transition: all 0.2s !important;
+                text-decoration: none !important;
+            }
 
-		.swal2-title {
-			font-size: 1.3rem !important;
-		}
+                .user-dropdown-menu li a:hover,
+                .user-dropdown-menu li button:hover {
+                    color: #fe4c50 !important;
+                    background: #f9f9f9 !important;
+                }
 
-		.swal2-html-container {
-			font-size: 0.9rem !important;
-		}
+            .user-dropdown-menu li i {
+                margin-right: 10px !important;
+                width: 18px !important;
+                text-align: center !important;
+            }
 
-		.swal2-confirm,
-		.swal2-cancel {
-			padding: 10px 20px !important;
-			font-size: 0.85rem !important;
-		}
+        .user-dropdown-menu form {
+            margin: 0 !important;
+            padding: 0 !important;
+        }
 
-		}
+        /* ================= CART ================= */
+        .checkout {
+            display: flex !important;
+            align-items: center !important;
+            margin-left: 15px !important;
+        }
 
-		/* ===== FIX SCROLLBAR ISSUES ===== */
-		body.swal2-shown:not(.swal2-no-backdrop):not(.swal2-toast-shown) {
-			overflow: hidden !important;
-		}
+            .checkout a {
+                display: flex !important;
+                align-items: center !important;
+                position: relative !important;
+                color: #1e1e27 !important;
+                text-decoration: none !important;
+                transition: color 0.2s !important;
+            }
 
-		.swal2-container.swal2-shown {
-			overflow-y: auto !important;
-		}
-	</style>
+                .checkout a:hover {
+                    color: #fe4c50 !important;
+                }
+
+                .checkout a i.fa-shopping-cart {
+                    font-size: 20px !important;
+                }
+
+        .checkout_items {
+            position: absolute !important;
+            top: -8px !important;
+            right: -10px !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            min-width: 18px !important;
+            height: 18px !important;
+            padding: 2px 5px !important;
+            border-radius: 50% !important;
+            background: #fe4c50 !important;
+            color: #fff !important;
+            font-size: 11px !important;
+            font-weight: bold !important;
+            line-height: 1 !important;
+        }
+
+        /* ================= CONTENT SPACING - FIX ĐÂY ================= */
+        .super_container {
+            padding-top: 0px !important; /* Khớp với header height */ /*Giảm độ cao chj da đen*/
+            margin-top: 0 !important;
+            min-height: 100vh;
+            width: 100%;
+        }
+
+        /* ================= MAIN SLIDER - FIX ĐÂY ================= */
+        .main_slider {
+            width: 100%;
+            height: 600px !important; /* Chiều cao cố định */
+            background-size: cover !important;
+            background-position: center !important;
+            background-repeat: no-repeat !important;
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .fill_height {
+            height: 100%;
+        }
+
+        /* ================= RESPONSIVE ================= */
+        @@media (max-width: 991px) {
+            .navbar_user
+
+        {
+            display: none !important;
+        }
+
+        .main_slider {
+            height: 400px !important;
+        }
+
+        }
+
+        @@media (max-width: 576px) {
+            .main_slider
+
+        {
+            height: 300px !important;
+        }
+
+        }
+    </style>
 </head>
 <body>
-	
-	<div class="super_container">
 
-		<!-- Header -->
+    <div class="super_container">
 
-		<header class="header trans_300">
+        <header class="header trans_300">
+            <div class="top_nav">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="top_nav_left">free shipping on all u.s orders over $50</div>
+                        </div>
+                        <div class="col-md-6 text-right">
+                            <div class="top_nav_right">
+                                <ul class="top_nav_menu">
 
-			<!-- Top Navigation -->
+                                    <!-- Currency / Language / My Account -->
 
-			<div class="top_nav">
-				<div class="container">
-					<div class="row">
-						<div class="col-md-6">
-							<div class="top_nav_left">free shipping on all u.s orders over $50</div>
-						</div>
-						<div class="col-md-6 text-right">
-							<div class="top_nav_right">
-								<ul class="top_nav_menu">
+                                    
+                                   
+                                </ul>
+                            </div>
+                        </div>  
+                    </div>
+                </div>
+            </div>
+            <div class="main_nav_container">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-lg-12 text-right">
+                            <div class="logo_container">
+                                <a href="/">colo<span>shop</span></a>
+                            </div>
+                            <nav class="navbar">
+                                @await Component.InvokeAsync("MenuTop")
+                                <ul class="navbar_user">
+                                    <li><a href="#"><i class="fa fa-search" aria-hidden="true"></i></a></li>
 
-									<!-- Currency / Language / My Account -->
+                                    @* ================= USER MENU - INLINE ================= *@
+                                    @if (User.Identity?.IsAuthenticated == true)
+                                    {
+                                        <li class="user-dropdown">
+                                            <a href="javascript:void(0)">
+                                                <i class="fa fa-user-circle" aria-hidden="true"></i>
+                                                <span class="user-name-display">@(User.Identity.Name ?? "Tài khoản")</span>
+                                                <i class="fa fa-angle-down" aria-hidden="true"></i>
+                                            </a>
+                                            <ul class="user-dropdown-menu">
+                                                <li><a href="/Account/Profile"><i class="fa fa-user"></i> Hồ sơ</a></li>
+                                                <li><a href="/Order/MyOrders"><i class="fa fa-shopping-bag"></i> Đơn hàng</a></li>
+                                                <li>
+                                                    <form asp-controller="Account" asp-action="Logout" method="post">
+                                                        @Html.AntiForgeryToken()
+                                                        <button type="submit">
+                                                            <i class="fa fa-sign-out"></i> Đăng xuất
+                                                        </button>
+                                                    </form>
+                                                </li>
+                                            </ul>
+                                        </li>
+                                    }
+                                    else
+                                    {
+                                        <li class="user-dropdown">
+                                            <a href="javascript:void(0)">
+                                                <i class="fa fa-user-circle" aria-hidden="true"></i>
+                                                <span class="user-name-display">Tài khoản</span>
+                                                <i class="fa fa-angle-down" aria-hidden="true"></i>
+                                            </a>
+                                            <ul class="user-dropdown-menu">
+                                                <li><a asp-controller="Account" asp-action="Login"><i class="fa fa-sign-in"></i> Đăng nhập</a></li>
+                                                <li><a asp-controller="Account" asp-action="Register"><i class="fa fa-user-plus"></i> Đăng ký</a></li>
+                                            </ul>
+                                        </li>
+                                    }
 
-									<li class="currency">
-										<a href="#">
-											usd
-											<i class="fa fa-angle-down"></i>
-										</a>
-										<ul class="currency_selection">
-											<li><a href="#">cad</a></li>
-											<li><a href="#">aud</a></li>
-											<li><a href="#">eur</a></li>
-											<li><a href="#">gbp</a></li>
-										</ul>
-									</li>
-									<li class="language">
-										<a href="#">
-											English
-											<i class="fa fa-angle-down"></i>
-										</a>
-										<ul class="language_selection">
-											<li><a href="#">French</a></li>
-											<li><a href="#">Italian</a></li>
-											<li><a href="#">German</a></li>
-											<li><a href="#">Spanish</a></li>
-										</ul>
-									</li>
-									<li class="account">
-										<a href="#">
-											My Account
-											<i class="fa fa-angle-down"></i>
-										</a>
-										<ul class="account_selection">
-											<li><a href="#"><i class="fa fa-sign-in" aria-hidden="true"></i>Sign In</a></li>
-											<li><a href="#"><i class="fa fa-user-plus" aria-hidden="true"></i>Register</a></li>
-										</ul>
-									</li>
-								</ul>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
+                                    <li class="checkout">
+                                        <a href="/Cart">
+                                            <i class="fa fa-shopping-cart" aria-hidden="true"></i>
+                                            <span id="checkout_items" class="checkout_items">0</span>
+                                        </a>
+                                    </li>
+                                </ul>
+                                <div class="hamburger_container">
+                                    <i class="fa fa-bars" aria-hidden="true"></i>
+                                </div>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
 
-			<!-- Main Navigation -->
+        <div class="fs_menu_overlay"></div>
 
-			<div class="main_nav_container">
-				<div class="container">
-					<div class="row">
-						<div class="col-lg-12 text-right">
-							<div class="logo_container">
-								<a href="#">colo<span>shop</span></a>
-							</div>
-							<nav class="navbar">
-								@await Component.InvokeAsync("MenuTop")
-								<ul class="navbar_user">
-									<li><a href="#"><i class="fa fa-search" aria-hidden="true"></i></a></li>
-									<li><a href="#"><i class="fa fa-user" aria-hidden="true"></i></a></li>
-									<li class="checkout">
-										<a href="/Cart">
-											<i class="fa fa-shopping-cart" aria-hidden="true"></i>
-											<span id="checkout_items" class="checkout_items">0</span>
-										</a>
-									</li>
-								</ul>
-								<div class="hamburger_container">
-									<i class="fa fa-bars" aria-hidden="true"></i>
-								</div>
-							</nav>
-						</div>
-					</div>
-				</div>
-			</div>
+        <div class="hamburger_menu">
+            <div class="hamburger_close"><i class="fa fa-times" aria-hidden="true"></i></div>
+            <div class="hamburger_menu_content text-right">
+                <ul class="menu_top_nav">
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <li class="menu_item has-children">
+                            <a href="#">
+                                <i class="fa fa-user"></i> Tài khoản <i class="fa fa-angle-down"></i>
+                            </a>
+                            <ul class="menu_selection">
+                                <li><a href="/Account/Profile">Hồ sơ</a></li>
+                                <li><a href="/Order/MyOrders">Đơn hàng</a></li>
+                                <li>
+                                    <form asp-controller="Account" asp-action="Logout" method="post" style="display: block;">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" style="background:none;border:none;color:inherit;cursor:pointer;width:100%;text-align:right;">
+                                            Đăng xuất
+                                        </button>
+                                    </form>
+                                </li>
+                            </ul>
+                        </li>
+                    }
+                    else
+                    {
+                        <li class="menu_item has-children">
+                            <a href="#">
+                                Tài khoản <i class="fa fa-angle-down"></i>
+                            </a>
+                            <ul class="menu_selection">
+                                <li><a asp-controller="Account" asp-action="Login">Đăng nhập</a></li>
+                                <li><a asp-controller="Account" asp-action="Register">Đăng ký</a></li>
+                            </ul>
+                        </li>
+                    }
+                    <li class="menu_item"><a href="/">Trang chủ</a></li>
+                    <li class="menu_item"><a href="/Product">Cửa hàng</a></li>
+                    <li class="menu_item"><a href="#">Liên hệ</a></li>
+                </ul>
+            </div>
+        </div>
 
-		</header>
+        @RenderBody()
 
-		<div class="fs_menu_overlay"></div>
-		<div class="hamburger_menu">
-			<div class="hamburger_close"><i class="fa fa-times" aria-hidden="true"></i></div>
-			<div class="hamburger_menu_content text-right">
-				<ul class="menu_top_nav">
-					<li class="menu_item has-children">
-						<a href="#">
-							usd
-							<i class="fa fa-angle-down"></i>
-						</a>
-						<ul class="menu_selection">
-							<li><a href="#">cad</a></li>
-							<li><a href="#">aud</a></li>
-							<li><a href="#">eur</a></li>
-							<li><a href="#">gbp</a></li>
-						</ul>
-					</li>
-					<li class="menu_item has-children">
-						<a href="#">
-							English
-							<i class="fa fa-angle-down"></i>
-						</a>
-						<ul class="menu_selection">
-							<li><a href="#">French</a></li>
-							<li><a href="#">Italian</a></li>
-							<li><a href="#">German</a></li>
-							<li><a href="#">Spanish</a></li>
-						</ul>
-					</li>
-					<li class="menu_item has-children">
-						<a href="#">
-							My Account
-							<i class="fa fa-angle-down"></i>
-						</a>
-						<ul class="menu_selection">
-							<li><a href="#"><i class="fa fa-sign-in" aria-hidden="true"></i>Sign In</a></li>
-							<li><a href="#"><i class="fa fa-user-plus" aria-hidden="true"></i>Register</a></li>
-						</ul>
-					</li>
-					<li class="menu_item"><a href="#">home</a></li>
-					<li class="menu_item"><a href="#">shop</a></li>
-					<li class="menu_item"><a href="#">promotion</a></li>
-					<li class="menu_item"><a href="#">pages</a></li>
-					<li class="menu_item"><a href="#">blog</a></li>
-					<li class="menu_item"><a href="#">contact</a></li>
-				</ul>
-			</div>
-		</div>
+        <div class="benefit">
+            <div class="container">
+                <div class="row benefit_row">
+                    <div class="col-lg-3 benefit_col">
+                        <div class="benefit_item d-flex flex-row align-items-center">
+                            <div class="benefit_icon"><i class="fa fa-truck" aria-hidden="true"></i></div>
+                            <div class="benefit_content">
+                                <h6>free shipping</h6>
+                                <p>Suffered Alteration in Some Form</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 benefit_col">
+                        <div class="benefit_item d-flex flex-row align-items-center">
+                            <div class="benefit_icon"><i class="fa fa-money" aria-hidden="true"></i></div>
+                            <div class="benefit_content">
+                                <h6>cash on delivery</h6>
+                                <p>The Internet Tend To Repeat</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 benefit_col">
+                        <div class="benefit_item d-flex flex-row align-items-center">
+                            <div class="benefit_icon"><i class="fa fa-undo" aria-hidden="true"></i></div>
+                            <div class="benefit_content">
+                                <h6>45 days return</h6>
+                                <p>Making it Look Like Readable</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 benefit_col">
+                        <div class="benefit_item d-flex flex-row align-items-center">
+                            <div class="benefit_icon"><i class="fa fa-clock-o" aria-hidden="true"></i></div>
+                            <div class="benefit_content">
+                                <h6>opening all week</h6>
+                                <p>8AM - 09PM</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
 
-		<!-- Slider -->
-		@RenderBody()
-		
-		<!-- Benefit -->
-		<div class="benefit">
-			<div class="container">
-				<div class="row benefit_row">
-					<div class="col-lg-3 benefit_col">
-						<div class="benefit_item d-flex flex-row align-items-center">
-							<div class="benefit_icon"><i class="fa fa-truck" aria-hidden="true"></i></div>
-							<div class="benefit_content">
-								<h6>free shipping</h6>
-								<p>Suffered Alteration in Some Form</p>
-							</div>
-						</div>
-					</div>
-					<div class="col-lg-3 benefit_col">
-						<div class="benefit_item d-flex flex-row align-items-center">
-							<div class="benefit_icon"><i class="fa fa-money" aria-hidden="true"></i></div>
-							<div class="benefit_content">
-								<h6>cach on delivery</h6>
-								<p>The Internet Tend To Repeat</p>
-							</div>
-						</div>
-					</div>
-					<div class="col-lg-3 benefit_col">
-						<div class="benefit_item d-flex flex-row align-items-center">
-							<div class="benefit_icon"><i class="fa fa-undo" aria-hidden="true"></i></div>
-							<div class="benefit_content">
-								<h6>45 days return</h6>
-								<p>Making it Look Like Readable</p>
-							</div>
-						</div>
-					</div>
-					<div class="col-lg-3 benefit_col">
-						<div class="benefit_item d-flex flex-row align-items-center">
-							<div class="benefit_icon"><i class="fa fa-clock-o" aria-hidden="true"></i></div>
-							<div class="benefit_content">
-								<h6>opening all week</h6>
-								<p>8AM - 09PM</p>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
+        <footer class="footer">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="footer_nav_container">
+                            <div class="cr">©2025 All Rights Reserverd.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
 
-	
-		<!-- Newsletter -->
+    <script src="~/Content/Assets/js/jquery-3.2.1.min.js"></script>
+    <script src="~/Content/Assets/styles/bootstrap4/popper.js"></script>
+    <script src="~/Content/Assets/styles/bootstrap4/bootstrap.min.js"></script>
+    <script src="~/Content/Assets/plugins/Isotope/isotope.pkgd.min.js"></script>
+    <script src="~/Content/Assets/plugins/OwlCarousel2-2.2.1/owl.carousel.js"></script>
+    <script src="~/Content/Assets/plugins/easing/easing.js"></script>
+    <script src="~/Content/Assets/plugins/jquery-ui-1.12.1.custom/jquery-ui.js"></script>
+    <script src="~/Content/Assets/js/custom.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
-		<div class="newsletter">
-			<div class="container">
-				<div class="row">
-					<div class="col-lg-6">
-						<div class="newsletter_text d-flex flex-column justify-content-center align-items-lg-start align-items-md-center text-center">
-							<h4>Newsletter</h4>
-							<p>Subscribe to our newsletter and get 20% off your first purchase</p>
-						</div>
-					</div>
-					<div class="col-lg-6">
-						<form action="post">
-							<div class="newsletter_form d-flex flex-md-row flex-column flex-xs-column align-items-center justify-content-lg-end justify-content-center">
-								<input id="newsletter_email" type="email" placeholder="Your email" required="required" data-error="Valid email is required.">
-								<button id="newsletter_submit" type="submit" class="newsletter_submit_btn trans_300" value="Submit">subscribe</button>
-							</div>
-						</form>
-					</div>
-				</div>
-			</div>
-		</div>
+    <script>
 
-		<!-- Footer -->
+         $(document).ready(function() {
+        // ⭐ XỬ LÝ THÔNG BÁO ĐĂNG NHẬP THÀNH CÔNG
+        var urlParams = new URLSearchParams(window.location.search);
 
-		<footer class="footer">
-			<div class="container">
-				<div class="row">
-					<div class="col-lg-6">
-						<div class="footer_nav_container d-flex flex-sm-row flex-column align-items-center justify-content-lg-start justify-content-center text-center">
-							<ul class="footer_nav">
-								<li><a href="#">Blog</a></li>
-								<li><a href="#">FAQs</a></li>
-								<li><a href="contact.html">Contact us</a></li>
-							</ul>
-						</div>
-					</div>
-					<div class="col-lg-6">
-						<div class="footer_social d-flex flex-row align-items-center justify-content-lg-end justify-content-center">
-							<ul>
-								<li><a href="#"><i class="fa fa-facebook" aria-hidden="true"></i></a></li>
-								<li><a href="#"><i class="fa fa-twitter" aria-hidden="true"></i></a></li>
-								<li><a href="#"><i class="fa fa-instagram" aria-hidden="true"></i></a></li>
-								<li><a href="#"><i class="fa fa-skype" aria-hidden="true"></i></a></li>
-								<li><a href="#"><i class="fa fa-pinterest" aria-hidden="true"></i></a></li>
-							</ul>
-						</div>
-					</div>
-				</div>
-				<div class="row">
-					<div class="col-lg-12">
-						<div class="footer_nav_container">
-							<div class="cr">©2018 All Rights Reserverd. Made with <i class="fa fa-heart-o" aria-hidden="true"></i> by <a href="#">Colorlib</a> &amp; distributed by <a href="https://themewagon.com">ThemeWagon</a></div>
-						</div>
-					</div>
-				</div>
-			</div>
-		</footer>
-	</div>
-	<!-- ✅ SCRIPTS - THỨ TỰ QUAN TRỌNG -->
-	<script src="~/Content/Assets/js/jquery-3.2.1.min.js"></script>
-	<script src="~/Content/Assets/styles/bootstrap4/popper.js"></script>
-	<script src="~/Content/Assets/styles/bootstrap4/bootstrap.min.js"></script>
-	<script src="~/Content/Assets/plugins/Isotope/isotope.pkgd.min.js"></script>
-	<script src="~/Content/Assets/plugins/OwlCarousel2-2.2.1/owl.carousel.js"></script>
-	<script src="~/Content/Assets/plugins/easing/easing.js"></script>
-	<script src="~/Content/Assets/plugins/jquery-ui-1.12.1.custom/jquery-ui.js"></script>
-	<script src="~/Content/Assets/js/custom.js"></script>
+        // Đăng nhập thành công
+        if (urlParams.get('loginSuccess') === 'true') {
+            Swal.fire({
+                icon: 'success',
+                title: 'Thành công!',
+                text: 'Đăng nhập thành công! Chào mừng bạn trở lại.',
+                confirmButtonColor: '#28a745',
+                timer: 2500,
+                timerProgressBar: true
+            });
+            // Xóa parameter
+            window.history.replaceState({}, document.title, window.location.pathname);
+        }
 
-	<!-- ✅ THƯ VIỆN BỔ SUNG -->
-	<script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
-	<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+        // Đăng ký thành công
+        if (urlParams.get('registerSuccess') === 'true') {
+            Swal.fire({
+                icon: 'success',
+                title: 'Chúc mừng!',
+                text: 'Đăng ký tài khoản thành công!',
+                confirmButtonColor: '#28a745',
+                timer: 2500
+            });
+            window.history.replaceState({}, document.title, window.location.pathname);
+        }
 
-	<!-- ✅ CONFIG TOASTR -->
-	<script>
-		toastr.options = {
-			"closeButton": true,
-			"progressBar": true,
-			"positionClass": "toast-top-right",
-			"timeOut": "3000"
-		};
-	</script>
+        // Đăng xuất thành công
+        if (urlParams.get('logoutSuccess') === 'true') {
+            Swal.fire({
+                icon: 'info',
+                title: 'Tạm biệt!',
+                text: 'Đăng xuất thành công. Hẹn gặp lại!',
+                confirmButtonColor: '#007bff',
+                timer: 2000
+            });
+            window.history.replaceState({}, document.title, window.location.pathname);
+        }
 
-	<!-- ✅ UPDATE CART COUNT -->
-	<script>
-		$(document).ready(function() {
-			updateCartCount();
-			setInterval(updateCartCount, 30000);
-		});
+        // Lỗi chung
+        if (urlParams.get('error') !== null) {
+            Swal.fire({
+                icon: 'error',
+                title: 'Lỗi!',
+                text: decodeURIComponent(urlParams.get('error')),
+                confirmButtonColor: '#dc3545'
+            });
+            window.history.replaceState({}, document.title, window.location.pathname);
+        }
+        toastr.options = {
+            "closeButton": true,
+            "progressBar": true,
+            "positionClass": "toast-top-right",
+            "timeOut": "3000"
+        };
 
-		function updateCartCount() {
-			$.ajax({
-				url: '/Cart/GetCount',
-				type: 'GET',
-				success: function(data) {
-					if (data && typeof data.count !== 'undefined') {
-						$('#checkout_items').text(data.count);
-						if (data.count > 0) {
-							$('#checkout_items').addClass('bounce');
-							setTimeout(function() {
-								$('#checkout_items').removeClass('bounce');
-							}, 600);
-						}
-					}
-				},
-				error: function(err) {
-					console.log('Cart count error:', err);
-				}
-			});
-		}
-	</script>
+        $(document).ready(function() {
+            updateCartCount();
+            setInterval(updateCartCount, 30000);
+        });
 
-	@await RenderSectionAsync("Scripts", required: false)
-</body>	
+        function updateCartCount() {
+            $.ajax({
+                url: '/Cart/GetCount',
+                type: 'GET',
+                success: function(data) {
+                    if (data && typeof data.count !== 'undefined') {
+                        $('#checkout_items').text(data.count);
+                        if (data.count > 0) {
+                            $('#checkout_items').addClass('bounce');
+                            setTimeout(function() {
+                                $('#checkout_items').removeClass('bounce');
+                            }, 600);
+                        }
+                    }
+                },
+                error: function(xhr, status, error) {
+                    console.log('Cart count update failed:', error);
+                }
+            });
+        }
+    </script>
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
 </html>

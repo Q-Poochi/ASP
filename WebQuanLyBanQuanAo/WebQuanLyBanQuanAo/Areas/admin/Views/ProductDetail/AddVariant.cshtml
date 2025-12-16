@@ -1,6 +1,6 @@
 ﻿@{
     ViewData["Title"] = "Thêm biến thể sản phẩm";
-    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
     var product = ViewBag.Product as WebQuanLyBanQuanAo.Models.EF.TbProduct;
 }
 
@@ -469,25 +469,46 @@
             calculateVariants();
         }
 
-        function updateColorsDisplay() {
-            if (selectedColors.length > 0) {
-                const colorHtml = selectedColors.map(c => {
-                    const code = colorMap[c];
-                    return `<span class="badge badge-light" style="border: 1px solid #ddd;">
-                        <span class="color-preview" style="background-color: ${code};"></span>
-                        ${c}
-                    </span>`;
-                }).join(' ');
+       
 
-                $('#colorList').html(colorHtml);
-                $('#selectedColorsDisplay').show();
-                $('#selectedColors').val(selectedColors.join(','));
-            } else {
-                $('#selectedColorsDisplay').hide();
-                $('#selectedColors').val('');
-            }
-            validateForm();
-        }
+function updateColorsDisplay() {
+    if (selectedColors.length > 0) {
+        const colorHtml = selectedColors.map(c => {
+            const code = colorMap[c];
+            return `<span class="badge badge-light" style="border: 1px solid #ddd;">
+                <span class="color-preview" style="background-color: ${code};"></span>
+                ${c}
+            </span>`;
+        }).join(' ');
+
+        $('#colorList').html(colorHtml);
+        $('#selectedColorsDisplay').show();
+        
+        
+        $('#selectedColors').val(selectedColors.join(','));
+        
+
+        $('#colorCodesInput').remove(); // Xóa input cũ nếu có
+        const colorCodesJson = JSON.stringify(
+            selectedColors.reduce((obj, colorName) => {
+                obj[colorName] = colorMap[colorName];
+                return obj;
+            }, {})
+        );
+        $('<input>')
+            .attr('type', 'hidden')
+            .attr('name', 'colorCodes')
+            .attr('id', 'colorCodesInput')
+            .val(colorCodesJson)
+            .appendTo('#formAddVariants');
+            
+    } else {
+        $('#selectedColorsDisplay').hide();
+        $('#selectedColors').val('');
+        $('#colorCodesInput').remove();
+    }
+    validateForm();
+}
 
         function getRandomColor() {
             return '#' + Math.floor(Math.random()*16777215).toString(16).padStart(6, '0');

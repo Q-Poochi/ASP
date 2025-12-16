@@ -1,0 +1,394 @@
+﻿@model WebQuanLyBanQuanAo.Models.EF.TbProductReview
+@{
+    ViewData["Title"] = "Chi tiết đánh giá";
+
+    
+    if (Context.Request.Headers["X-Requested-With"] == "XMLHttpRequest")
+    {
+        Layout = null;
+    }
+    else
+    {
+        Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+    }
+
+    var images = string.IsNullOrEmpty(Model.ReviewImages)
+        ? new List<string>()
+        : System.Text.Json.JsonSerializer.Deserialize<List<string>>(Model.ReviewImages);
+}
+
+<div class="content-header">
+    <div class="container-fluid">
+        <div class="row mb-2">
+            <div class="col-sm-6">
+                <h1 class="m-0">Chi tiết đánh giá #@Model.ReviewID</h1>
+            </div>
+            <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-right">
+                    <li class="breadcrumb-item"><a href="/Admin">Dashboard</a></li>
+                    <li class="breadcrumb-item">
+                        <a href="#" onclick="loadContent('/Admin/ReviewManagement/Index'); return false;">Reviews</a>
+                    </li>
+                    <li class="breadcrumb-item active">Chi tiết</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <i class="fas fa-star"></i> Thông tin đánh giá
+                        </h3>
+                        <div class="card-tools">
+                            @if (Model.IsApproved && Model.IsActive)
+                            {
+                                <span class="badge badge-success badge-lg">
+                                    <i class="fas fa-check-circle"></i> Đã duyệt
+                                </span>
+                            }
+                            else if (!Model.IsActive)
+                            {
+                                <span class="badge badge-danger badge-lg">
+                                    <i class="fas fa-times-circle"></i> Đã từ chối
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="badge badge-warning badge-lg">
+                                    <i class="fas fa-clock"></i> Chờ duyệt
+                                </span>
+                            }
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-4">
+                            <h5>Đánh giá:</h5>
+                            <div class="rating" style="font-size: 28px;">
+                                @for (int i = 1; i <= 5; i++)
+                                {
+                                    <i class="@(i <= Model.Rating ? "fas" : "far") fa-star text-warning"></i>
+                                }
+                                <span class="ml-2" style="font-size: 20px; font-weight: 600;">@Model.Rating/5 sao</span>
+                            </div>
+                        </div>
+
+                        @if (!string.IsNullOrEmpty(Model.ReviewTitle))
+                        {
+                            <div class="mb-3">
+                                <h5>Tiêu đề:</h5>
+                                <p class="lead font-weight-bold">@Model.ReviewTitle</p>
+                            </div>
+                        }
+
+                        <div class="mb-4">
+                            <h5>Nội dung đánh giá:</h5>
+                            <div class="alert alert-light border">
+                                <p style="white-space: pre-wrap; font-size: 15px; line-height: 1.6;">@Model.ReviewContent</p>
+                            </div>
+                        </div>
+
+                        @if (images != null && images.Any())
+                        {
+                            <div class="mb-4">
+                                <h5>Hình ảnh đính kèm (@images.Count ảnh):</h5>
+                                <div class="row">
+                                    @foreach (var img in images)
+                                    {
+                                        <div class="col-md-3 mb-3">
+                                            <a href="@img" data-lightbox="review-images" data-title="Review Image">
+                                                <img src="@img" class="img-fluid img-thumbnail"
+                                                     style="height: 180px; width: 100%; object-fit: cover; cursor: pointer;">
+                                            </a>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        }
+
+                        <div class="mb-3">
+                            <h5>Phản hồi của Shop:</h5>
+                            @if (!string.IsNullOrEmpty(Model.ShopReply))
+                            {
+                                <div class="alert alert-info">
+                                    <strong><i class="fas fa-store"></i> @Model.ShopReplyBy</strong>
+                                    <small class="float-right text-muted">@Model.ShopReplyDate?.ToString("dd/MM/yyyy HH:mm")</small>
+                                    <p class="mt-2 mb-0" style="white-space: pre-wrap;">@Model.ShopReply</p>
+                                </div>
+                            }
+                            else
+                            {
+                                <form id="replyForm">
+                                    <textarea class="form-control mb-2" id="replyContent" rows="4"
+                                          placeholder="Nhập phản hồi của shop..." style="font-size: 15px;"></textarea>
+                                    <button type="submit" class="btn btn-primary btn-lg">
+                                        <i class="fas fa-reply"></i> Gửi phản hồi
+                                    </button>
+                                </form>
+                            }
+                        </div>
+
+                        <div class="mt-4">
+                            <span class="badge badge-success badge-lg mr-2" style="font-size: 14px;">
+                                <i class="fas fa-thumbs-up"></i> Hữu ích: @Model.HelpfulCount
+                            </span>
+                            <span class="badge badge-secondary badge-lg" style="font-size: 14px;">
+                                <i class="fas fa-thumbs-down"></i> Không hữu ích: @Model.NotHelpfulCount
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-header bg-primary">
+                        <h3 class="card-title">
+                            <i class="fas fa-box"></i> Sản phẩm
+                        </h3>
+                    </div>
+                    <div class="card-body">
+                        @if (Model.Product != null)
+                        {
+                            <div class="text-center mb-3">
+                                <img src="@Model.Product.Image" class="img-fluid rounded"
+                                     style="max-height: 200px;">
+                            </div>
+                            <h5 class="text-center mb-2">@Model.Product.Title</h5>
+                            <p class="text-muted text-center mb-3">Mã: @Model.Product.ProductCode</p>
+                            <a href="/Detail/Index/@Model.ProductID" target="_blank"
+                               class="btn btn-outline-primary btn-block btn-lg">
+                                <i class="fas fa-external-link-alt"></i> Xem sản phẩm
+                            </a>
+                        }
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header bg-info">
+                        <h3 class="card-title">
+                            <i class="fas fa-user"></i> Người đánh giá
+                        </h3>
+                    </div>
+                    <div class="card-body">
+                        <table class="table table-sm table-borderless">
+                            <tr>
+                                <th width="40%">Tên:</th>
+                                <td>
+                                    <strong>@Model.ReviewerName</strong>
+                                    @if (Model.IsVerifiedPurchase)
+                                    {
+                                        <br>
+                                        <span class="badge badge-success mt-1">
+                                            <i class="fas fa-check-circle"></i> Đã mua hàng
+                                        </span>
+                                    }
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>Email:</th>
+                                <td>@Model.ReviewerEmail</td>
+                            </tr>
+                            <tr>
+                                <th>User ID:</th>
+                                <td>@(Model.UserID ?? "Guest")</td>
+                            </tr>
+                            @if (Model.OrderID.HasValue)
+                            {
+                                <tr>
+                                    <th>Đơn hàng:</th>
+                                    <td>
+                                        <a href="/Admin/Order/Details/@Model.OrderID" class="btn btn-sm btn-outline-info">
+                                            <i class="fas fa-receipt"></i> #@Model.OrderID
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <i class="fas fa-clock"></i> Thông tin thời gian
+                        </h3>
+                    </div>
+                    <div class="card-body">
+                        <table class="table table-sm table-borderless">
+                            <tr>
+                                <th>Ngày tạo:</th>
+                                <td><strong>@Model.CreatedDate.ToString("dd/MM/yyyy HH:mm")</strong></td>
+                            </tr>
+                            @if (Model.ModifiedDate.HasValue)
+                            {
+                                <tr>
+                                    <th>Ngày sửa:</th>
+                                    <td>@Model.ModifiedDate.Value.ToString("dd/MM/yyyy HH:mm")</td>
+                                </tr>
+                                <tr>
+                                    <th>Người sửa:</th>
+                                    <td>@Model.ModifiedBy</td>
+                                </tr>
+                            }
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header bg-warning">
+                        <h3 class="card-title">
+                            <i class="fas fa-tools"></i> Thao tác
+                        </h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-grid gap-2">
+                            @if (!Model.IsApproved && Model.IsActive)
+                            {
+                                <button class="btn btn-success btn-lg btn-block mb-2"
+                                        onclick="approveReview(@Model.ReviewID)">
+                                    <i class="fas fa-check"></i> Duyệt đánh giá
+                                </button>
+                                <button class="btn btn-danger btn-lg btn-block mb-2"
+                                        onclick="rejectReview(@Model.ReviewID)">
+                                    <i class="fas fa-times"></i> Từ chối
+                                </button>
+                            }
+                            else if (Model.IsApproved && Model.IsActive)
+                            {
+                                <button class="btn btn-warning btn-lg btn-block mb-2"
+                                        onclick="rejectReview(@Model.ReviewID)">
+                                    <i class="fas fa-ban"></i> Hủy duyệt
+                                </button>
+                            }
+
+                            <button class="btn btn-outline-danger btn-lg btn-block mb-2"
+                                    onclick="deleteReview(@Model.ReviewID)">
+                                <i class="fas fa-trash"></i> Xóa vĩnh viễn
+                            </button>
+
+                            <button class="btn btn-outline-secondary btn-lg btn-block"
+                                    onclick="loadContent('/Admin/ReviewManagement/Index');">
+                                <i class="fas fa-arrow-left"></i> Quay lại
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .d-grid {
+        display: grid;
+    }
+
+    .gap-2 {
+        gap: 0.5rem;
+    }
+
+    .badge-lg {
+        font-size: 0.9rem;
+        padding: 0.5rem 0.8rem;
+    }
+
+    .card {
+        box-shadow: 0 0 1px rgba(0,0,0,.125), 0 1px 3px rgba(0,0,0,.2);
+    }
+
+    .btn-lg {
+        font-weight: 500;
+    }
+</style>
+
+<script>
+    // Reply form
+    $('#replyForm').off('submit').on('submit', function(e) {
+        e.preventDefault();
+        var content = $('#replyContent').val().trim();
+
+        if (!content) {
+            toastr.warning('Vui lòng nhập nội dung phản hồi');
+            return;
+        }
+
+        $.ajax({
+            url: '/Admin/ReviewManagement/Reply/@Model.ReviewID',
+            type: 'POST',
+            data: { replyContent: content },
+            success: function(response) {
+                if (response.success) {
+                    toastr.success(response.message);
+                    // Load lại chính trang chi tiết này để cập nhật dữ liệu
+                    loadContent('/Admin/ReviewManagement/Details/@Model.ReviewID');
+                } else {
+                    toastr.error(response.message);
+                }
+            },
+            error: function() {
+                toastr.error('Có lỗi xảy ra');
+            }
+        });
+    });
+
+    function approveReview(reviewId) {
+        if (!confirm('Bạn có chắc muốn duyệt review này?')) return;
+
+        $.ajax({
+            url: '/Admin/ReviewManagement/Approve/' + reviewId,
+            type: 'POST',
+            success: function(response) {
+                if (response.success) {
+                    toastr.success(response.message);
+                    loadContent('/Admin/ReviewManagement/Details/' + reviewId);
+                } else {
+                    toastr.error(response.message);
+                }
+            },
+            error: function() { toastr.error('Có lỗi xảy ra'); }
+        });
+    }
+
+    function rejectReview(reviewId) {
+        if (!confirm('Bạn có chắc muốn từ chối review này?')) return;
+
+        $.ajax({
+            url: '/Admin/ReviewManagement/Reject/' + reviewId,
+            type: 'POST',
+            success: function(response) {
+                if (response.success) {
+                    toastr.success(response.message);
+                    loadContent('/Admin/ReviewManagement/Details/' + reviewId);
+                } else {
+                    toastr.error(response.message);
+                }
+            },
+            error: function() { toastr.error('Có lỗi xảy ra'); }
+        });
+    }
+
+    function deleteReview(reviewId) {
+        if (!confirm('Bạn có chắc muốn XÓA VĨNH VIỄN review này?')) return;
+
+        $.ajax({
+            url: '/Admin/ReviewManagement/Delete/' + reviewId,
+            type: 'POST',
+            success: function(response) {
+                if (response.success) {
+                    toastr.success(response.message);
+                    // Xóa xong thì quay về trang danh sách
+                    setTimeout(() => loadContent('/Admin/ReviewManagement/Index'), 500);
+                } else {
+                    toastr.error(response.message);
+                }
+            },
+            error: function() { toastr.error('Có lỗi xảy ra'); }
+        });
+    }
+</script>

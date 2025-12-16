@@ -1,118 +1,715 @@
-﻿@model IEnumerable<WebQuanLyBanQuanAo.Models.EF.TbProduct>
+﻿@using WebQuanLyBanQuanAo.ViewModel
+@model MenuArrivalsViewModel
 
-@if (Model != null && Model.Any())
+@if (Model != null && Model.Products.Any())
 {
-    <div class="best_sellers">
-        <div class="container">
-            <div class="row">
-                <div class="col text-center">
-                    <div class="section_title new_arrivals_title">
-                        <h2>Best Sellers</h2>
-                    </div>
-                </div>
+    <div class="row">
+        <div class="col text-center">
+            <div class="section_title new_arrivals_title">
+                <h2>🔥 Best Sellers & Hot Deals</h2>
             </div>
-            <div class="row">
-                <div class="col">
-                    <div class="product_slider_container">
-                        <div class="owl-carousel owl-theme product_slider">
+        </div>
+    </div>
 
-                            @foreach (var product in Model)
-                            {
-                                var mainImage = product.TbProductImages?.FirstOrDefault(x => x.IsDefault)?.Image
-                                ?? product.TbProductImages?.FirstOrDefault()?.Image
-                                ?? product.Image
-                                ?? "/images/no-image.png";
+    <div class="row align-items-center">
+        <div class="col text-center">
+            <div class="new_arrivals_sorting">
+                <ul class="arrivals_grid_sorting clearfix button-group filters-button-group">
+                    <li class="grid_sorting_button button d-flex flex-column justify-content-center align-items-center active is-checked" data-filter="*">
+                        Tất cả
+                    </li>
+                    <li class="grid_sorting_button button d-flex flex-column justify-content-center align-items-center" data-filter=".featured">
+                        <i class="fa fa-star" style="margin-right: 5px;"></i> Nổi bật
+                    </li>
+                    @foreach (var category in Model.Categories)
+                    {
+                        <li class="grid_sorting_button button d-flex flex-column justify-content-center align-items-center"
+                            data-filter=".@category.Alias">
+                            @category.Title
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </div>
 
-                                var hasDiscount = product.PriceSale.HasValue && product.PriceSale < product.LowestPrice;
-                                var discountAmount = hasDiscount ? product.LowestPrice - product.PriceSale.Value : 0;
-                                var isNew = product.CreateDate.HasValue && (DateTime.Now - product.CreateDate.Value).TotalDays <= 30;
+    <div class="row">
+        <div class="col">
+            <!-- ✅ CAROUSEL CONTAINER -->
+            <div class="products-carousel-wrapper position-relative">
 
-                                <div class="owl-item product_slider_item">
-                                    <div class="product-item">
-                                        <div class="product @(hasDiscount ? "discount" : "")">
-                                            <!-- Ảnh sản phẩm -->
-                                            <div class="product_image">
-                                                <img src="@mainImage" alt="@product.Title">
-                                            </div>
+                <!-- Nút Previous -->
+                <button class="carousel-nav carousel-nav-prev" id="prevBtnSale">
+                    <i class="fa fa-chevron-left"></i>
+                </button>
 
-                                            <!-- Icon yêu thích -->
-                                            <div class="favorite @(hasDiscount ? "favorite_left" : "")"></div>
+                <!-- Carousel -->
+                <div class="products-carousel" id="productsCarouselSale">
+                    @foreach (var item in Model.Products)
+                    {
+                        var isOutOfStock = item.TotalQuantity <= 0;
 
-                                            <!-- Badge giảm giá -->
-                                            @if (hasDiscount && discountAmount > 0)
-                                            {
-                                                <div class="product_bubble product_bubble_right product_bubble_red d-flex flex-column align-items-center">
-                                                    <span>-@(discountAmount.ToString("N0"))đ</span>
-                                                </div>
-                                            }
-                                            else if (isNew)
-                                            {
-                                                <div class="product_bubble product_bubble_left product_bubble_green d-flex flex-column align-items-center">
-                                                    <span>new</span>
-                                                </div>
-                                            }
-                                            else if (product.IsSale)
-                                            {
-                                                <div class="product_bubble product_bubble_right product_bubble_red d-flex flex-column align-items-center">
-                                                    <span>sale</span>
-                                                </div>
-                                            }
+                        <!-- Product Item -->
+                        <div class="product-item @item.CategoryAlias @(item.IsFeature ? "featured" : "") @(isOutOfStock ? "out-of-stock" : "")">
+                            <div class="product discount product_filter">
+                                <div class="product_image">
+                                    <img src="@item.GetImageUrl()" alt="@item.Title" loading="lazy" />
 
-                                            <!-- Thông tin sản phẩm -->
-                                            <div class="product_info">
-                                                <h6 class="product_name">
-                                                    <a asp-controller="Product"
-                                                       asp-action="Detail"
-                                                       asp-route-alias="@product.Alias"
-                                                       title="@product.Title">
-                                                        @product.Title
-                                                    </a>
-                                                </h6>
-                                                <div class="product_price">
-                                                    @if (hasDiscount)
-                                                    {
-                                                        <text>@product.PriceSale.Value.ToString("N0")đ</text>
-                                                        <span>@product.LowestPrice.ToString("N0")đ</span>
-                                                    }
-                                                    else
-                                                    {
-                                                        <text>@product.LowestPrice.ToString("N0")đ</text>
-                                                    }
-                                                </div>
-                                            </div>
+                                    @* ✅ OVERLAY "HẾT HÀNG" *@
+                                    @if (isOutOfStock)
+                                    {
+                                        <div class="out-of-stock-overlay">
+                                            <span>HẾT HÀNG</span>
                                         </div>
-                                    </div>
+                                    }
                                 </div>
-                            }
 
-                        </div>
+                                <!-- Featured Badge -->
+                                @if (item.IsFeature && !isOutOfStock)
+                                {
+                                    <div class="favorite favorite_left">
+                                        <i class="fa fa-star"></i>
+                                    </div>
+                                }
 
-                        <!-- Slider Navigation -->
-                        <div class="product_slider_nav_left product_slider_nav d-flex align-items-center justify-content-center flex-column">
-                            <i class="fa fa-chevron-left" aria-hidden="true"></i>
+                                <!-- Discount Badge -->
+                                @if (item.HasActiveSale && item.GetSaveAmount() > 0 && !isOutOfStock)
+                                {
+                                    var discountPercent = Math.Round((item.GetSaveAmount() / item.OriginalPrice) * 100);
+                                    <div class="product_bubble product_bubble_right product_bubble_red d-flex flex-column align-items-center">
+                                        <span>-@discountPercent%</span>
+                                    </div>
+                                }
+
+                                <!-- Product Info -->
+                                <div class="product_info">
+                                    <h6 class="product_name">
+                                        <a href="/Detail/Index/@(item.Alias)-@item.Id" title="@item.Title">
+                                            @item.Title
+                                        </a>
+                                    </h6>
+
+                                    <!-- Category Badge -->
+                                    @if (!string.IsNullOrEmpty(item.CategoryName))
+                                    {
+                                        <div class="product_category">
+                                            <i class="fa fa-tag"></i>
+                                            @item.CategoryName
+                                        </div>
+                                    }
+
+                                    <!-- Price -->
+                                    <div class="product_price">
+                                        @if (item.HasActiveSale)
+                                        {
+                                            @:@item.MinPrice.ToString("N0")đ
+                                            <span>@item.OriginalPrice.ToString("N0")đ</span>
+                                        }
+                                        else if (item.MinPrice != item.MaxPrice)
+                                        {
+                                            @:@item.MinPrice.ToString("N0")đ - @item.MaxPrice.ToString("N0")đ
+                                        }
+                                        else
+                                        {
+                                            @:@item.MinPrice.ToString("N0")đ
+                                        }
+                                    </div>
+
+                                    @* ✅ STOCK STATUS *@
+                                    @if (isOutOfStock)
+                                    {
+                                        <div class="stock_warning text-danger">
+                                            <i class="fas fa-times-circle"></i> Tạm hết hàng
+                                        </div>
+                                    }
+                                    else if (item.TotalQuantity > 0 && item.TotalQuantity <= 5)
+                                    {
+                                        <div class="stock_warning">
+                                            ⚠️ Chỉ còn @item.TotalQuantity sản phẩm
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+
+                            @* ✅ ACTION BUTTON - Luôn hiển thị khi hover *@
+                            <div class="red_button add_to_cart_button @(isOutOfStock ? "disabled" : "")">
+                                <a href="@(isOutOfStock ? "javascript:void(0);" : $"/Detail/Index/{item.Alias}-{item.Id}")">
+                                    @(isOutOfStock ? "Hết hàng" : "Xem chi tiết")
+                                </a>
+                            </div>
                         </div>
-                        <div class="product_slider_nav_right product_slider_nav d-flex align-items-center justify-content-center flex-column">
-                            <i class="fa fa-chevron-right" aria-hidden="true"></i>
-                        </div>
-                    </div>
+                    }
                 </div>
+
+                <!-- Nút Next -->
+                <button class="carousel-nav carousel-nav-next" id="nextBtnSale">
+                    <i class="fa fa-chevron-right"></i>
+                </button>
             </div>
+
+            <!-- ✅ PAGINATION DOTS -->
+            <div class="carousel-pagination" id="carouselPaginationSale"></div>
         </div>
     </div>
 }
 else
 {
-    <!-- Fallback nếu không có sản phẩm sale -->
-    <div class="best_sellers">
-        <div class="container">
-            <div class="row">
-                <div class="col text-center py-5">
-                    <div class="section_title new_arrivals_title">
-                        <h2>Best Sellers</h2>
-                    </div>
-                    <p class="text-muted mt-4">Hiện chưa có sản phẩm giảm giá nào.</p>
-                </div>
+    <div class="row">
+        <div class="col text-center py-5">
+            <div class="alert alert-info">
+                <i class="fa fa-info-circle"></i>
+                <p class="mb-0">Hiện tại không có sản phẩm giảm giá nào</p>
             </div>
         </div>
     </div>
 }
+
+<style>
+    /* ========== CAROUSEL WRAPPER ========== */
+    .products-carousel-wrapper {
+        position: relative;
+        overflow: hidden;
+        padding: 0 60px;
+        margin-bottom: 50px;
+    }
+
+    /* ========== CAROUSEL CONTAINER ========== */
+    .products-carousel {
+        display: flex;
+        transition: transform 0.5s ease-in-out;
+        gap: 20px;
+    }
+
+    /* ========== PRODUCT ITEM ========== */
+    .product-item {
+        flex: 0 0 calc(20% - 16px);
+        min-width: calc(20% - 16px);
+        position: relative;
+        margin-bottom: 80px;
+    }
+
+        .product-item .product {
+            position: relative;
+            background: #fff;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            overflow: visible;
+            transition: all 0.3s ease;
+            height: 100%;
+            isolation: isolate;
+        }
+
+        /* ✅ STYLE CHO SẢN PHẨM HẾT HÀNG */
+        .product-item.out-of-stock .product {
+            opacity: 0.85;
+        }
+
+        .product-item:hover .product {
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+            transform: translateY(-5px);
+        }
+
+        /* ✅ Không hover nếu hết hàng */
+        .product-item.out-of-stock:hover .product {
+            transform: translateY(0);
+        }
+
+        /* Product Image */
+        .product-item .product_image {
+            position: relative;
+            width: 100%;
+            height: 300px;
+            overflow: hidden;
+            background: #f8f9fa;
+            border-radius: 8px 8px 0 0;
+        }
+
+            .product-item .product_image img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                display: block;
+            }
+
+    /* ✅ OVERLAY "HẾT HÀNG" */
+    .out-of-stock-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.75);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 15;
+    }
+
+        .out-of-stock-overlay span {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(231, 76, 60, 0.6);
+            animation: pulse 2s infinite;
+        }
+
+    @@keyframes pulse {
+        0%, 100%
+
+    {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+
+    }
+
+    .product-item .product_image::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.3);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        z-index: 1;
+        pointer-events: none;
+    }
+
+    /* ✅ Chỉ hiện overlay khi hover nếu KHÔNG hết hàng */
+    .product-item:not(.out-of-stock):hover .product_image::before {
+        opacity: 1;
+    }
+
+    /* Favorite Badge */
+    .product-item .favorite {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        width: 36px;
+        height: 36px;
+        background: #ffd700;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 20;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        pointer-events: none;
+    }
+
+        .product-item .favorite i {
+            color: white;
+            font-size: 16px;
+        }
+
+    /* Product Bubble */
+    .product_bubble {
+        position: absolute;
+        z-index: 20;
+        padding: 8px 12px;
+        border-radius: 20px;
+        font-weight: 700;
+        font-size: 12px;
+        color: white;
+        pointer-events: none;
+    }
+
+    .product_bubble_right {
+        top: 10px;
+        right: 10px;
+    }
+
+    .product_bubble_red {
+        background: #fe4c50;
+        box-shadow: 0 2px 8px rgba(254, 76, 80, 0.4);
+    }
+
+    /* Product Info */
+    .product-item .product_info {
+        display: block;
+        padding: 15px;
+        background: #fff;
+        min-height: 160px;
+    }
+
+    .product-item .product_name {
+        margin-bottom: 8px;
+        min-height: 40px;
+    }
+
+        .product-item .product_name a {
+            color: #1e1e27;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+            .product-item .product_name a:hover {
+                color: #fe4c50;
+            }
+
+    .product-item .product_category {
+        font-size: 11px;
+        color: #888;
+        margin: 5px 0;
+    }
+
+        .product-item .product_category i {
+            margin-right: 3px;
+        }
+
+    .product-item .product_price {
+        font-size: 18px;
+        font-weight: 700;
+        color: #fe4c50;
+        margin-top: 8px;
+    }
+
+        .product-item .product_price span {
+            font-size: 14px;
+            text-decoration: line-through;
+            color: #999;
+            margin-left: 10px;
+            font-weight: 400;
+        }
+
+    .product-item .stock_warning {
+        font-size: 12px;
+        color: #ff6b6b;
+        margin-top: 8px;
+        font-weight: 600;
+    }
+
+        .product-item .stock_warning.text-danger {
+            color: #e74c3c !important;
+        }
+
+    /* ✅ BUTTON "XEM CHI TIẾT" / "HẾT HÀNG" */
+    .product-item .red_button.add_to_cart_button {
+        position: absolute;
+        bottom: 180px;
+        left: 50%;
+        transform: translateX(-50%) translateY(20px);
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+        z-index: 10;
+    }
+
+    .product-item:hover .red_button.add_to_cart_button {
+        opacity: 1;
+        visibility: visible;
+        transform: translateX(-50%) translateY(0);
+    }
+
+    .product-item .red_button.add_to_cart_button a {
+        display: block;
+        padding: 12px 30px;
+        background: #fe4c50;
+        color: white;
+        text-decoration: none;
+        border-radius: 25px;
+        font-weight: 600;
+        text-transform: uppercase;
+        font-size: 13px;
+        white-space: nowrap;
+        box-shadow: 0 4px 15px rgba(254, 76, 80, 0.4);
+        transition: all 0.3s ease;
+    }
+
+        .product-item .red_button.add_to_cart_button a:hover {
+            background: #e74c3c;
+            box-shadow: 0 6px 20px rgba(231, 76, 60, 0.5);
+            transform: translateY(-2px);
+        }
+
+    /* ✅ STYLE CHO NÚT "HẾT HÀNG" */
+    .product-item .red_button.add_to_cart_button.disabled a {
+        background: #999 !important;
+        cursor: not-allowed;
+        pointer-events: none;
+    }
+
+        .product-item .red_button.add_to_cart_button.disabled a:hover {
+            transform: translateY(0);
+        }
+
+    /* ========== NAVIGATION BUTTONS ========== */
+    .carousel-nav {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 50px;
+        height: 50px;
+        background: white;
+        border: 2px solid #fe4c50;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        z-index: 100;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+        .carousel-nav:hover {
+            background: #fe4c50;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .carousel-nav i {
+            color: #fe4c50;
+            font-size: 18px;
+            transition: color 0.3s ease;
+        }
+
+        .carousel-nav:hover i {
+            color: white;
+        }
+
+    .carousel-nav-prev {
+        left: 0;
+    }
+
+    .carousel-nav-next {
+        right: 0;
+    }
+
+    .carousel-nav:disabled {
+        opacity: 0.3;
+        cursor: not-allowed;
+        pointer-events: none;
+    }
+
+    /* ========== PAGINATION DOTS ========== */
+    .carousel-pagination {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 30px;
+    }
+
+    .pagination-dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: #ddd;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+        .pagination-dot:hover {
+            background: #fe4c50;
+            transform: scale(1.2);
+        }
+
+        .pagination-dot.active {
+            background: #fe4c50;
+            width: 30px;
+            border-radius: 6px;
+        }
+
+    /* ========== RESPONSIVE ========== */
+    @@media (max-width: 1200px) {
+        .product-item
+
+    {
+        flex: 0 0 calc(25% - 15px);
+        min-width: calc(25% - 15px);
+    }
+
+    }
+
+    @@media (max-width: 991px) {
+        .product-item
+
+    {
+        flex: 0 0 calc(33.333% - 14px);
+        min-width: calc(33.333% - 14px);
+    }
+
+    .product-item .product_image {
+        height: 250px;
+    }
+
+    .product-item .red_button.add_to_cart_button {
+        bottom: 170px;
+    }
+
+    .products-carousel-wrapper {
+        padding: 0 50px;
+    }
+
+    .carousel-nav {
+        width: 40px;
+        height: 40px;
+    }
+
+    }
+
+    @@media (max-width: 767px) {
+        .product-item
+
+    {
+        flex: 0 0 calc(50% - 10px);
+        min-width: calc(50% - 10px);
+    }
+
+    .product-item .product_image {
+        height: 220px;
+    }
+
+    .product-item .product_info {
+        min-height: 140px;
+    }
+
+    .product-item .red_button.add_to_cart_button {
+        bottom: 160px;
+    }
+
+    .products-carousel-wrapper {
+        padding: 0 40px;
+    }
+
+    .carousel-nav {
+        width: 35px;
+        height: 35px;
+    }
+
+        .carousel-nav i {
+            font-size: 14px;
+        }
+
+    }
+
+    @@media (max-width: 575px) {
+        .product-item
+
+    {
+        flex: 0 0 calc(100% - 10px);
+        min-width: calc(100% - 10px);
+    }
+
+    .products-carousel-wrapper {
+        padding: 0 35px;
+    }
+
+    }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const carousel = document.getElementById('productsCarouselSale');
+        const prevBtn = document.getElementById('prevBtnSale');
+        const nextBtn = document.getElementById('nextBtnSale');
+        const pagination = document.getElementById('carouselPaginationSale');
+
+        if (!carousel) return;
+
+        const items = carousel.querySelectorAll('.product-item');
+        const totalItems = items.length;
+
+        let itemsPerPage = 5;
+        let currentPage = 0;
+
+        function updateItemsPerPage() {
+            const width = window.innerWidth;
+            if (width <= 575) {
+                itemsPerPage = 1;
+            } else if (width <= 767) {
+                itemsPerPage = 2;
+            } else if (width <= 991) {
+                itemsPerPage = 3;
+            } else if (width <= 1200) {
+                itemsPerPage = 4;
+            } else {
+                itemsPerPage = 5;
+            }
+            updateCarousel();
+            createPagination();
+        }
+
+        function createPagination() {
+            pagination.innerHTML = '';
+            const pages = Math.ceil(totalItems / itemsPerPage);
+
+            for (let i = 0; i < pages; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'pagination-dot' + (i === 0 ? ' active' : '');
+                dot.addEventListener('click', () => goToPage(i));
+                pagination.appendChild(dot);
+            }
+        }
+
+        function updateCarousel() {
+            const itemWidth = items[0].offsetWidth + 20;
+            const offset = -currentPage * itemsPerPage * itemWidth;
+            carousel.style.transform = `translateX(${offset}px)`;
+
+            prevBtn.disabled = currentPage === 0;
+            nextBtn.disabled = currentPage >= Math.ceil(totalItems / itemsPerPage) - 1;
+
+            const dots = pagination.querySelectorAll('.pagination-dot');
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentPage);
+            });
+        }
+
+        function goToPage(page) {
+            currentPage = page;
+            updateCarousel();
+        }
+
+        prevBtn.addEventListener('click', () => {
+            if (currentPage > 0) {
+                currentPage--;
+                updateCarousel();
+            }
+        });
+
+        nextBtn.addEventListener('click', () => {
+            if (currentPage < Math.ceil(totalItems / itemsPerPage) - 1) {
+                currentPage++;
+                updateCarousel();
+            }
+        });
+
+        updateItemsPerPage();
+        window.addEventListener('resize', updateItemsPerPage);
+
+        // Filter integration
+        const filterButtons = document.querySelectorAll('.grid_sorting_button');
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', function() {
+                const filter = this.getAttribute('data-filter');
+
+                items.forEach(item => {
+                    if (filter === '*' || item.classList.contains(filter.substring(1))) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+
+                currentPage = 0;
+                updateCarousel();
+                createPagination();
+            });
+        });
+    });
+</script>

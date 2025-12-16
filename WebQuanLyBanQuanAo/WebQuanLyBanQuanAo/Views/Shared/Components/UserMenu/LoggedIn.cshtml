@@ -1,0 +1,31 @@
+﻿@model WebQuanLyBanQuanAo.Models.ApplicationUser
+
+<li class="user-dropdown">
+    <a href="#">
+        <i class="fa fa-user-circle"></i>
+        <span class="user-name-display" title="@(Model.FullName ?? Model.Email)">
+            @(string.IsNullOrEmpty(Model.FullName) ? Model.Email?.Split('@')[0] : Model.FullName)
+        </span>
+        <i class="fa fa-angle-down"></i>
+    </a>
+    <ul class="user-dropdown-menu">
+        <li>
+            <a asp-controller="Account" asp-action="Profile">
+                <i class="fa fa-id-card"></i> Hồ sơ của tôi
+            </a>
+        </li>
+        <li>
+            <a asp-controller="Order" asp-action="MyOrders">
+                <i class="fa fa-shopping-bag"></i> Đơn hàng
+            </a>
+        </li>
+        <li>
+            <form asp-controller="Account" asp-action="Logout" method="post">
+                @Html.AntiForgeryToken()
+                <button type="submit">
+                    <i class="fa fa-sign-out"></i> Đăng xuất
+                </button>
+            </form>
+        </li>
+    </ul>
+</li>

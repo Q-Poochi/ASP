@@ -1,8 +1,13 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using WebQuanLyBanQuanAo.Data; 
 using WebQuanLyBanQuanAo.Services;
+using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Authentication.Google;
+using Microsoft.AspNetCore.Authentication.Facebook;
 using WebQuanLyBanQuanAo.Models;
 using Microsoft.AspNetCore.Identity;
+
+
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllersWithViews()
@@ -43,6 +48,42 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.SlidingExpiration = true;
 });
 
+builder.Services.AddAuthentication(options =>
+{
+    options.DefaultScheme = CookieAuthenticationDefaults.AuthenticationScheme;
+})
+.AddCookie()
+.AddGoogle(googleOptions =>
+{
+    googleOptions.ClientId = builder.Configuration["Authentication:Google:ClientId"];
+    googleOptions.ClientSecret = builder.Configuration["Authentication:Google:ClientSecret"];
+    googleOptions.CallbackPath = "/signin-google";
+
+    // Yêu cầu thêm thông tin
+    googleOptions.Scope.Add("profile");
+    googleOptions.Scope.Add("email");
+
+    // Lưu tokens
+    googleOptions.SaveTokens = true;
+})
+.AddFacebook(facebookOptions =>
+{
+    facebookOptions.AppId = builder.Configuration["Authentication:Facebook:AppId"];
+    facebookOptions.AppSecret = builder.Configuration["Authentication:Facebook:AppSecret"];
+    facebookOptions.CallbackPath = "/signin-facebook";
+
+    // Yêu cầu thêm quyền
+    facebookOptions.Scope.Add("email");
+    facebookOptions.Scope.Add("public_profile");
+
+    // Lấy thêm thông tin
+    facebookOptions.Fields.Add("name");
+    //facebookOptions.Fields.Add("email");
+    facebookOptions.Fields.Add("picture");
+
+    // Lưu tokens
+    facebookOptions.SaveTokens = true;
+});
 
 
 builder.Services.AddScoped<ICartService, CartService>();
@@ -69,8 +110,9 @@ app.UseStaticFiles();
 
 app.UseRouting();
 app.UseSession();
-app.UseAuthorization();
 app.UseAuthentication();
+app.UseAuthorization();
+
 // === 3. Thêm route cho AREA (rất quan trọng) ===
 app.MapControllerRoute(
     name: "areas",

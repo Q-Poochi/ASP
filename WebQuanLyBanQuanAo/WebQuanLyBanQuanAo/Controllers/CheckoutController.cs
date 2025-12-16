@@ -1,230 +1,302 @@
-﻿//using Microsoft.AspNetCore.Mvc;
-//using Microsoft.EntityFrameworkCore;
-//using WebQuanLyBanQuanAo.Data;
-//using WebQuanLyBanQuanAo.Models.EF;
-//using System;
-//using System.Linq;
+﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using System.Security.Claims;
+using WebQuanLyBanQuanAo.Data;
+using WebQuanLyBanQuanAo.Models.EF;
+using WebQuanLyBanQuanAo.Models.ViewModels;
+using WebQuanLyBanQuanAo.Services;
 
-//namespace WebQuanLyBanQuanAo.Controllers
-//{
-//    public class CheckoutController : Controller
-//    {
-//        private readonly ApplicationDbContext _db;
+namespace WebQuanLyBanQuanAo.Controllers
+{
+    public class CheckoutController : Controller
+    {
+        private readonly ApplicationDbContext _context;
+        private readonly ICartService _cartService;
 
-//        public CheckoutController(ApplicationDbContext db)
-//        {
-//            _db = db;
-//        }
+        public CheckoutController(ApplicationDbContext context, ICartService cartService)
+        {
+            _context = context;
+            _cartService = cartService;
+        }
 
-//        // GET: /Checkout
-//        public IActionResult Index()
-//        {
-//            var cart = GetCart();
-//            if (cart == null)
-//            {
-//                TempData["Error"] = "Your cart is empty";
-//                return RedirectToAction("Index", "Cart");
-//            }
+        private string GetSessionId()
+        {
+            var sessionId = HttpContext.Session.GetString("SessionID");
+            if (string.IsNullOrEmpty(sessionId))
+            {
+                sessionId = Guid.NewGuid().ToString();
+                HttpContext.Session.SetString("SessionID", sessionId);
+            }
+            return sessionId;
+        }
 
-//            var cartDetails = _db.TbCartDetails
-//                .Include(x => x.Product)
-//                .Include(x => x.DetailProduct)
-//                    .ThenInclude(d => d.Size)
-//                .Include(x => x.DetailProduct)
-//                    .ThenInclude(d => d.Color)
-//                .Where(x => x.CartID == cart.CartID)
-//                .ToList();
+        private string? GetUserId() => User.FindFirstValue(ClaimTypes.NameIdentifier);
 
-//            if (!cartDetails.Any())
-//            {
-//                TempData["Error"] = "Your cart is empty";
-//                return RedirectToAction("Index", "Cart");
-//            }
+        // GET: /Checkout
+        public async Task<IActionResult> Index()
+        {
+            // ⭐ KIỂM TRA ĐĂNG NHẬP
+            if (!User.Identity!.IsAuthenticated)
+            {
+                TempData["ErrorMessage"] = "Vui lòng đăng nhập để tiếp tục thanh toán.";
+                return RedirectToAction("Login", "Account", new { returnUrl = "/Checkout" });
+            }
 
-//            // Validate stock
-//            foreach (var item in cartDetails)
-//            {
-//                if (item.DetailProduct.Quantity < item.Quantity)
-//                {
-//                    TempData["Error"] = $"Product '{item.Product.Title}' only has {item.DetailProduct.Quantity} items in stock";
-//                    return RedirectToAction("Index", "Cart");
-//                }
-//            }
+            var userId = GetUserId();
+            var sessionId = GetSessionId();
 
-//            ViewBag.CartDetails = cartDetails;
-//            ViewBag.TotalAmount = cartDetails.Sum(x => x.TotalPrice);
-//            ViewBag.ShippingFee = 30000m; // Fixed shipping fee
-//            ViewBag.FinalAmount = ViewBag.TotalAmount + ViewBag.ShippingFee;
+            var cart = await _cartService.GetCartWithDetailsAsync(userId, sessionId);
 
-//            return View();
-//        }
+            if (cart == null || !cart.TbCartDetails.Any())
+            {
+                TempData["Error"] = "Giỏ hàng của bạn đang trống";
+                return RedirectToAction("Index", "Cart");
+            }
 
-//        // POST: /Checkout/PlaceOrder
-//        [HttpPost]
-//        [ValidateAntiForgeryToken]
-//        public IActionResult PlaceOrder(
-//            string customerName,
-//            string customerPhone,
-//            string customerEmail,
-//            string shippingAddress,
-//            string ward,
-//            string district,
-//            string province,
-//            string paymentMethod,
-//            string note)
-//        {
-//            try
-//            {
-//                // Validate input
-//                if (string.IsNullOrWhiteSpace(customerName) ||
-//                    string.IsNullOrWhiteSpace(customerPhone) ||
-//                    string.IsNullOrWhiteSpace(customerEmail) ||
-//                    string.IsNullOrWhiteSpace(shippingAddress) ||
-//                    string.IsNullOrWhiteSpace(district) ||
-//                    string.IsNullOrWhiteSpace(province))
-//                {
-//                    TempData["Error"] = "Please fill in all required fields";
-//                    return RedirectToAction("Index");
-//                }
+            // Validate stock
+            foreach (var item in cart.TbCartDetails)
+            {
+                if (item.DetailProduct == null || item.DetailProduct.Quantity < item.Quantity)
+                {
+                    TempData["Error"] = $"Sản phẩm '{item.Product?.Title}' đã hết hàng";
+                    return RedirectToAction("Index", "Cart");
+                }
+            }
 
-//                var cart = GetCart();
-//                if (cart == null)
-//                {
-//                    TempData["Error"] = "Your cart is empty";
-//                    return RedirectToAction("Index", "Cart");
-//                }
+            var model = new CheckoutViewModel
+            {
+                Cart = cart,
+                ShippingFee = 30000,
+                PaymentMethod = "COD"
+            };
 
-//                var cartDetails = _db.TbCartDetails
-//                    .Include(x => x.Product)
-//                    .Include(x => x.DetailProduct)
-//                        .ThenInclude(d => d.Size)
-//                    .Include(x => x.DetailProduct)
-//                        .ThenInclude(d => d.Color)
-//                    .Where(x => x.CartID == cart.CartID)
-//                    .ToList();
+            // Pre-fill user info if logged in
+            if (userId != null)
+            {
+                var user = await _context.Users.FindAsync(userId);
+                if (user != null)
+                {
+                    model.CustomerName = user.FullName ?? user.UserName;
+                    model.CustomerEmail = user.Email;
+                    model.CustomerPhone = user.PhoneNumber;
+                }
+            }
 
-//                if (!cartDetails.Any())
-//                {
-//                    TempData["Error"] = "Your cart is empty";
-//                    return RedirectToAction("Index", "Cart");
-//                }
+            return View(model);
+        }
 
-//                // Create Order
-//                var order = new TbOrder
-//                {
-//                    CustomerName = customerName.Trim(),
-//                    CustomerPhone = customerPhone.Trim(),
-//                    CustomerEmail = customerEmail.Trim(),
-//                    ShippingAddress = shippingAddress.Trim(),
-//                    Ward = ward?.Trim(),
-//                    District = district.Trim(),
-//                    Province = province.Trim(),
-//                    Note = note?.Trim(),
-//                    PaymentMethod = paymentMethod,
-//                    PaymentStatus = paymentMethod == "COD" ? "Pending" : "Pending",
-//                    OrderStatus = "Pending",
-//                    TotalAmount = cartDetails.Sum(x => x.TotalPrice),
-//                    ShippingFee = 30000m,
-//                    Discount = 0,
-//                    OrderDate = DateTime.Now
-//                };
+        // POST: /Checkout/PlaceOrder
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> PlaceOrder(CheckoutViewModel model)
+        {
+            try
+            {
+                // ⭐ KIỂM TRA ĐĂNG NHẬP (Bảo mật kép)
+                if (!User.Identity!.IsAuthenticated)
+                {
+                    // Nếu là AJAX request
+                    if (Request.Headers["X-Requested-With"] == "XMLHttpRequest")
+                    {
+                        return Json(new
+                        {
+                            success = false,
+                            message = "Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.",
+                            requireLogin = true
+                        });
+                    }
 
-//                order.FinalAmount = order.TotalAmount + order.ShippingFee - order.Discount;
+                    // Nếu là form submit thông thường
+                    TempData["ErrorMessage"] = "Vui lòng đăng nhập để đặt hàng.";
+                    return RedirectToAction("Login", "Account", new { returnUrl = "/Checkout" });
+                }
 
-//                _db.TbOrders.Add(order);
-//                _db.SaveChanges();
+                if (!ModelState.IsValid)
+                {
+                    var currentUserId = GetUserId();
+                    var currentSessionId = GetSessionId();
+                    model.Cart = await _cartService.GetCartWithDetailsAsync(currentUserId, currentSessionId);
 
-//                // Create Order Details & Update Stock
-//                foreach (var item in cartDetails)
-//                {
-//                    // Check stock again
-//                    var variant = _db.TbDetailProducts.Find(item.DetailProductID);
-//                    if (variant.Quantity < item.Quantity)
-//                    {
-//                        _db.TbOrders.Remove(order);
-//                        _db.SaveChanges();
-//                        TempData["Error"] = $"Product '{item.Product.Title}' is out of stock";
-//                        return RedirectToAction("Index", "Cart");
-//                    }
+                    // Nếu là AJAX
+                    if (Request.Headers["X-Requested-With"] == "XMLHttpRequest")
+                    {
+                        var errors = ModelState.Values
+                            .SelectMany(v => v.Errors)
+                            .Select(e => e.ErrorMessage)
+                            .ToList();
 
-//                    var orderDetail = new TbOrderDetail
-//                    {
-//                        OrderID = order.OrderID,
-//                        ProductID = item.ProductID,
-//                        DetailProductID = item.DetailProductID,
-//                        ProductName = item.Product.Title,
-//                        SizeName = item.DetailProduct.Size?.SizeName,
-//                        ColorName = item.DetailProduct.Color?.ColorName,
-//                        ProductImage = item.DetailProduct.MainImage ?? item.Product.Image,
-//                        Quantity = item.Quantity,
-//                        Price = item.Price,
-//                        Discount = 0
-//                    };
+                        return Json(new
+                        {
+                            success = false,
+                            message = "Thông tin không hợp lệ: " + string.Join(", ", errors)
+                        });
+                    }
 
-//                    _db.TbOrderDetails.Add(orderDetail);
+                    return View("Index", model);
+                }
 
-//                    // Update stock
-//                    variant.Quantity -= item.Quantity;
-//                }
+                var userId = GetUserId();
+                var sessionId = GetSessionId();
+                var cart = await _cartService.GetCartWithDetailsAsync(userId, sessionId);
 
-//                // Clear cart
-//                _db.TbCartDetails.RemoveRange(cartDetails);
-//                _db.SaveChanges();
+                if (cart == null || !cart.TbCartDetails.Any())
+                {
+                    if (Request.Headers["X-Requested-With"] == "XMLHttpRequest")
+                    {
+                        return Json(new
+                        {
+                            success = false,
+                            message = "Giỏ hàng của bạn đang trống"
+                        });
+                    }
 
-//                TempData["Success"] = "Order placed successfully!";
-//                return RedirectToAction("OrderSuccess", new { orderCode = order.OrderCode });
-//            }
-//            catch (Exception ex)
-//            {
-//                TempData["Error"] = "An error occurred: " + ex.Message;
-//                return RedirectToAction("Index");
-//            }
-//        }
+                    TempData["Error"] = "Giỏ hàng của bạn đang trống";
+                    return RedirectToAction("Index", "Cart");
+                }
 
-//        // GET: /Checkout/OrderSuccess
-//        public IActionResult OrderSuccess(string orderCode)
-//        {
-//            var order = _db.TbOrders
-//                .Include(x => x.TbOrderDetails)
-//                .FirstOrDefault(x => x.OrderCode == orderCode);
+                // Validate stock again before creating order
+                foreach (var item in cart.TbCartDetails)
+                {
+                    if (item.DetailProduct == null || item.DetailProduct.Quantity < item.Quantity)
+                    {
+                        var errorMsg = $"Sản phẩm '{item.Product?.Title}' đã hết hàng";
 
-//            if (order == null)
-//            {
-//                return NotFound();
-//            }
+                        if (Request.Headers["X-Requested-With"] == "XMLHttpRequest")
+                        {
+                            return Json(new
+                            {
+                                success = false,
+                                message = errorMsg
+                            });
+                        }
 
-//            return View(order);
-//        }
+                        TempData["Error"] = errorMsg;
+                        return RedirectToAction("Index", "Cart");
+                    }
+                }
 
-//        // GET: /Checkout/OrderTracking
-//        public IActionResult OrderTracking(string orderCode)
-//        {
-//            if (string.IsNullOrWhiteSpace(orderCode))
-//            {
-//                return View();
-//            }
+                // Create Order
+                var order = new TbOrder
+                {
+                    OrderCode = GenerateOrderCode(),
+                    UserID = userId,
+                    CustomerName = model.CustomerName!,
+                    CustomerPhone = model.CustomerPhone!,
+                    CustomerEmail = model.CustomerEmail!,
+                    ShippingAddress = model.ShippingAddress!,
+                    Ward = model.Ward,
+                    District = model.District,
+                    Province = model.Province,
+                    Note = model.Note,
 
-//            var order = _db.TbOrders
-//                .Include(x => x.TbOrderDetails)
-//                    .ThenInclude(d => d.Product)
-//                .FirstOrDefault(x => x.OrderCode == orderCode);
+                    TotalAmount = cart.TotalAmount,
+                    ShippingFee = model.ShippingFee,
+                    Discount = 0,
+                    FinalAmount = cart.TotalAmount + model.ShippingFee,
 
-//            if (order == null)
-//            {
-//                TempData["Error"] = "Order not found";
-//            }
+                    PaymentMethod = model.PaymentMethod!,
+                    PaymentStatus = "Pending",
+                    OrderStatus = "Pending",
 
-//            return View(order);
-//        }
+                    OrderDate = DateTime.Now,
+                    CreatedBy = userId ?? "Guest"
+                };
 
-//        private TbCart GetCart()
-//        {
-//            string sessionId = HttpContext.Session.GetString("CartSessionID");
-//            if (string.IsNullOrEmpty(sessionId)) return null;
+                _context.TbOrders.Add(order);
+                await _context.SaveChangesAsync();
 
-//            return _db.TbCarts
-//                .Include(x => x.TbCartDetails)
-//                .FirstOrDefault(x => x.SessionID == sessionId && x.IsActive);
-//        }
-//    }
-//}
+                // Create Order Details & Update Stock
+                foreach (var item in cart.TbCartDetails)
+                {
+                    var orderDetail = new TbOrderDetail
+                    {
+                        OrderID = order.OrderID,
+                        ProductID = item.ProductID,
+                        DetailProductID = item.DetailProductID,
+                        ProductName = item.Product!.Title,
+                        SizeName = item.DetailProduct!.Size?.SizeName,
+                        ColorName = item.DetailProduct.Color?.ColorName,
+                        ProductImage = item.ImageUrl,
+                        Quantity = item.Quantity,
+                        Price = item.Price,
+                        Discount = 0
+                    };
+
+                    _context.TbOrderDetails.Add(orderDetail);
+
+                    // Update stock
+                    item.DetailProduct.Quantity -= item.Quantity;
+                }
+
+                await _context.SaveChangesAsync();
+
+                // Clear cart
+                await _cartService.ClearCartAsync(userId, sessionId);
+
+                // Nếu là AJAX request
+                if (Request.Headers["X-Requested-With"] == "XMLHttpRequest")
+                {
+                    return Json(new
+                    {
+                        success = true,
+                        message = "Đặt hàng thành công!",
+                        orderCode = order.OrderCode,
+                        orderId = order.OrderID
+                    });
+                }
+
+                TempData["Success"] = "Đặt hàng thành công!";
+                return RedirectToAction("OrderSuccess", new { orderCode = order.OrderCode });
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"[Checkout] Error: {ex.Message}");
+                Console.WriteLine($"[Checkout] StackTrace: {ex.StackTrace}");
+
+                if (Request.Headers["X-Requested-With"] == "XMLHttpRequest")
+                {
+                    return Json(new
+                    {
+                        success = false,
+                        message = "Có lỗi xảy ra khi đặt hàng. Vui lòng thử lại."
+                    });
+                }
+
+                TempData["Error"] = "Có lỗi xảy ra khi đặt hàng";
+                return RedirectToAction("Index");
+            }
+        }
+
+        // GET: /Checkout/OrderSuccess/{orderCode}
+        public async Task<IActionResult> OrderSuccess(string orderCode)
+        {
+            // ⭐ KIỂM TRA ĐĂNG NHẬP
+            if (!User.Identity!.IsAuthenticated)
+            {
+                return RedirectToAction("Login", "Account");
+            }
+
+            var order = await _context.TbOrders
+                .Include(o => o.TbOrderDetails)
+                    .ThenInclude(od => od.Product)
+                .FirstOrDefaultAsync(o => o.OrderCode == orderCode);
+
+            if (order == null)
+                return NotFound();
+
+            // Kiểm tra order có thuộc về user hiện tại không
+            var userId = GetUserId();
+            if (order.UserID != userId)
+            {
+                return Forbid();
+            }
+
+            return View(order);
+        }
+
+        private string GenerateOrderCode()
+        {
+            return "ORD" + DateTime.Now.ToString("yyyyMMddHHmmss") + new Random().Next(100, 999);
+        }
+    }
+}

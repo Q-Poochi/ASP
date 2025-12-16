@@ -1,7 +1,7 @@
 ﻿@model WebQuanLyBanQuanAo.Models.EF.TbDetailProduct
 @{
     ViewData["Title"] = "Chỉnh sửa biến thể";
-    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
     var product = ViewBag.Product as WebQuanLyBanQuanAo.Models.EF.TbProduct;
     var existingImages = Model.ProductImages?.OrderBy(x => x.SortOrder).ToList() ?? new List<WebQuanLyBanQuanAo.Models.EF.TbProductImage>();
 }

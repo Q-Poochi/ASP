@@ -52,14 +52,14 @@ namespace WebQuanLyBanQuanAo.Migrations
                         new
                         {
                             Id = "role-admin",
-                            ConcurrencyStamp = "253692eb-f78a-48e5-91b3-71fa5dbdf9f1",
+                            ConcurrencyStamp = "962f5361-0001-4c08-94df-393e905901e7",
                             Name = "Admin",
                             NormalizedName = "ADMIN"
                         },
                         new
                         {
                             Id = "role-user",
-                            ConcurrencyStamp = "d103870b-bc0f-4fb9-8366-b8e284adddd8",
+                            ConcurrencyStamp = "e0efc3e5-a60f-4953-8458-2a8a12d4669f",
                             Name = "User",
                             NormalizedName = "USER"
                         });
@@ -268,8 +268,8 @@ namespace WebQuanLyBanQuanAo.Migrations
                         {
                             Id = "admin-001",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "06699e42-391b-4e9d-b6c7-454f3be818a8",
-                            CreatedDate = new DateTime(2025, 11, 30, 22, 37, 0, 229, DateTimeKind.Local).AddTicks(6546),
+                            ConcurrencyStamp = "a8e58fb6-f63b-4fe9-92c5-f2e8ba66a561",
+                            CreatedDate = new DateTime(2025, 12, 10, 15, 43, 36, 848, DateTimeKind.Local).AddTicks(2785),
                             Email = "admin@shop.com",
                             EmailConfirmed = true,
                             FullName = "Administrator",
@@ -277,9 +277,9 @@ namespace WebQuanLyBanQuanAo.Migrations
                             LockoutEnabled = false,
                             NormalizedEmail = "ADMIN@SHOP.COM",
                             NormalizedUserName = "ADMIN@SHOP.COM",
-                            PasswordHash = "AQAAAAEAACcQAAAAEHICUOnQ1dyzLcqU+KHM1D2MXln/jl0WA6FOMp6Ovdq+gk7ZD9EOtlxQUAHTTgYLtg==",
+                            PasswordHash = "AQAAAAEAACcQAAAAEJgoxUnhQJMcTN2GekXa4zvfxdcuJ1Dgcwrmv4u8+OseWtWcEKZpuzYUWiES1KHX/A==",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "0cd0a49e-857a-47b3-853d-8b641b3caf5b",
+                            SecurityStamp = "b19da7ab-26ae-4383-81e8-804a2b2ff113",
                             TwoFactorEnabled = false,
                             UserName = "admin@shop.com"
                         });
@@ -312,7 +312,10 @@ namespace WebQuanLyBanQuanAo.Migrations
 
                     b.HasKey("CartID");
 
-                    b.HasIndex("UserID");
+                    b.HasIndex("UserID", "IsActive")
+                        .IsUnique()
+                        .HasDatabaseName("IX_TbCart_UserID_IsActive_Unique")
+                        .HasFilter("[UserID] IS NOT NULL AND [IsActive] = 1");
 
                     b.ToTable("tb_Cart");
                 });
@@ -492,6 +495,9 @@ namespace WebQuanLyBanQuanAo.Migrations
 
                     b.Property<int?>("DiscountPercent")
                         .HasColumnType("int");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
 
                     b.Property<decimal?>("PriceAdjustment")
                         .HasColumnType("decimal(18,2)");
@@ -684,7 +690,9 @@ namespace WebQuanLyBanQuanAo.Migrations
                         .HasColumnType("datetime");
 
                     b.Property<decimal>("Discount")
-                        .HasColumnType("decimal(18,2)");
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("decimal(18,2)")
+                        .HasDefaultValue(0m);
 
                     b.Property<string>("District")
                         .HasMaxLength(100)
@@ -714,8 +722,10 @@ namespace WebQuanLyBanQuanAo.Migrations
 
                     b.Property<string>("OrderStatus")
                         .IsRequired()
+                        .ValueGeneratedOnAdd()
                         .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
+                        .HasColumnType("nvarchar(50)")
+                        .HasDefaultValue("Pending");
 
                     b.Property<string>("PaymentMethod")
                         .IsRequired()
@@ -723,8 +733,10 @@ namespace WebQuanLyBanQuanAo.Migrations
                         .HasColumnType("nvarchar(50)");
 
                     b.Property<string>("PaymentStatus")
+                        .ValueGeneratedOnAdd()
                         .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
+                        .HasColumnType("nvarchar(50)")
+                        .HasDefaultValue("Pending");
 
                     b.Property<string>("Province")
                         .HasMaxLength(100)
@@ -739,7 +751,9 @@ namespace WebQuanLyBanQuanAo.Migrations
                         .HasColumnType("nvarchar(500)");
 
                     b.Property<decimal>("ShippingFee")
-                        .HasColumnType("decimal(18,2)");
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("decimal(18,2)")
+                        .HasDefaultValue(0m);
 
                     b.Property<int?>("TbContactId")
                         .HasColumnType("int");
@@ -765,7 +779,7 @@ namespace WebQuanLyBanQuanAo.Migrations
 
                     b.HasIndex("TbContactId");
 
-                    b.ToTable("tb_Order");
+                    b.ToTable("tb_Order", (string)null);
                 });
 
             modelBuilder.Entity("WebQuanLyBanQuanAo.Models.EF.TbOrderDetail", b =>
@@ -784,7 +798,9 @@ namespace WebQuanLyBanQuanAo.Migrations
                         .HasColumnType("int");
 
                     b.Property<decimal>("Discount")
-                        .HasColumnType("decimal(18,2)");
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("decimal(18,2)")
+                        .HasDefaultValue(0m);
 
                     b.Property<int>("OrderID")
                         .HasColumnType("int");
@@ -819,7 +835,7 @@ namespace WebQuanLyBanQuanAo.Migrations
 
                     b.HasIndex("ProductID");
 
-                    b.ToTable("tb_OrderDetail");
+                    b.ToTable("tb_OrderDetail", (string)null);
                 });
 
             modelBuilder.Entity("WebQuanLyBanQuanAo.Models.EF.TbPost", b =>
@@ -1075,6 +1091,92 @@ namespace WebQuanLyBanQuanAo.Migrations
                     b.ToTable("tb_ProductImage");
                 });
 
+            modelBuilder.Entity("WebQuanLyBanQuanAo.Models.EF.TbProductReview", b =>
+                {
+                    b.Property<int>("ReviewID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ReviewID"), 1L, 1);
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("HelpfulCount")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsApproved")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsVerifiedPurchase")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("ModifiedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("ModifiedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("NotHelpfulCount")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("OrderID")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ProductID")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Rating")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ReviewContent")
+                        .IsRequired()
+                        .HasMaxLength(2000)
+                        .HasColumnType("nvarchar(2000)");
+
+                    b.Property<string>("ReviewImages")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<string>("ReviewTitle")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("ReviewerEmail")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("ReviewerName")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("ShopReply")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<string>("ShopReplyBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("ShopReplyDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UserID")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("ReviewID");
+
+                    b.HasIndex("OrderID");
+
+                    b.HasIndex("ProductID");
+
+                    b.HasIndex("UserID");
+
+                    b.ToTable("TbProductReview");
+                });
+
             modelBuilder.Entity("WebQuanLyBanQuanAo.Models.EF.TbQuangCao", b =>
                 {
                     b.Property<int>("Id")
@@ -1271,7 +1373,8 @@ namespace WebQuanLyBanQuanAo.Migrations
                 {
                     b.HasOne("WebQuanLyBanQuanAo.Models.ApplicationUser", "User")
                         .WithMany("TbCarts")
-                        .HasForeignKey("UserID");
+                        .HasForeignKey("UserID")
+                        .OnDelete(DeleteBehavior.SetNull);
 
                     b.Navigation("User");
                 });
@@ -1287,7 +1390,7 @@ namespace WebQuanLyBanQuanAo.Migrations
                     b.HasOne("WebQuanLyBanQuanAo.Models.EF.TbDetailProduct", "DetailProduct")
                         .WithMany()
                         .HasForeignKey("DetailProductID")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
                     b.HasOne("WebQuanLyBanQuanAo.Models.EF.TbProduct", "Product")
@@ -1407,6 +1510,31 @@ namespace WebQuanLyBanQuanAo.Migrations
                     b.Navigation("DetailProduct");
 
                     b.Navigation("Product");
+                });
+
+            modelBuilder.Entity("WebQuanLyBanQuanAo.Models.EF.TbProductReview", b =>
+                {
+                    b.HasOne("WebQuanLyBanQuanAo.Models.EF.TbOrder", "Order")
+                        .WithMany()
+                        .HasForeignKey("OrderID")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("WebQuanLyBanQuanAo.Models.EF.TbProduct", "Product")
+                        .WithMany()
+                        .HasForeignKey("ProductID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("WebQuanLyBanQuanAo.Models.ApplicationUser", "User")
+                        .WithMany()
+                        .HasForeignKey("UserID")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("Order");
+
+                    b.Navigation("Product");
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("WebQuanLyBanQuanAo.Models.ApplicationUser", b =>

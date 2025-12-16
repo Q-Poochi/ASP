@@ -84,6 +84,14 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcYWRtaW5cVmlld3NcUHJvZHVjdHNcSW5kZXguY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
+[C:/ASP.net/ASP/WebQuanLyBanQuanAo/WebQuanLyBanQuanAo/Areas/admin/Views/ReviewManagement/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcYWRtaW5cVmlld3NcUmV2aWV3TWFuYWdlbWVudFxEZXRhaWxzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/ASP.net/ASP/WebQuanLyBanQuanAo/WebQuanLyBanQuanAo/Areas/admin/Views/ReviewManagement/index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcYWRtaW5cVmlld3NcUmV2aWV3TWFuYWdlbWVudFxpbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
 [C:/ASP.net/ASP/WebQuanLyBanQuanAo/WebQuanLyBanQuanAo/Areas/admin/Views/Shared/Error.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcYWRtaW5cVmlld3NcU2hhcmVkXEVycm9yLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
@@ -108,6 +116,10 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2FydFxJbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
+[C:/ASP.net/ASP/WebQuanLyBanQuanAo/WebQuanLyBanQuanAo/Views/Checkout/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2hlY2tvdXRcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
 [C:/ASP.net/ASP/WebQuanLyBanQuanAo/WebQuanLyBanQuanAo/Views/Contact/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ29udGFjdFxJbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
@@ -128,8 +140,16 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxJbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
+[C:/ASP.net/ASP/WebQuanLyBanQuanAo/WebQuanLyBanQuanAo/Views/Payment/PaymentCallback.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGF5bWVudFxQYXltZW50Q2FsbGJhY2suY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
 [C:/ASP.net/ASP/WebQuanLyBanQuanAo/WebQuanLyBanQuanAo/Views/Product/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJvZHVjdFxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/ASP.net/ASP/WebQuanLyBanQuanAo/WebQuanLyBanQuanAo/Views/Review/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUmV2aWV3XENyZWF0ZS5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
 [C:/ASP.net/ASP/WebQuanLyBanQuanAo/WebQuanLyBanQuanAo/Views/Shared/Components/MenuArrivals/Default.cshtml]
@@ -140,12 +160,12 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXENvbXBvbmVudHNcTWVudVByb2R1Y3RDYXRlZ29yeVxEZWZhdWx0LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/ASP.net/ASP/WebQuanLyBanQuanAo/WebQuanLyBanQuanAo/Views/Shared/Components/MenuSaleOff/Default.cshtml]
-build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXENvbXBvbmVudHNcTWVudVNhbGVPZmZcRGVmYXVsdC5jc2h0bWw=
-build_metadata.AdditionalFiles.CssScope = 
-
 [C:/ASP.net/ASP/WebQuanLyBanQuanAo/WebQuanLyBanQuanAo/Views/Shared/Components/MenuSale/Default.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXENvbXBvbmVudHNcTWVudVNhbGVcRGVmYXVsdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/ASP.net/ASP/WebQuanLyBanQuanAo/WebQuanLyBanQuanAo/Views/Shared/Components/MenuSale/SaleProducts/Default.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXENvbXBvbmVudHNcTWVudVNhbGVcU2FsZVByb2R1Y3RzXERlZmF1bHQuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
 [C:/ASP.net/ASP/WebQuanLyBanQuanAo/WebQuanLyBanQuanAo/Views/Shared/Components/MenuTop/Default.cshtml]
@@ -154,6 +174,14 @@ build_metadata.AdditionalFiles.CssScope =
 
 [C:/ASP.net/ASP/WebQuanLyBanQuanAo/WebQuanLyBanQuanAo/Views/Shared/Components/RelatedProducts/Default.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXENvbXBvbmVudHNcUmVsYXRlZFByb2R1Y3RzXERlZmF1bHQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/ASP.net/ASP/WebQuanLyBanQuanAo/WebQuanLyBanQuanAo/Views/Shared/Components/UserMenu/Default.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXENvbXBvbmVudHNcVXNlck1lbnVcRGVmYXVsdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/ASP.net/ASP/WebQuanLyBanQuanAo/WebQuanLyBanQuanAo/Views/Shared/Components/UserMenu/LoggedIn.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXENvbXBvbmVudHNcVXNlck1lbnVcTG9nZ2VkSW4uY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
 [C:/ASP.net/ASP/WebQuanLyBanQuanAo/WebQuanLyBanQuanAo/Views/Shared/Error.cshtml]
@@ -184,9 +212,9 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/ASP.net/ASP/WebQuanLyBanQuanAo/WebQuanLyBanQuanAo/Areas/admin/Views/Shared/_Layout.cshtml]
-build_metadata.AdditionalFiles.TargetPath = QXJlYXNcYWRtaW5cVmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s
-build_metadata.AdditionalFiles.CssScope = b-7pb4eluil8
+[C:/ASP.net/ASP/WebQuanLyBanQuanAo/WebQuanLyBanQuanAo/Areas/admin/Views/Shared/_AdminLayout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcYWRtaW5cVmlld3NcU2hhcmVkXF9BZG1pbkxheW91dC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = b-6xmqr1je50
 
 [C:/ASP.net/ASP/WebQuanLyBanQuanAo/WebQuanLyBanQuanAo/Views/Shared/_Layout.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s

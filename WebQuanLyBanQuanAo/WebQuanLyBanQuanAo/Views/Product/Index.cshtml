@@ -3,259 +3,581 @@
 @model IPagedList<WebQuanLyBanQuanAo.Models.EF.TbProduct>
 
 @{
-	ViewData["Title"] = "Index";
-	Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
 
-	// Khai báo các biến từ ViewBag
-	// Biến 'categories' giờ đã được Controller lọc để chỉ chứa danh mục có sản phẩm.
-	var categories = ViewBag.Categories as List<WebQuanLyBanQuanAo.Models.EF.TbProductCategory>;
-	int? selectedCategoryId = ViewBag.SelectedCategoryId;
-	decimal? minPrice = ViewBag.MinPrice;
-	decimal? maxPrice = ViewBag.MaxPrice;
-	int currentPageSize = ViewBag.CurrentPageSize ?? 12; // Mặc định là 12
+    var categories = ViewBag.Categories as List<WebQuanLyBanQuanAo.Models.EF.TbProductCategory>;
+    int? selectedCategoryId = ViewBag.SelectedCategoryId;
+    decimal? minPrice = ViewBag.MinPrice;
+    decimal? maxPrice = ViewBag.MaxPrice;
+    int currentPageSize = ViewBag.CurrentPageSize ?? 12;
 }
 
 <link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/Assets/styles/categories_styles.css")">
 <link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/Assets/styles/categories_responsive.css")">
 
 <div class="container product_section_container">
-	<div class="row">
-		<div class="col product_section clearfix">
+    <div class="row">
+        <div class="col product_section clearfix">
 
-			<div class="breadcrumbs d-flex flex-row align-items-center">
-				<ul>
-					<li><a href="/">Home</a></li>
-					<li class="active"><a href="@Url.Action("Index", "Product")"><i class="fa fa-angle-right" aria-hidden="true"></i>Products</a></li>
-					@if (selectedCategoryId.HasValue && categories != null)
-					{
-						var selectedCategory = categories.FirstOrDefault(c => c.Id == selectedCategoryId);
-						if (selectedCategory != null)
-						{
-							<li class="active"><a href="@Url.Action("Index", "Product", new { categoryId = selectedCategoryId })"><i class="fa fa-angle-right" aria-hidden="true"></i>@selectedCategory.Title</a></li>
-						}
-					}
-				</ul>
-			</div>
+            <div class="breadcrumbs d-flex flex-row align-items-center">
+                <ul>
+                    <li><a href="/">Home</a></li>
+                    <li class="active"><a href="@Url.Action("Index", "Product")"><i class="fa fa-angle-right" aria-hidden="true"></i>Products</a></li>
+                    @if (selectedCategoryId.HasValue && categories != null)
+                    {
+                        var selectedCategory = categories.FirstOrDefault(c => c.Id == selectedCategoryId);
+                        if (selectedCategory != null)
+                        {
+                            <li class="active"><a href="@Url.Action("Index", "Product", new { categoryId = selectedCategoryId })"><i class="fa fa-angle-right" aria-hidden="true"></i>@selectedCategory.Title</a></li>
+                        }
+                    }
+                </ul>
+            </div>
 
-			<div class="sidebar">
-				<div class="sidebar_section">
-					<div class="sidebar_title">
-						<h5>Product Category</h5>
-					</div>
-					<ul class="sidebar_categories">
-						@* Liên kết All Products *@
-						<li class="@(selectedCategoryId == null ? "active" : "")">
-							<a href="@Url.Action("Index", "Product", new { minPrice = minPrice, maxPrice = maxPrice, pageSize = currentPageSize })">
-								All Products
-							</a>
-						</li>
+            <div class="sidebar">
+                <div class="sidebar_section">
+                    <div class="sidebar_title">
+                        <h5>Product Category</h5>
+                    </div>
+                    <ul class="sidebar_categories">
+                        <li class="@(selectedCategoryId == null ? "active" : "")">
+                            <a href="@Url.Action("Index", "Product", new { minPrice = minPrice, maxPrice = maxPrice, pageSize = currentPageSize })">
+                                All Products
+                            </a>
+                        </li>
 
-						@* Lặp qua danh mục từ DB (chỉ chứa danh mục có sản phẩm) *@
-						@if (categories != null)
-						{
-							foreach (var category in categories)
-							{
-								var isActive = category.Id == selectedCategoryId ? "active" : "";
-								<li class="@isActive">
-									<a href="@Url.Action("Index", "Product", new { categoryId = category.Id, minPrice = minPrice, maxPrice = maxPrice, pageSize = currentPageSize })">
-										@if (isActive == "active")
-										{
-											<span><i class="fa fa-angle-double-right" aria-hidden="true"></i></span>
-										}
-										@category.Title
-									</a>
-								</li>
-							}
-						}
-					</ul>
-				</div>
+                        @if (categories != null)
+                        {
+                            foreach (var category in categories)
+                            {
+                                var isActive = category.Id == selectedCategoryId ? "active" : "";
+                                <li class="@isActive">
+                                    <a href="@Url.Action("Index", "Product", new { categoryId = category.Id, minPrice = minPrice, maxPrice = maxPrice, pageSize = currentPageSize })">
+                                        @if (isActive == "active")
+                                        {
+                                            <span><i class="fa fa-angle-double-right" aria-hidden="true"></i></span>
+                                        }
+                                        @category.Title
+                                    </a>
+                                </li>
+                            }
+                        }
+                    </ul>
+                </div>
 
-				<div class="sidebar_section">
-					<div class="sidebar_title">
-						<h5>Filter by Price</h5>
-					</div>
-					@* Dùng Form để submit MinPrice và MaxPrice *@
-					<form method="get" action="@Url.Action("Index", "Product")">
-						<input type="hidden" name="categoryId" value="@selectedCategoryId" />
-						<input type="hidden" name="pageSize" value="@currentPageSize" /> @* Giữ lại pageSize *@
-						<p>
-							<label for="minPrice">Min Price (VNĐ):</label>
-							<input type="number" id="minPrice" name="minPrice" value="@(minPrice.HasValue? minPrice.Value.ToString("0") : "")" step="any" min="0" style="width: 100px; margin-right: 10px;" />
-						</p>
-						<p>
-							<label for="maxPrice">Max Price (VNĐ):</label>
-							<input type="number" id="maxPrice" name="maxPrice" value="@(maxPrice.HasValue? maxPrice.Value.ToString("0") : "")" step="any" min="0" style="width: 100px;" />
-						</p>
-						<div class="filter_button"><button type="submit" style="border: none; background: none; color: inherit; padding: 0;"><span>filter</span></button></div>
-					</form>
-				</div>
-			</div>
+                <!-- ⭐ FIX FILTER BY PRICE -->
+                <div class="sidebar_section">
+                    <div class="sidebar_title">
+                        <h5>Filter by Price</h5>
+                    </div>
+                    <form method="get" action="@Url.Action("Index", "Product")" id="priceFilterForm">
+                        <input type="hidden" name="categoryId" value="@selectedCategoryId" />
+                        <input type="hidden" name="pageSize" value="@currentPageSize" />
+                        <input type="hidden" name="page" value="1" />
 
-			<div class="main_content">
+                        <div style="margin-bottom: 15px;">
+                            <label for="minPrice" style="display: block; margin-bottom: 5px; font-weight: 500;">Min Price (VNĐ):</label>
+                            <input type="number"
+                                   id="minPrice"
+                                   name="minPrice"
+                                   value="@(minPrice.HasValue? minPrice.Value.ToString("0") : "")"
+                                   placeholder="0"
+                                   step="1000"
+                                   min="0"
+                                   style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;" />
+                        </div>
 
-				<div class="products_iso">
-					<div class="row">
-						<div class="col">
+                        <div style="margin-bottom: 15px;">
+                            <label for="maxPrice" style="display: block; margin-bottom: 5px; font-weight: 500;">Max Price (VNĐ):</label>
+                            <input type="number"
+                                   id="maxPrice"
+                                   name="maxPrice"
+                                   value="@(maxPrice.HasValue? maxPrice.Value.ToString("0") : "")"
+                                   placeholder="10000000"
+                                   step="1000"
+                                   min="0"
+                                   style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;" />
+                        </div>
 
-							<div class="product_sorting_container product_sorting_container_top">
-								<ul class="product_sorting">
-									<li>
-										<span class="type_sorting_text">Default Sorting</span>
-										<i class="fa fa-angle-down"></i>
-										<ul class="sorting_type">
-											<li class="type_sorting_btn" data-isotope-option='{ "sortBy": "original-order" }'><span>Default Sorting</span></li>
-											<li class="type_sorting_btn" data-isotope-option='{ "sortBy": "price" }'><span>Price</span></li>
-											<li class="type_sorting_btn" data-isotope-option='{ "sortBy": "name" }'><span>Product Name</span></li>
-										</ul>
-									</li>
-									@* Bắt đầu phần SHOW (PageSize) *@
-									<li>
-										<span>Show</span>
-										<span class="num_sorting_text">@currentPageSize</span>
-										<i class="fa fa-angle-down"></i>
-										<ul class="sorting_num">
-											@{
-												var pageSizes = new List<int> { 6, 12, 24, 36 }; // Các tùy chọn hiển thị
-											}
-											@foreach (var size in pageSizes)
-											{
-												<li class="num_sorting_btn @(size == currentPageSize ? "active" : "")">
-													<a href="@Url.Action("Index", "Product", new { pageSize = size, categoryId = selectedCategoryId, minPrice = minPrice, maxPrice = maxPrice })">
-														<span>@size</span>
-													</a>
-												</li>
-											}
-										</ul>
-									</li>
-									@* Kết thúc phần SHOW *@
-								</ul>
+                        <div class="filter_button">
+                            <button type="submit" style="width: 100%; padding: 10px; background: #fe4c50; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: 600; transition: background 0.3s;">
+                                <span>APPLY FILTER</span>
+                            </button>
+                        </div>
 
-								@* Phân trang trên cùng *@
-								<div class="pages d-flex flex-row align-items-center">
-									@if (Model.PageCount > 1)
-									{
-										<div class="page_current">
-											<span>@Model.PageNumber</span>
-											<ul class="page_selection">
-												@for (int i = 1; i <= Model.PageCount; i++)
-												{
-													@* Truyền pageSize vào link phân trang *@
-													<li><a href="@Url.Action("Index", "Product", new { page = i, pageSize = currentPageSize, categoryId = selectedCategoryId, minPrice = minPrice, maxPrice = maxPrice })">@i</a></li>
-												}
-											</ul>
-										</div>
-										<div class="page_total"><span>of</span> @Model.PageCount</div>
-										@if (Model.HasNextPage)
-										{
-											@* Truyền pageSize vào link next *@
-											<div id="next_page" class="page_next"><a href="@Url.Action("Index", "Product", new { page = Model.PageNumber + 1, pageSize = currentPageSize, categoryId = selectedCategoryId, minPrice = minPrice, maxPrice = maxPrice })"><i class="fa fa-long-arrow-right" aria-hidden="true"></i></a></div>
-										}
-									}
-								</div>
-							</div>
+                        @if (minPrice.HasValue || maxPrice.HasValue)
+                        {
+                            <div style="margin-top: 10px;">
+                                <a href="@Url.Action("Index", "Product", new { categoryId = selectedCategoryId, pageSize = currentPageSize })"
+                                   style="display: block; text-align: center; color: #999; text-decoration: none; font-size: 13px;">
+                                    <i class="fa fa-times"></i> Clear Filter
+                                </a>
+                            </div>
+                        }
+                    </form>
+                </div>
+            </div>
 
-							<div class="product-grid">
+            <div class="main_content">
 
-								@if (Model != null && Model.Any())
-								{
-									foreach (var product in Model)
-									{
-										// Lấy ảnh mặc định:
-										var defaultImage = product.TbProductImages.FirstOrDefault(x => x.IsDefault)?.Image ?? product.Image;
-										var imageUrl = string.IsNullOrEmpty(defaultImage) ? "/Content/Images/default.png" : defaultImage;
+                <div class="products_iso">
+                    <div class="row">
+                        <div class="col">
 
-										// Xác định giá và khuyến mãi
-										var isOnSale = product.PriceSale.HasValue && product.PriceSale.Value < product.Price;
-										var displayPrice = isOnSale ? product.PriceSale.Value : product.LowestPrice;
+                            <div class="product_sorting_container product_sorting_container_top">
+                                <ul class="product_sorting">
+                                    <li>
+                                        <span class="type_sorting_text">Default Sorting</span>
+                                        <i class="fa fa-angle-down"></i>
+                                        <ul class="sorting_type">
+                                            <li class="type_sorting_btn" data-isotope-option='{ "sortBy": "original-order" }'><span>Default Sorting</span></li>
+                                            <li class="type_sorting_btn" data-isotope-option='{ "sortBy": "price" }'><span>Price</span></li>
+                                            <li class="type_sorting_btn" data-isotope-option='{ "sortBy": "name" }'><span>Product Name</span></li>
+                                        </ul>
+                                    </li>
 
-										// Class cho Isotope filter
-										var categoryClass = product.CategoryProduct?.Alias ?? "general";
+                                    <!-- ⭐ FIX PAGE SIZE SELECTOR -->
+                                    <li>
+                                        <span>Show</span>
+                                        <span class="num_sorting_text">@currentPageSize</span>
+                                        <i class="fa fa-angle-down"></i>
+                                        <ul class="sorting_num">
+                                            @{
+                                                var pageSizes = new List<int> { 6, 12, 24, 36 };
+                                            }
+                                            @foreach (var size in pageSizes)
+                                            {
+                                                <li class="num_sorting_btn @(size == currentPageSize ? "active" : "")">
+                                                    <a href="@Url.Action("Index", "Product", new { page = 1, pageSize = size, categoryId = selectedCategoryId, minPrice = minPrice, maxPrice = maxPrice })">
+                                                        <span>@size</span>
+                                                    </a>
+                                                </li>
+                                            }
+                                        </ul>
+                                    </li>
+                                </ul>
 
-										<div class="product-item @categoryClass">
-											<div class="product @(isOnSale ? "discount" : "") product_filter">
+                                <div class="pages d-flex flex-row align-items-center">
+                                    @if (Model.PageCount > 1)
+                                    {
+                                        <div class="page_current">
+                                            <span>@Model.PageNumber</span>
+                                            <ul class="page_selection">
+                                                @for (int i = 1; i <= Model.PageCount; i++)
+                                                {
+                                                    <li><a href="@Url.Action("Index", "Product", new { page = i, pageSize = currentPageSize, categoryId = selectedCategoryId, minPrice = minPrice, maxPrice = maxPrice })">@i</a></li>
+                                                }
+                                            </ul>
+                                        </div>
+                                        <div class="page_total"><span>of</span> @Model.PageCount</div>
+                                        @if (Model.HasNextPage)
+                                        {
+                                            <div id="next_page" class="page_next"><a href="@Url.Action("Index", "Product", new { page = Model.PageNumber + 1, pageSize = currentPageSize, categoryId = selectedCategoryId, minPrice = minPrice, maxPrice = maxPrice })"><i class="fa fa-long-arrow-right" aria-hidden="true"></i></a></div>
+                                        }
+                                    }
+                                </div>
+                            </div>
 
-												@* Product Image *@
-												<div class="product_image">
-													<img src="@imageUrl" alt="@product.Title" onerror="this.onerror=null;this.src='/Content/Images/default.png';">
-												</div>
+                            <div class="product-grid">
 
-												<div class="favorite favorite_left"></div>
+                                @if (Model != null && Model.Any())
+                                {
+                                    var now = DateTime.Now;
 
-												@* Sale Bubble *@
-												@if (isOnSale)
-												{
-													var discountPercentage = Math.Round((product.Price - product.PriceSale.Value) / product.Price * 100);
-													<div class="product_bubble product_bubble_right product_bubble_red d-flex flex-column align-items-center">
-														<span>-@discountPercentage%</span>
-													</div>
-												}
+                                    foreach (var product in Model)
+                                    {
+                                        // Lấy ảnh mặc định
+                                        var defaultImage = product.TbProductImages?.FirstOrDefault(x => x.IsDefault)?.Image
+                                        ?? product.TbProductImages?.FirstOrDefault()?.Image
+                                        ?? product.Image;
+                                        var imageUrl = string.IsNullOrEmpty(defaultImage) ? "/Content/Images/default.png" : defaultImage;
 
-												@* Product Info *@
-												<div class="product_info">
-													<h6 class="product_name">
-														@* SỬA: Từ Product/Detail sang Detail/Index *@
-														<a href="/Detail/Index/@(product.Alias)-@product.Id">@product.Title</a>
-													</h6>
-													<div class="product_price">
-														@if (isOnSale)
-														{
-															@(displayPrice.ToString("N0")) <text>VNĐ</text>
-															<span>@product.Price.ToString("N0") VNĐ</span>
-														}
-														else
-														{
-															@displayPrice.ToString("N0") <text>VNĐ</text>
-														}
-													</div>
-												</div>
-											</div>
-											<div class="red_button add_to_cart_button">
-												@* SỬA: Từ Product/Detail sang Detail/Index *@
-												<a href="/Detail/Index/@(product.Alias)-@product.Id">Xem chi tiết</a>
-											</div>
-										</div>
-									}
-								}
-								else
-								{
-									<div class="col-12 text-center py-5">
-										<p>Xin lỗi, không tìm thấy sản phẩm nào phù hợp với tiêu chí lọc của bạn.</p>
-									</div>
-								}
-							</div>
+                                        // Tính giá từ TbDetailProducts (variants)
+                                        var activeVariants = product.TbDetailProducts?.Where(v => v.IsActive && v.Quantity > 0).ToList();
 
-							<div class="product_sorting_container product_sorting_container_bottom clearfix">
-								<span class="showing_results">Showing @Model.FirstItemOnPage–@Model.LastItemOnPage of @Model.TotalItemCount results</span>
+                                        decimal productMinPrice = 0;
+                                        decimal productMaxPrice = 0;
+                                        decimal productOriginalPrice = 0;
+                                        bool hasActiveSale = false;
 
-								@* Phân trang dưới cùng *@
-								<div class="pages d-flex flex-row align-items-center">
-									@Html.PagedListPager(Model, page => Url.Action("Index", "Product", new { page, pageSize = currentPageSize, categoryId = selectedCategoryId, minPrice = minPrice, maxPrice = maxPrice }),
-									new PagedListRenderOptions
-									{
-										UlElementClasses = new[] { "page_selection" },
-										LiElementClasses = new[] { "page_next" },
-									}
-																		)
-									@if (Model.PageCount > 1)
-									{
-										<div class="page_current"><span>@Model.PageNumber</span></div>
-										<div class="page_total"><span>of</span> @Model.PageCount</div>
-										@if (Model.HasNextPage)
-										{
-											<div id="next_page_1" class="page_next"><a href="@Url.Action("Index", "Product", new { page = Model.PageNumber + 1, pageSize = currentPageSize, categoryId = selectedCategoryId, minPrice = minPrice, maxPrice = maxPrice })"><i class="fa fa-long-arrow-right" aria-hidden="true"></i></a></div>
-										}
-									}
-								</div>
+                                        if (activeVariants != null && activeVariants.Any())
+                                        {
+                                            var currentPrices = new List<decimal>();
 
-							</div>
+                                            foreach (var v in activeVariants)
+                                            {
+                                                decimal variantPrice = v.PriceAdjustment ?? product.Price;
 
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-	</div>
+                                                if (v.SalePrice.HasValue && v.SalePrice < variantPrice)
+                                                {
+                                                    bool isSaleActive = true;
+
+                                                    if (v.SaleStartDate.HasValue && now < v.SaleStartDate.Value)
+                                                        isSaleActive = false;
+
+                                                    if (v.SaleEndDate.HasValue && now > v.SaleEndDate.Value)
+                                                        isSaleActive = false;
+
+                                                    if (isSaleActive)
+                                                    {
+                                                        hasActiveSale = true;
+                                                        currentPrices.Add(v.SalePrice.Value);
+                                                    }
+                                                    else
+                                                    {
+                                                        currentPrices.Add(variantPrice);
+                                                    }
+                                                }
+                                                else
+                                                {
+                                                    currentPrices.Add(variantPrice);
+                                                }
+                                            }
+
+                                            productMinPrice = currentPrices.Min();
+                                            productMaxPrice = currentPrices.Max();
+
+                                            var basePrices = activeVariants.Select(v => v.PriceAdjustment ?? product.Price).ToList();
+                                            productOriginalPrice = basePrices.Min();
+                                        }
+                                        else
+                                        {
+                                            productMinPrice = product.PriceSale ?? product.Price;
+                                            productOriginalPrice = product.Price;
+                                            hasActiveSale = product.PriceSale.HasValue && product.PriceSale < product.Price;
+                                        }
+
+                                        var categoryClass = product.CategoryProduct?.Alias ?? "general";
+                                        var isNew = product.CreateDate.HasValue && (now - product.CreateDate.Value).TotalDays <= 30;
+
+                                        <div class="product-item @categoryClass">
+                                            <div class="product @(hasActiveSale ? "discount" : "") product_filter">
+
+                                                @* Product Image *@
+                                                <div class="product_image">
+                                                    <img src="@imageUrl" alt="@product.Title" onerror="this.onerror=null;this.src='/Content/Images/default.png';">
+                                                </div>
+
+                                                <div class="favorite @(hasActiveSale ? "favorite_left" : "")"></div>
+
+                                                @* Badge Sale/New *@
+                                                @if (hasActiveSale && productOriginalPrice > productMinPrice)
+                                                {
+                                                    var discountPercentage = Math.Round((productOriginalPrice - productMinPrice) / productOriginalPrice * 100);
+                                                    <div class="product_bubble product_bubble_right product_bubble_red d-flex flex-column align-items-center">
+                                                        <span>-@discountPercentage%</span>
+                                                    </div>
+                                                }
+                                                else if (isNew)
+                                                {
+                                                    <div class="product_bubble product_bubble_left product_bubble_green d-flex flex-column align-items-center">
+                                                        <span>new</span>
+                                                    </div>
+                                                }
+                                                else if (product.IsSale)
+                                                {
+                                                    <div class="product_bubble product_bubble_right product_bubble_red d-flex flex-column align-items-center">
+                                                        <span>sale</span>
+                                                    </div>
+                                                }
+
+                                                @* Product Info *@
+                                                <div class="product_info">
+                                                    <h6 class="product_name">
+                                                        <a href="/Detail/Index/@(product.Alias)-@product.Id">@product.Title</a>
+                                                    </h6>
+
+                                                    <div class="product_price">
+                                                        @if (hasActiveSale && productOriginalPrice > productMinPrice)
+                                                        {
+                                                            <text>@productMinPrice.ToString("N0")đ</text>
+                                                            <span>@productOriginalPrice.ToString("N0")đ</span>
+                                                        }
+                                                        else if (productMinPrice != productMaxPrice)
+                                                        {
+                                                            <text>@productMinPrice.ToString("N0")đ - @productMaxPrice.ToString("N0")đ</text>
+                                                        }
+                                                        else
+                                                        {
+                                                            <text>@productMinPrice.ToString("N0")đ</text>
+                                                        }
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="red_button add_to_cart_button">
+                                                <a href="/Detail/Index/@(product.Alias)-@product.Id">Xem chi tiết</a>
+                                            </div>
+                                        </div>
+                                    }
+                                }
+                                else
+                                {
+                                    <div class="col-12 text-center py-5">
+                                        <p>Xin lỗi, không tìm thấy sản phẩm nào phù hợp với tiêu chí lọc của bạn.</p>
+                                    </div>
+                                }
+                            </div>
+
+                            <div class="product_sorting_container product_sorting_container_bottom clearfix">
+                                <span class="showing_results">Showing @Model.FirstItemOnPage–@Model.LastItemOnPage of @Model.TotalItemCount results</span>
+
+                                <div class="pages d-flex flex-row align-items-center">
+                                    @Html.PagedListPager(Model, page => Url.Action("Index", "Product", new { page, pageSize = currentPageSize, categoryId = selectedCategoryId, minPrice = minPrice, maxPrice = maxPrice }),
+                                    new PagedListRenderOptions
+                                    {
+                                        UlElementClasses = new[] { "page_selection" },
+                                        LiElementClasses = new[] { "page_next" },
+                                    })
+                                    @if (Model.PageCount > 1)
+                                    {
+                                        <div class="page_current"><span>@Model.PageNumber</span></div>
+                                        <div class="page_total"><span>of</span> @Model.PageCount</div>
+                                        @if (Model.HasNextPage)
+                                        {
+                                            <div id="next_page_1" class="page_next"><a href="@Url.Action("Index", "Product", new { page = Model.PageNumber + 1, pageSize = currentPageSize, categoryId = selectedCategoryId, minPrice = minPrice, maxPrice = maxPrice })"><i class="fa fa-long-arrow-right" aria-hidden="true"></i></a></div>
+                                        }
+                                    }
+                                </div>
+
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
+
+<style>
+    /* Fix Product Item Container */
+    .product-item {
+        position: relative;
+        margin-bottom: 80px !important;
+    }
+
+        /* Product Card */
+        .product-item .product {
+            position: relative;
+            background: #fff !important;
+            border: 1px solid #eee !important;
+            border-radius: 8px !important;
+            overflow: visible !important;
+            transition: all 0.3s ease;
+        }
+
+        .product-item:hover .product {
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+            transform: translateY(-5px);
+        }
+
+        /* Product Image */
+        .product-item .product_image {
+            position: relative;
+            width: 100%;
+            height: 300px;
+            overflow: hidden;
+            background: #f8f9fa;
+        }
+
+            .product-item .product_image img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+
+            .product-item .product_image::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.3);
+                opacity: 0;
+                transition: opacity 0.3s ease;
+                z-index: 1;
+                pointer-events: none;
+            }
+
+        .product-item:hover .product_image::before {
+            opacity: 1;
+        }
+
+        /* Favorite Badge */
+        .product-item .favorite {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            width: 36px;
+            height: 36px;
+            background: #ffd700;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 5;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+            .product-item .favorite i {
+                color: white;
+                font-size: 16px;
+            }
+
+    /* Product Bubble */
+    .product_bubble {
+        position: absolute;
+        z-index: 5;
+        pointer-events: none;
+    }
+
+    .product_bubble_right {
+        top: 10px;
+        right: 10px;
+    }
+
+    .product_bubble_left {
+        top: 10px;
+        left: 10px;
+    }
+
+    /* Product Info */
+    .product-item .product_info {
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        height: auto !important;
+        min-height: 140px !important;
+        padding: 15px !important;
+        background: #fff !important;
+        position: relative !important;
+        z-index: 2 !important;
+    }
+
+    /* Product Name */
+    .product-item .product_name {
+        display: block !important;
+        margin-bottom: 8px !important;
+        min-height: 40px;
+    }
+
+        .product-item .product_name a {
+            display: block !important;
+            color: #1e1e27 !important;
+            font-size: 14px !important;
+            font-weight: 600 !important;
+            text-decoration: none !important;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+            .product-item .product_name a:hover {
+                color: #fe4c50 !important;
+            }
+
+    /* Product Price */
+    .product-item .product_price {
+        display: block !important;
+        font-size: 18px !important;
+        font-weight: 700 !important;
+        color: #fe4c50 !important;
+        margin-top: 8px;
+    }
+
+        .product-item .product_price span {
+            font-size: 14px;
+            text-decoration: line-through;
+            color: #999;
+            margin-left: 10px;
+            font-weight: 400;
+        }
+
+    /* Button "Xem chi tiết" */
+    .product-item .red_button.add_to_cart_button {
+        position: absolute;
+        bottom: 15%;
+        left: 50%;
+        transform: translateX(-50%) translateY(20px);
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+        z-index: 10;
+        pointer-events: auto;
+    }
+
+    .product-item:hover .red_button.add_to_cart_button {
+        opacity: 1;
+        visibility: visible;
+        transform: translateX(-50%) translateY(0);
+    }
+
+    .product-item .red_button.add_to_cart_button a {
+        display: block;
+        padding: 12px 30px;
+        background: #fe4c50;
+        color: white;
+        text-decoration: none;
+        border-radius: 25px;
+        font-weight: 600;
+        text-transform: uppercase;
+        font-size: 13px;
+        white-space: nowrap;
+        box-shadow: 0 4px 15px rgba(254, 76, 80, 0.4);
+        transition: all 0.3s ease;
+    }
+
+        .product-item .red_button.add_to_cart_button a:hover {
+            background: #e74c3c;
+            box-shadow: 0 6px 20px rgba(231, 76, 60, 0.5);
+            transform: translateY(-2px);
+        }
+
+    /* Filter Button Hover Effect */
+    .filter_button button:hover {
+        background: #e74c3c !important;
+    }
+
+    /* Responsive */
+   @@media (max-width: 991px) {
+        .product-item .product_image
+
+    {
+        height: 250px;
+    }
+
+    .product-item .red_button.add_to_cart_button {
+        bottom: 140px;
+    }
+
+    }
+
+    @@media (max-width: 767px) {
+        .product-item .product_image
+
+    {
+        height: 300px;
+    }
+
+    .product-item .product_info {
+        min-height: 130px !important;
+    }
+
+    .product-item .red_button.add_to_cart_button {
+        bottom: 150px;
+    }
+
+        .product-item .red_button.add_to_cart_button a {
+            padding: 10px 20px;
+            font-size: 12px;
+        }
+
+    }
+</style>
+
 @section Scripts {
-	<script src="~/Content/Assets/js/categories_custom.js"></script>
+    <script src="~/Content/Assets/js/categories_custom.js"></script>
 }

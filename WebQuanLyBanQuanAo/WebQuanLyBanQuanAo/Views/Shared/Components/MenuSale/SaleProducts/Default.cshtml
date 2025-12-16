@@ -1,0 +1,84 @@
+﻿@model IEnumerable<WebQuanLyBanQuanAo.Models.EF.TbProduct>
+
+@if (Model != null && Model.Any())
+{
+    <div class="container">
+        <div class="row">
+            <div class="col text-center">
+                <div class="section_title">
+                    <h2>🔥 Sản Phẩm Đang Giảm Giá</h2>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col">
+                <div class="product_slider_container">
+                    <div class="owl-carousel owl-theme sale_products_slider">
+                        @foreach (var product in Model)
+                        {
+                            var saleVariant = product.TbDetailProducts
+                            .Where(dp => dp.IsOnSale && dp.Quantity > 0)
+                            .OrderBy(dp => dp.FinalPrice)
+                            .FirstOrDefault();
+
+                            if (saleVariant != null)
+                            {
+                                var img = saleVariant.MainImage ?? product.Image ?? "/images/no-image.png";
+
+                                int discountPercent = 0;
+                                if (saleVariant.PriceAdjustment.HasValue && saleVariant.PriceAdjustment > 0)
+                                {
+                                    discountPercent = (int)Math.Round(
+                                    ((saleVariant.PriceAdjustment.Value - saleVariant.FinalPrice) / saleVariant.PriceAdjustment.Value) * 100
+                                    );
+                                }
+
+                                <div class="product-item">
+                                    <div class="product discount">
+                                        <div class="product_image">
+                                            <img src="@img" alt="@product.Title" loading="lazy">
+                                        </div>
+
+                                        <div class="favorite favorite_left"></div>
+
+                                        @if (discountPercent > 0)
+                                        {
+                                            <div class="product_bubble product_bubble_right product_bubble_red d-flex flex-column align-items-center">
+                                                <span>-@discountPercent%</span>
+                                            </div>
+                                        }
+
+                                        <div class="product_info">
+                                            <h6 class="product_name">
+                                                <a href="/Detail/Index/@(product.Alias)-@product.Id">@product.Title</a>
+                                            </h6>
+
+                                            <div class="product_price">
+                                                @(saleVariant.FinalPrice.ToString("N0"))đ
+                                                @if (saleVariant.PriceAdjustment.HasValue)
+                                                {
+                                                    <span>@(saleVariant.PriceAdjustment.Value.ToString("N0"))đ</span>
+                                                }
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="red_button add_to_cart_button">
+                                        <a href="/Detail/Index/@(product.Alias)-@product.Id">Xem chi tiết</a>
+                                    </div>
+                                </div>
+                            }
+                        }
+                    </div>
+
+                    <div class="sale_products_nav_left sale_products_nav d-flex align-items-center justify-content-center">
+                        <i class="fa fa-chevron-left"></i>
+                    </div>
+                    <div class="sale_products_nav_right sale_products_nav d-flex align-items-center justify-content-center">
+                        <i class="fa fa-chevron-right"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
