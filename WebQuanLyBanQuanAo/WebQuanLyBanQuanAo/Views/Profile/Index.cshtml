@@ -1,0 +1,95 @@
+﻿@model WebQuanLyBanQuanAo.Models.ViewModels.UserProfileViewModel
+
+@{
+    ViewData["Title"] = "Hồ sơ cá nhân";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container" style="margin-top: 150px; margin-bottom: 50px;">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm">
+                <div class="card-header bg-white py-3">
+                    <h4 class="mb-0 text-primary"><i class="fa fa-user-circle"></i> Hồ sơ của tôi</h4>
+                </div>
+                <div class="card-body p-4">
+
+                    @if (TempData["Success"] != null)
+                    {
+                        <div class="alert alert-success alert-dismissible fade show" role="alert">
+                            <i class="fa fa-check-circle"></i> @TempData["Success"]
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    }
+
+                    <form asp-action="Update" method="post">
+                        @Html.AntiForgeryToken()
+
+                        <div class="row mb-3">
+                            <label asp-for="Email" class="col-sm-3 col-form-label fw-bold"></label>
+                            <div class="col-sm-9">
+                                <input asp-for="Email" class="form-control-plaintext" readonly />
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <label asp-for="FullName" class="col-sm-3 col-form-label fw-bold"></label>
+                            <div class="col-sm-9">
+                                <input asp-for="FullName" class="form-control" placeholder="Nhập họ và tên..." />
+                                <span asp-validation-for="FullName" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <label asp-for="PhoneNumber" class="col-sm-3 col-form-label fw-bold"></label>
+                            <div class="col-sm-9">
+                                <input asp-for="PhoneNumber" class="form-control" placeholder="Nhập số điện thoại..." />
+                                <span asp-validation-for="PhoneNumber" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        
+                        <div class="row mb-3">
+                            <label asp-for="Address" class="col-sm-3 col-form-label fw-bold"></label>
+                            <div class="col-sm-9">
+                                <textarea asp-for="Address" class="form-control" rows="3" placeholder="Nhập địa chỉ giao hàng mặc định..."></textarea>
+                                <span asp-validation-for="Address" class="text-danger small"></span>
+                            </div>
+                        </div>
+                       
+
+                        <div class="row mt-4">
+                            <div class="col-sm-9 offset-sm-3">
+                                <button type="submit" class="btn btn-primary px-4">
+                                    <i class="fa fa-save"></i> Lưu thay đổi
+                                </button>
+                                <a href="/" class="btn btn-outline-secondary ms-2">Hủy</a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="mt-4 row">
+                <div class="col-md-6 mb-3">
+                    <a href="/Orders" class="btn btn-outline-info w-100 py-3">
+                        <i class="fa fa-history fa-2x mb-2"></i><br>
+                        Xem lịch sử đơn hàng
+                    </a>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <a href="/Account/ChangePassword" class="btn btn-outline-warning w-100 py-3">
+                        <i class="fa fa-key fa-2x mb-2"></i><br>
+                        Đổi mật khẩu
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

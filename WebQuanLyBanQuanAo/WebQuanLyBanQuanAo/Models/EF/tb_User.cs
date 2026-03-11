@@ -5,7 +5,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace WebQuanLyBanQuanAo.Models.EF
 {
-    // ========== 1. TbUser ==========
+    
     [Table("tb_User")]
     public class TbUser
     {
@@ -22,7 +22,7 @@ namespace WebQuanLyBanQuanAo.Models.EF
         [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
         public int UserID { get; set; }
 
-        // Thông tin đăng nhập
+      
         [Required(ErrorMessage = "Tên đăng nhập không được để trống")]
         [StringLength(50)]
         public string Username { get; set; }
@@ -40,7 +40,6 @@ namespace WebQuanLyBanQuanAo.Models.EF
         [StringLength(255)]
         public string PasswordSalt { get; set; }
 
-        // Thông tin cá nhân
         [Required(ErrorMessage = "Họ tên không được để trống")]
         [StringLength(100)]
         public string FullName { get; set; }

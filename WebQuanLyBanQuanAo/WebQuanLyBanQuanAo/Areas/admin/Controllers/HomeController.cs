@@ -1,6 +1,7 @@
-﻿using System.Diagnostics;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
+using System.Diagnostics;
 using WebQuanLyBanQuanAo.Models.EF;
 
 namespace WebQuanLyBanQuanAo.Areas.admin.Controllers
@@ -17,6 +18,7 @@ namespace WebQuanLyBanQuanAo.Areas.admin.Controllers
 
         public IActionResult Index()
         {
+           
             //  Chuyển hướng đến trang danh mục
             return RedirectToAction("Index", "Category");
            

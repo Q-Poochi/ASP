@@ -84,6 +84,7 @@ namespace WebQuanLyBanQuanAo.ViewComponents
                     Price = p.Price,
                     PriceSale = p.PriceSale,
                     IsSale = p.IsSale,
+                    IsNew = p.IsNew,
                     IsFeature = p.IsFeature,
                     IsHome = p.IsHome,
                     CreateDate = p.CreateDate,

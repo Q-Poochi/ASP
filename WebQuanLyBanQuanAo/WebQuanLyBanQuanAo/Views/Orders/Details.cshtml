@@ -1,0 +1,125 @@
+﻿@model WebQuanLyBanQuanAo.Models.EF.TbOrder
+
+@{
+    ViewData["Title"] = "Chi tiết đơn hàng " + Model.OrderCode;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container" style="margin-top: 150px; margin-bottom: 50px;">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h4 class="mb-1">Đơn hàng #@Model.OrderCode</h4>
+            <span class="text-muted">Đặt ngày: @Model.OrderDate.ToString("dd/MM/yyyy HH:mm")</span>
+        </div>
+        <a asp-action="Index" class="btn btn-outline-secondary">
+            <i class="fa fa-arrow-left"></i> Quay lại
+        </a>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-white py-3">
+                    <h5 class="mb-0">Sản phẩm</h5>
+                </div>
+                <div class="card-body p-0">
+                    <table class="table mb-0">
+                        <tbody>
+                            @foreach (var detail in Model.TbOrderDetails)
+                            {
+                                <tr>
+                                    <td class="py-3 px-4" style="width: 80px;">
+                                        <img src="@detail.ProductImage" class="rounded" style="width: 60px; height: 60px; object-fit: cover;" onerror="this.src='/images/no-image.jpg'" />
+                                    </td>
+                                    <td class="py-3">
+                                        <h6 class="mb-1">@detail.ProductName</h6>
+                                        <small class="text-muted">
+                                            Size: @detail.SizeName | Màu: @detail.ColorName
+                                        </small>
+                                    </td>
+                                    <td class="py-3 text-center">x @detail.Quantity</td>
+                                    <td class="py-3 text-end px-4 fw-bold">
+                                        @((detail.Price * detail.Quantity).ToString("N0"))₫
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+                <div class="card-footer bg-light">
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Tạm tính:</span>
+                        <span>@Model.TotalAmount.ToString("N0")₫</span>
+                    </div>
+
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Phí vận chuyển:</span>
+                        <span>@Model.ShippingFee.ToString("N0")₫</span>
+                    </div>
+
+                    @if (Model.Discount > 0)
+                    {
+                        <div class="d-flex justify-content-between mb-2 text-success">
+                            <span>
+                                <i class="fas fa-tag me-1"></i> Voucher giảm giá:
+                            </span>
+                            <span class="fw-bold">- @Model.Discount.ToString("N0")₫</span>
+                        </div>
+                    }
+                    <hr />
+
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="fw-bold fs-5">Tổng cộng:</span>
+                        <span class="fw-bold fs-4 text-danger">@Model.FinalAmount.ToString("N0")₫</span>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-white py-3">
+                    <h5 class="mb-0">Thông tin giao hàng</h5>
+                </div>
+                <div class="card-body">
+                    <p class="mb-1"><strong>Người nhận:</strong> @Model.CustomerName</p>
+                    <p class="mb-1"><strong>SĐT:</strong> @Model.CustomerPhone</p>
+                    <p class="mb-3"><strong>Email:</strong> @Model.CustomerEmail</p>
+                    <hr />
+                    <p class="mb-1 text-muted">Địa chỉ:</p>
+                    <p class="fw-bold">
+                        @Model.ShippingAddress, @Model.Ward, @Model.District, @Model.Province
+                    </p>
+                    @if (!string.IsNullOrEmpty(Model.Note))
+                    {
+                        <div class="alert alert-warning mt-3 mb-0 p-2">
+                            <small><strong>Ghi chú:</strong> @Model.Note</small>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <div class="card shadow-sm">
+                <div class="card-header bg-white py-3">
+                    <h5 class="mb-0">Trạng thái</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label class="d-block text-muted mb-1">Thanh toán:</label>
+                        <span class="badge @Model.PaymentStatusBadgeClass fs-6">
+                            @Model.PaymentStatus
+                        </span>
+                        <small class="d-block mt-1">(@Model.PaymentMethod)</small>
+                    </div>
+                    <div>
+                        <label class="d-block text-muted mb-1">Tình trạng đơn:</label>
+                        <span class="badge @Model.StatusBadgeClass fs-6">
+                            @Model.OrderStatus
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

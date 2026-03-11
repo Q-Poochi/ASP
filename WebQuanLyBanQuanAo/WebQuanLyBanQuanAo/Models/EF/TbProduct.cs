@@ -33,6 +33,9 @@ namespace WebQuanLyBanQuanAo.Models.EF
 
         [Column("isSale")]
         public bool IsSale { get; set; }
+        [Column("isNew")]
+        public bool IsNew { get; set; }
+
 
         [Required(ErrorMessage = "Tên sản phẩm không được để trống")]
         [StringLength(500, ErrorMessage = "Tên sản phẩm không được quá 500 ký tự")]
@@ -53,36 +56,53 @@ namespace WebQuanLyBanQuanAo.Models.EF
         [StringLength(500)]
         public string? Image { get; set; }
 
-        // ========== GIÁ - BỎ REQUIRED (Giá sẽ tính từ biến thể) ==========
+        // ========== CỘT LƯU TRỮ TRONG DB (Để Filter/Sort hoạt động) ==========
+        // Giá gốc thấp nhất của các biến thể
         [Column(TypeName = "decimal(18, 2)")]
-        public decimal Price { get; set; } = 0; // Mặc định = 0
+        public decimal Price { get; set; } = 0;
 
+        // Giá khuyến mãi thấp nhất (nếu có)
         [Column(TypeName = "decimal(18, 2)")]
         public decimal? PriceSale { get; set; }
 
-        // ========== SỐ LƯỢNG (Tính từ DetailProduct) ==========
-        [NotMapped]
-        public int TotalQuantity => TbDetailProducts?.Sum(x => x.Quantity) ?? 0;
+        // ========== THUỘC TÍNH ẢO (Chỉ dùng để hiển thị trên View) ==========
 
-        // ========== GIÁ THỰC TẾ (Tính từ biến thể) ==========
         [NotMapped]
-        public decimal LowestPrice
+        public int TotalQuantity
         {
             get
             {
-                if (TbDetailProducts == null || !TbDetailProducts.Any())
-                    return Price; // Giá mặc định của sản phẩm
-
-                // Lấy FinalPrice (giá cuối cùng sau khuyến mãi) thấp nhất từ các biến thể
-                var minFinalPrice = TbDetailProducts
-                    .Select(x => x.FinalPrice) // FinalPrice là thuộc tính đã được tính toán trong TbDetailProduct
-                    .DefaultIfEmpty(Price) // Nếu không có biến thể, lấy giá mặc định của sản phẩm
-                    .Min();
-
-                return minFinalPrice;
+                // Tính tổng số lượng từ các biến thể
+                return TbDetailProducts != null ? TbDetailProducts.Sum(x => x.Quantity) : 0;
             }
         }
 
+        // Logic hiển thị giá thông minh trên View
+        [NotMapped]
+        public decimal DisplayPrice
+        {
+            get
+            {
+                // Nếu có giá Sale và giá Sale nhỏ hơn giá gốc -> Hiển thị giá Sale
+                if (PriceSale.HasValue && PriceSale.Value > 0 && PriceSale.Value < Price)
+                {
+                    return PriceSale.Value;
+                }
+                return Price;
+            }
+        }
+
+        // Kiểm tra xem có đang giảm giá không
+        [NotMapped]
+        public bool HasDiscount
+        {
+            get
+            {
+                return PriceSale.HasValue && PriceSale.Value < Price;
+            }
+        }
+
+        // ... (Các thuộc tính SEO và Audit giữ nguyên) ...
         [StringLength(250)]
         public string? SeoTitle { get; set; }
 
@@ -104,7 +124,7 @@ namespace WebQuanLyBanQuanAo.Models.EF
 
         public bool IsActive { get; set; }
 
-        public double AverageRating { get; set; } = 0; 
+        public double AverageRating { get; set; } = 0;
         public int TotalReviews { get; set; } = 0;
 
         [StringLength(150)]

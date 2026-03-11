@@ -1,0 +1,114 @@
+﻿@model IEnumerable<WebQuanLyBanQuanAo.Models.EF.TbDiscount>
+@{
+    ViewData["Title"] = "Quản lý Mã giảm giá";
+    Layout = "~/Areas/admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<section class="content-header">
+    <div class="container-fluid">
+        <div class="row mb-2">
+            <div class="col-sm-6"><h1>Danh sách Mã giảm giá</h1></div>
+            <div class="col-sm-6 text-right">
+                <a asp-action="Add" class="btn btn-primary"><i class="fas fa-plus"></i> Thêm mới</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="content">
+    <div class="card">
+        <div class="card-body">
+            <table class="table table-bordered table-hover text-center">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Mã Code</th>
+                        <th>Loại giảm</th>
+                        <th>Số lượng</th>
+                        <th>Hạn dùng</th>
+                        <th>Trạng thái</th>
+                        <th>Chức năng</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        var i = 1;
+                        foreach (var item in Model)
+                        {
+                            <tr id="trow_@item.DiscountID">
+                                <td>@i</td>
+                                <td class="font-weight-bold text-primary">@item.Code</td>
+                                <td>
+                                    @if (item.Type == 1)
+                                    {
+                                        <span>Giảm @item.Value.ToString("N0") %</span>
+                                    }
+                                    else
+                                    {
+
+                                        <span>Giảm @item.Value.ToString("N0") đ</span>
+                                    }
+                                </td>
+                                <td>@item.UsedCount / @(item.UsageLimit?.ToString() ?? "∞")</td>
+                                <td>
+                                    @(item.EndDate.HasValue? item.EndDate.Value.ToString("dd/MM/yyyy") : "Vô thời hạn")
+                                </td>
+                                <td>
+                                    @if (item.IsActive)
+                                    {
+                                        if (item.EndDate < DateTime.Now)
+                                        {
+                                            <span class="badge badge-warning">Hết hạn</span>
+                                        }
+                                        else
+                                        {
+
+                                            <span class="badge badge-success">Đang kích hoạt</span>
+                                        }
+                                    }
+                                    else
+                                    {
+
+                                        <span class="badge badge-danger">Đang khóa</span>
+                                    }
+                                </td>
+                                <td>
+                                    <a asp-action="Edit" asp-route-id="@item.DiscountID" class="btn btn-sm btn-warning">Sửa</a>
+                                    <a href="#" data-id="@item.DiscountID" class="btn btn-sm btn-danger btnDelete">Xóa</a>
+                                </td>
+                            </tr>
+                            i++;
+                        }
+                    }
+                    else
+                    {
+                        <tr><td colspan="7">Chưa có bản ghi nào!</td></tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            $('body').on('click', '.btnDelete', function (e) {
+                e.preventDefault();
+                var id = $(this).data("id");
+                if (confirm('Bạn có chắc muốn xóa mã này không?')) {
+                    $.ajax({
+                        url: '/admin/discount/delete',
+                        type: 'POST',
+                        data: { id: id },
+                        success: function (rs) {
+                            if (rs.success) { $('#trow_' + id).remove(); }
+                            else { alert("Xóa thất bại!"); }
+                        }
+                    });
+                }
+            });
+        });
+    </script>
+}

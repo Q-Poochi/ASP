@@ -52,7 +52,6 @@ namespace WebQuanLyBanQuanAo.Areas.admin.Controllers
         [Route("add")]
         public IActionResult Add()
         {
-            // ✅ LẤY THÔNG TIN SẢN PHẨM TỪ TempData
             var productDataJson = TempData["ProductData"] as string;
 
             if (string.IsNullOrEmpty(productDataJson))
@@ -62,13 +61,10 @@ namespace WebQuanLyBanQuanAo.Areas.admin.Controllers
             }
 
             var product = JsonConvert.DeserializeObject<TbProduct>(productDataJson);
-
-            // Giữ lại để dùng ở POST
             TempData.Keep("ProductData");
 
             ViewBag.Product = product;
 
-            // ✅ LẤY DANH SÁCH SIZE
             ViewBag.ExistingSizes = string.Join(", ",
                 _dbconnect.TbSizeManages
                     .Where(x => x.IsActive)
@@ -76,7 +72,6 @@ namespace WebQuanLyBanQuanAo.Areas.admin.Controllers
                     .Select(x => x.SizeName)
             );
 
-            // ✅ LẤY DANH SÁCH MÀU VỚI MÃ MÀU (JSON)
             var colorsWithCodes = _dbconnect.TbColorManages
                 .Where(x => x.IsActive)
                 .Select(x => new {
@@ -88,7 +83,7 @@ namespace WebQuanLyBanQuanAo.Areas.admin.Controllers
             ViewBag.ExistingColorsJson = JsonConvert.SerializeObject(colorsWithCodes);
             ViewBag.ExistingColors = string.Join(", ", colorsWithCodes.Select(c => c.Name));
 
-            return View("AddVariant"); // ✅ Trỏ đến view AddVariant.cshtml
+            return View("AddVariant");
         }
 
         // ========== ADD VARIANT - POST (Lưu cả Product + Variants) ==========
@@ -105,7 +100,6 @@ namespace WebQuanLyBanQuanAo.Areas.admin.Controllers
         {
             try
             {
-                // ✅ LẤY THÔNG TIN SẢN PHẨM TỪ TempData
                 var productDataJson = TempData["ProductData"] as string;
 
                 if (string.IsNullOrEmpty(productDataJson))
@@ -116,7 +110,6 @@ namespace WebQuanLyBanQuanAo.Areas.admin.Controllers
 
                 var product = JsonConvert.DeserializeObject<TbProduct>(productDataJson);
 
-                // ✅ VALIDATE DỮ LIỆU TRƯỚC KHI LƯU
                 if (string.IsNullOrWhiteSpace(product?.Title))
                 {
                     TempData["Error"] = "Tên sản phẩm không được để trống!";
@@ -139,7 +132,6 @@ namespace WebQuanLyBanQuanAo.Areas.admin.Controllers
                 product.Price = 0;
                 product.PriceSale = null;
 
-                // ✅ ĐẢM BẢO CÁC TRƯỜNG BẮT BUỘC
                 if (string.IsNullOrWhiteSpace(product.Alias))
                 {
                     product.Alias = product.Title;
@@ -213,7 +205,6 @@ namespace WebQuanLyBanQuanAo.Areas.admin.Controllers
                     return RedirectToAction("Add");
                 }
 
-                // ✅ TẠO DICTIONARY ÁNH XẠ TÊN MÀU -> MÃ MÀU
                 var colorCodeDict = new Dictionary<string, string>();
                 if (!string.IsNullOrEmpty(colorCodes))
                 {
@@ -227,7 +218,7 @@ namespace WebQuanLyBanQuanAo.Areas.admin.Controllers
                     }
                     catch
                     {
-                        // Nếu parse lỗi, tiếp tục với dictionary rỗng
+                        // Ignore parse error
                     }
                 }
 
@@ -243,7 +234,6 @@ namespace WebQuanLyBanQuanAo.Areas.admin.Controllers
                     }
                     else
                     {
-                        // ✅ SỬ DỤNG MÃ MÀU TỪ CLIENT GỬI LÊN
                         var colorCode = colorCodeDict.ContainsKey(colorName)
                             ? colorCodeDict[colorName]
                             : "#000000";
@@ -270,12 +260,10 @@ namespace WebQuanLyBanQuanAo.Areas.admin.Controllers
                         var size = await _dbconnect.TbSizeManages.FindAsync(sizeId);
                         var color = await _dbconnect.TbColorManages.FindAsync(colorId);
 
-                        // ✅ TẠO SKU UNIQUE
                         var timestamp = DateTime.Now.Ticks;
                         var uniqueId = Guid.NewGuid().ToString().Substring(0, 8);
                         var sku = $"{product.ProductCode ?? "SP"}-{size?.SizeName}-{color?.ColorName}-{uniqueId}";
 
-                        // ✅ GIỚI HẠN ĐỘ DÀI SKU (max 100 ký tự)
                         if (sku.Length > 100)
                         {
                             sku = sku.Substring(0, 100);
@@ -286,8 +274,8 @@ namespace WebQuanLyBanQuanAo.Areas.admin.Controllers
                             ProductID = productId,
                             SizeID = sizeId,
                             ColorID = colorId,
-                            Quantity = quantity, // ✅ Đảm bảo có giá trị
-                            PriceAdjustment = priceAdjustment ?? 0, // ✅ Nếu null thì set = 0
+                            Quantity = quantity,
+                            PriceAdjustment = priceAdjustment ?? 0,
                             SKU = sku,
                             IsActive = true
                         };
@@ -300,6 +288,9 @@ namespace WebQuanLyBanQuanAo.Areas.admin.Controllers
                 try
                 {
                     await _dbconnect.SaveChangesAsync();
+
+                    // ✅ UPDATE MASTER PRICE SAU KHI THÊM BIẾN THỂ
+                    UpdateProductMasterPrice(productId);
                 }
                 catch (DbUpdateException dbEx)
                 {
@@ -329,13 +320,10 @@ namespace WebQuanLyBanQuanAo.Areas.admin.Controllers
             }
             catch (Exception ex)
             {
-                // ✅ HIỂN THỊ CHI TIẾT LỖI
                 var errorMessage = ex.Message;
-
                 if (ex.InnerException != null)
                 {
                     errorMessage += " | Inner: " + ex.InnerException.Message;
-
                     if (ex.InnerException.InnerException != null)
                     {
                         errorMessage += " | Inner 2: " + ex.InnerException.InnerException.Message;
@@ -361,7 +349,6 @@ namespace WebQuanLyBanQuanAo.Areas.admin.Controllers
 
             ViewBag.Product = product;
 
-            // ✅ LẤY DANH SÁCH SIZE
             ViewBag.ExistingSizes = string.Join(", ",
                 _dbconnect.TbSizeManages
                     .Where(x => x.IsActive)
@@ -369,7 +356,6 @@ namespace WebQuanLyBanQuanAo.Areas.admin.Controllers
                     .Select(x => x.SizeName)
             );
 
-            // ✅ LẤY DANH SÁCH MÀU VỚI MÃ MÀU (JSON)
             var colorsWithCodes = _dbconnect.TbColorManages
                 .Where(x => x.IsActive)
                 .Select(x => new {
@@ -456,7 +442,6 @@ namespace WebQuanLyBanQuanAo.Areas.admin.Controllers
                     return RedirectToAction("AddToExisting", new { productId });
                 }
 
-                // ✅ TẠO DICTIONARY ÁNH XẠ TÊN MÀU -> MÃ MÀU
                 var colorCodeDict = new Dictionary<string, string>();
                 if (!string.IsNullOrEmpty(colorCodes))
                 {
@@ -470,7 +455,7 @@ namespace WebQuanLyBanQuanAo.Areas.admin.Controllers
                     }
                     catch
                     {
-                        // Nếu parse lỗi, tiếp tục với dictionary rỗng
+                        // Ignore parse error
                     }
                 }
 
@@ -486,7 +471,6 @@ namespace WebQuanLyBanQuanAo.Areas.admin.Controllers
                     }
                     else
                     {
-                        // ✅ SỬ DỤNG MÃ MÀU TỪ CLIENT GỬI LÊN
                         var colorCode = colorCodeDict.ContainsKey(colorName)
                             ? colorCodeDict[colorName]
                             : "#000000";
@@ -530,7 +514,8 @@ namespace WebQuanLyBanQuanAo.Areas.admin.Controllers
                             ColorID = colorId,
                             Quantity = quantity,
                             PriceAdjustment = priceAdjustment,
-                            SKU = $"{product.ProductCode ?? "SP"}-{size?.SizeName}-{color?.ColorName}-{DateTime.Now.Ticks}"
+                            SKU = $"{product.ProductCode ?? "SP"}-{size?.SizeName}-{color?.ColorName}-{DateTime.Now.Ticks}",
+                            IsActive = true // Default is active
                         };
 
                         _dbconnect.TbDetailProducts.Add(detail);
@@ -539,6 +524,9 @@ namespace WebQuanLyBanQuanAo.Areas.admin.Controllers
                 }
 
                 await _dbconnect.SaveChangesAsync();
+
+                // ✅ UPDATE MASTER PRICE SAU KHI THÊM BIẾN THỂ
+                UpdateProductMasterPrice(productId);
 
                 // ========== BƯỚC 4: XỬ LÝ ẢNH ==========
                 if (images != null && images.Any())
@@ -705,6 +693,9 @@ namespace WebQuanLyBanQuanAo.Areas.admin.Controllers
                 _dbconnect.Update(item);
                 await _dbconnect.SaveChangesAsync();
 
+                // ✅ UPDATE MASTER PRICE SAU KHI SỬA
+                UpdateProductMasterPrice(item.ProductID);
+
                 var message = "Cập nhật biến thể thành công!";
                 if (salePrice.HasValue && salePrice < priceAdjustment)
                 {
@@ -741,8 +732,14 @@ namespace WebQuanLyBanQuanAo.Areas.admin.Controllers
                     return Json(new { success = false, message = "Không tìm thấy biến thể!" });
                 }
 
+                // Lưu productId để update sau khi xóa
+                int productId = item.ProductID;
+
                 _dbconnect.TbDetailProducts.Remove(item);
                 await _dbconnect.SaveChangesAsync();
+
+                // ✅ UPDATE MASTER PRICE SAU KHI XÓA
+                UpdateProductMasterPrice(productId);
 
                 return Json(new { success = true, message = "Xóa biến thể thành công!" });
             }
@@ -766,14 +763,71 @@ namespace WebQuanLyBanQuanAo.Areas.admin.Controllers
                 }
 
                 var items = await _dbconnect.TbDetailProducts.Where(x => ids.Contains(x.Id)).ToListAsync();
-                _dbconnect.TbDetailProducts.RemoveRange(items);
-                await _dbconnect.SaveChangesAsync();
+
+                if (items.Any())
+                {
+                    // Lấy productId từ item đầu tiên (giả sử xóa cùng 1 sản phẩm)
+                    int productId = items.First().ProductID;
+
+                    _dbconnect.TbDetailProducts.RemoveRange(items);
+                    await _dbconnect.SaveChangesAsync();
+
+                    // ✅ UPDATE MASTER PRICE SAU KHI XÓA NHIỀU
+                    UpdateProductMasterPrice(productId);
+                }
 
                 return Json(new { success = true, message = $"Đã xóa {items.Count} biến thể!" });
             }
             catch (Exception ex)
             {
                 return Json(new { success = false, message = $"Lỗi: {ex.Message}" });
+            }
+        }
+
+        // Hàm này sẽ tìm giá thấp nhất trong các biến thể và cập nhật cho bảng cha
+        private void UpdateProductMasterPrice(int productId)
+        {
+            var product = _dbconnect.TbProducts.Find(productId);
+            if (product != null)
+            {
+                // 1. Lấy danh sách biến thể đang hoạt động
+                var variants = _dbconnect.TbDetailProducts
+                    .Where(x => x.ProductID == productId && x.IsActive)
+                    .ToList();
+
+                if (variants.Any())
+                {
+                    // 2. Tìm giá gốc thấp nhất (PriceAdjustment)
+                    decimal minPrice = variants.Min(x => x.PriceAdjustment) ?? 0;
+                    product.Price = minPrice;
+
+                    // 3. Tìm giá Sale thấp nhất (SalePrice)
+                    // Chỉ tính sale nếu sale > 0 và sale < giá gốc
+                    var validSaleVariants = variants
+                        .Where(x => x.SalePrice.HasValue && x.SalePrice > 0 && x.SalePrice < (x.PriceAdjustment ?? 0))
+                        .ToList();
+
+                    if (validSaleVariants.Any())
+                    {
+                        product.PriceSale = validSaleVariants.Min(x => x.SalePrice);
+                        product.IsSale = true; // Bật cờ đang giảm giá
+                    }
+                    else
+                    {
+                        product.PriceSale = null;
+                        product.IsSale = false; // Tắt cờ giảm giá
+                    }
+                }
+                else
+                {
+                    // Trường hợp xóa hết biến thể -> Reset về 0
+                    product.Price = 0;
+                    product.PriceSale = null;
+                    product.IsSale = false;
+                }
+
+                // 4. Lưu thay đổi vào bảng cha TbProduct
+                _dbconnect.SaveChanges();
             }
         }
     }

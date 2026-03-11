@@ -30,6 +30,7 @@ namespace WebQuanLyBanQuanAo.Data
         public DbSet<TbQuangCao> TbQuangCaos { get; set; }
         public DbSet<TbSubcribe> TbSubcribes { get; set; }
         public DbSet<TbSystemSetting> TbSystemSettings { get; set; }
+        public DbSet<TbUserWishlist> TbUserWishlists { get; set; }
 
         // Views
         public DbSet<VwOrderSummary> VwOrderSummaries { get; set; }

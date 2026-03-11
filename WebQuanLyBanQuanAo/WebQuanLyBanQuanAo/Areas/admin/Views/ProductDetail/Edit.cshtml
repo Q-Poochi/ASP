@@ -39,40 +39,40 @@
             </h3>
         </div>
         <div class="card-body">
-            <form id="formEdit">
+            <form id="formEdit" enctype="multipart/form-data">
                 @Html.AntiForgeryToken()
                 @Html.HiddenFor(m => m.Id)
+                @Html.HiddenFor(m => m.ProductID)
+
+                <div id="hiddenInputsContainer"></div>
 
                 <div class="row">
-                    <!-- ========== CỘT TRÁI: THÔNG TIN CƠ BẢN ========== -->
                     <div class="col-md-6">
                         <div class="card">
                             <div class="card-header bg-info">
                                 <h3 class="card-title"><i class="fas fa-info-circle"></i> Thông tin biến thể</h3>
                             </div>
                             <div class="card-body">
-                                <!-- Size -->
                                 <div class="form-group">
                                     <label>Size <span class="text-danger">*</span></label>
-                                    <select name="sizeId" class="form-control" required>
+                                    <select name="SizeID" class="form-control" required>
                                         <option value="">-- Chọn size --</option>
                                         @foreach (var size in ViewBag.AllSizes)
                                         {
-                                            <option value="@size.SizeID" @(size.SizeID == Model.SizeID ? "selected" : "")>
+                                            <option value="@size.SizeID" selected="@(size.SizeID == Model.SizeID ? "selected" : null)">
                                                 @size.SizeName
                                             </option>
                                         }
                                     </select>
                                 </div>
 
-                                <!-- Color -->
                                 <div class="form-group">
                                     <label>Màu sắc <span class="text-danger">*</span></label>
-                                    <select name="colorId" id="colorSelect" class="form-control" required>
+                                    <select name="ColorID" id="colorSelect" class="form-control" required>
                                         <option value="">-- Chọn màu --</option>
                                         @foreach (var color in ViewBag.AllColors)
                                         {
-                                            <option value="@color.ColorID" @(color.ColorID == Model.ColorID ? "selected" : "")>
+                                            <option value="@color.ColorID" selected="@(color.ColorID == Model.ColorID ? "selected" : null)">
                                                 @color.ColorName
                                             </option>
                                         }
@@ -80,23 +80,20 @@
                                     <small class="text-muted">Ảnh sản phẩm nên khớp với màu này</small>
                                 </div>
 
-                                <!-- SKU -->
                                 <div class="form-group">
                                     <label>SKU</label>
-                                    <input type="text" name="sku" class="form-control" value="@Model.SKU" readonly />
+                                    <input type="text" name="SKU" class="form-control" value="@Model.SKU" readonly />
                                 </div>
 
-                                <!-- Số lượng -->
                                 <div class="form-group">
                                     <label>Số lượng tồn kho <span class="text-danger">*</span></label>
-                                    <input type="number" name="quantity" class="form-control" min="0" value="@Model.Quantity" required />
+                                    <input type="number" name="Quantity" class="form-control" min="0" value="@Model.Quantity" required />
                                 </div>
 
-                                <!-- Giá gốc -->
                                 <div class="form-group">
                                     <label>Giá bán <span class="text-danger">*</span></label>
                                     <div class="input-group">
-                                        <input type="number" name="priceAdjustment" id="priceAdjustment" class="form-control" min="0" step="1000" value="@Model.PriceAdjustment" required />
+                                        <input type="number" name="PriceAdjustment" id="priceAdjustment" class="form-control" min="0" step="1000" value="@Model.PriceAdjustment" required />
                                         <div class="input-group-append">
                                             <span class="input-group-text">đ</span>
                                         </div>
@@ -105,7 +102,6 @@
                             </div>
                         </div>
 
-                        <!-- ========== KHUYẾN MÃI ========== -->
                         <div class="card">
                             <div class="card-header bg-danger">
                                 <h3 class="card-title"><i class="fas fa-tags"></i> Khuyến mãi</h3>
@@ -117,11 +113,10 @@
                                 </div>
                             </div>
                             <div class="card-body" id="saleSection" style="@(Model.SalePrice.HasValue ? "" : "display:none;")">
-                                <!-- Phần trăm giảm -->
                                 <div class="form-group">
                                     <label>Giảm giá (%)</label>
                                     <div class="input-group">
-                                        <input type="number" id="discountPercent" class="form-control" min="0" max="100" value="@Model.DiscountPercent" placeholder="VD: 20" />
+                                        <input type="number" name="DiscountPercent" id="discountPercent" class="form-control" min="0" max="100" value="@Model.DiscountPercent" placeholder="VD: 20" />
                                         <div class="input-group-append">
                                             <button type="button" class="btn btn-primary" onclick="calculateSalePrice()">
                                                 <i class="fas fa-calculator"></i> Tính
@@ -130,18 +125,16 @@
                                     </div>
                                 </div>
 
-                                <!-- Giá sau giảm -->
                                 <div class="form-group">
                                     <label>Giá sau giảm <span class="text-danger">*</span></label>
                                     <div class="input-group">
-                                        <input type="number" name="salePrice" id="salePrice" class="form-control" min="0" step="1000" value="@Model.SalePrice" />
+                                        <input type="number" name="SalePrice" id="salePrice" class="form-control" min="0" step="1000" value="@Model.SalePrice" />
                                         <div class="input-group-append">
                                             <span class="input-group-text">đ</span>
                                         </div>
                                     </div>
                                 </div>
 
-                                <!-- Preview tiết kiệm -->
                                 <div id="savePreview" class="alert alert-success" style="display:none;">
                                     <strong><i class="fas fa-piggy-bank"></i> Tiết kiệm:</strong>
                                     <span id="savedAmount" class="badge badge-success badge-lg">0 đ</span>
@@ -150,23 +143,21 @@
 
                                 <hr>
 
-                                <!-- Thời gian khuyến mãi -->
                                 <div class="form-group">
                                     <label>Ngày bắt đầu</label>
-                                    <input type="datetime-local" name="saleStartDate" id="saleStartDate" class="form-control"
+                                    <input type="datetime-local" name="SaleStartDate" id="saleStartDate" class="form-control"
                                            value="@(Model.SaleStartDate?.ToString("yyyy-MM-ddTHH:mm"))" />
                                 </div>
 
                                 <div class="form-group">
                                     <label>Ngày kết thúc</label>
-                                    <input type="datetime-local" name="saleEndDate" id="saleEndDate" class="form-control"
+                                    <input type="datetime-local" name="SaleEndDate" id="saleEndDate" class="form-control"
                                            value="@(Model.SaleEndDate?.ToString("yyyy-MM-ddTHH:mm"))" />
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- ========== CỘT PHẢI: ẢNH BIẾN THỂ ========== -->
                     <div class="col-md-6">
                         <div class="card">
                             <div class="card-header bg-primary">
@@ -176,7 +167,6 @@
                                 </h3>
                             </div>
                             <div class="card-body">
-                                <!-- Upload ảnh -->
                                 <div class="form-group">
                                     <label>Upload ảnh cho biến thể này</label>
                                     <input type="file" id="variantImageUpload" class="form-control" accept="image/*" multiple />
@@ -188,7 +178,6 @@
                                     </small>
                                 </div>
 
-                                <!-- Danh sách ảnh hiện có -->
                                 <div id="existingImages" class="row">
                                     @if (existingImages.Any())
                                     {
@@ -199,9 +188,8 @@
                                                     <img src="@img.Image" class="card-img-top" style="height:150px; object-fit:cover;" />
                                                     <div class="card-body p-2">
                                                         <div class="custom-control custom-checkbox mb-2">
-                                                            <input type="checkbox" class="custom-control-input" id="default-@img.Id"
-                                                                   @(img.IsDefault ? "checked" : "")
-                                                                   onchange="setDefaultImage(@img.Id)" />
+                                                            <input type="radio" name="DefaultImageId" class="custom-control-input" id="default-@img.Id" value="@img.Id"
+                                                            @(img.IsDefault ? "checked" : "") />
                                                             <label class="custom-control-label" for="default-@img.Id">Ảnh mặc định</label>
                                                         </div>
                                                         <button type="button" class="btn btn-danger btn-sm btn-block" onclick="deleteImage(@img.Id)">
@@ -214,7 +202,7 @@
                                     }
                                     else
                                     {
-                                        <div class="col-12">
+                                        <div class="col-12" id="noImageAlert">
                                             <div class="alert alert-warning">
                                                 <i class="fas fa-exclamation-triangle"></i> Chưa có ảnh nào cho biến thể này
                                             </div>
@@ -222,17 +210,12 @@
                                     }
                                 </div>
 
-                                <!-- Preview ảnh mới upload -->
                                 <div id="newImagesPreview" class="row"></div>
-
-                                <!-- Hidden inputs cho ảnh mới -->
-                                <div id="newImageInputs"></div>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- ========== NÚT HÀNH ĐỘNG ========== -->
                 <div class="form-group mt-4">
                     <button type="submit" class="btn btn-success btn-lg">
                         <i class="fas fa-save"></i> Lưu thay đổi
@@ -250,9 +233,6 @@
 @section Scripts {
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script>
-        var newUploadedImages = [];
-        var deletedImageIds = [];
-
         $(document).ready(function() {
             // ========== BẬT/TẮT KHUYẾN MÃI ==========
             $('#enableSale').on('change', function() {
@@ -260,13 +240,16 @@
                     $('#saleSection').slideDown();
                 } else {
                     $('#saleSection').slideUp();
+                    // Reset giá trị khi tắt sale
                     $('#salePrice').val('');
                     $('#discountPercent').val('');
                     $('#saleStartDate').val('');
                     $('#saleEndDate').val('');
+                    $('#savePreview').hide();
                 }
             });
 
+            // Tự động tính toán khi nhập %
             $('#discountPercent').on('input', function() {
                 const percent = parseFloat($(this).val());
                 if (percent >= 0 && percent <= 100) {
@@ -274,34 +257,65 @@
                 }
             });
 
-            $('#salePrice').on('input', function() {
+            // Hiển thị preview tiết kiệm khi nhập giá sale trực tiếp
+            $('#salePrice, #priceAdjustment').on('input', function() {
                 updateSavePreview();
             });
 
-            $('#priceAdjustment').on('input', function() {
-                updateSavePreview();
-            });
-
+            // Init state
             if ($('#salePrice').val()) {
                 updateSavePreview();
             }
+
+            // ========== UPLOAD ẢNH (AJAX) ==========
+            $('#btnUploadVariantImages').on('click', async function() {
+                const files = $('#variantImageUpload')[0].files;
+                if (files.length === 0) {
+                    Swal.fire('Cảnh báo', 'Vui lòng chọn ít nhất 1 ảnh', 'warning');
+                    return;
+                }
+
+                $(this).prop('disabled', true).html('<i class="fas fa-spinner fa-spin"></i> Đang upload...');
+
+                // Upload từng file một
+                for (let i = 0; i < files.length; i++) {
+                    const formData = new FormData();
+                    formData.append('file', files[i]);
+
+                    try {
+                        const res = await fetch('/admin/upload/upload', {
+                            method: 'POST',
+                            body: formData
+                        });
+                        const data = await res.json();
+                        
+                        if (data.location) { // Giả sử server trả về { location: "/path/to/img.jpg" }
+                            addNewImageToUI(data.location);
+                        }
+                    } catch (error) {
+                        console.error('Upload lỗi:', error);
+                    }
+                }
+
+                $(this).prop('disabled', false).html('<i class="fas fa-upload"></i> Upload ảnh');
+                $('#variantImageUpload').val(''); // Reset input file
+                Swal.fire('Thành công', 'Đã upload ảnh xong', 'success');
+            });
         });
 
-        // ========== TÍNH GIÁ SALE ==========
+        // ========== HÀM HỖ TRỢ LOGIC ==========
+
         function calculateSalePrice() {
             const originalPrice = parseFloat($('#priceAdjustment').val()) || 0;
             const discountPercent = parseFloat($('#discountPercent').val()) || 0;
 
             if (originalPrice <= 0) {
-                Swal.fire({
-                    icon: 'warning',
-                    title: 'Chưa có giá gốc!',
-                    text: 'Vui lòng nhập giá bán trước'
-                });
+                Swal.fire('Cảnh báo', 'Vui lòng nhập giá bán trước', 'warning');
                 return;
             }
 
             const salePrice = originalPrice - (originalPrice * discountPercent / 100);
+            // Làm tròn đến hàng nghìn
             $('#salePrice').val(Math.round(salePrice / 1000) * 1000);
             updateSavePreview();
         }
@@ -317,221 +331,126 @@
                 $('#savedAmount').text(saved.toLocaleString('vi-VN') + ' đ');
                 $('#savedPercent').text(percent);
                 $('#savePreview').fadeIn();
-                $('#discountPercent').val(Math.round(percent));
+                
+                // Cập nhật ngược lại vào ô % nếu người dùng nhập tay giá tiền
+                if (document.activeElement.id === 'salePrice') {
+                     $('#discountPercent').val(Math.round(percent));
+                }
             } else {
                 $('#savePreview').fadeOut();
             }
         }
 
-        // ========== UPLOAD ẢNH BIẾN THỂ ==========
-        $('#btnUploadVariantImages').on('click', async function() {
-            const files = $('#variantImageUpload')[0].files;
-            if (files.length === 0) {
-                Swal.fire({
-                    icon: 'warning',
-                    title: 'Chưa chọn ảnh!',
-                    text: 'Vui lòng chọn ít nhất 1 ảnh'
-                });
-                return;
-            }
+        // Thêm ảnh mới vào giao diện & tạo input hidden
+        function addNewImageToUI(url) {
+            $('#noImageAlert').hide();
+            const uniqueId = Date.now() + Math.random().toString(36).substr(2, 9);
+            
+            // 1. Tạo input hidden để gửi về server
+            const inputHidden = `<input type="hidden" name="NewImages" value="${url}" id="input-${uniqueId}" />`;
+            $('#hiddenInputsContainer').append(inputHidden);
 
-            $(this).prop('disabled', true).html('<i class="fas fa-spinner fa-spin"></i> Đang upload...');
-
-            for (let i = 0; i < files.length; i++) {
-                const file = files[i];
-                const formData = new FormData();
-                formData.append('file', file);
-
-                try {
-                    const res = await fetch('/admin/upload/upload', {
-                        method: 'POST',
-                        body: formData
-                    });
-
-                    const data = await res.json();
-                    if (data.location) {
-                        newUploadedImages.push(data.location);
-                        addNewImagePreview(data.location, newUploadedImages.length - 1);
-                    }
-                } catch (error) {
-                    console.error('Upload error:', error);
-                }
-            }
-
-            $(this).prop('disabled', false).html('<i class="fas fa-upload"></i> Upload ảnh');
-
-            Swal.fire({
-                icon: 'success',
-                title: 'Thành công!',
-                text: `Đã upload ${newUploadedImages.length} ảnh mới`,
-                timer: 2000,
-                showConfirmButton: false
-            });
-        });
-
-        function addNewImagePreview(url, index) {
-            const preview = `
-                <div class="col-md-6 mb-3" id="new-img-${index}">
+            // 2. Tạo UI preview
+            const previewHtml = `
+                <div class="col-md-6 mb-3" id="ui-${uniqueId}">
                     <div class="card border-success">
-                        <div class="card-header bg-success text-white p-1 text-center">
-                            <small><i class="fas fa-star"></i> Mới</small>
-                        </div>
+                        <div class="card-header bg-success text-white p-1 text-center"><small>Mới</small></div>
                         <img src="${url}" class="card-img-top" style="height:150px; object-fit:cover;" />
                         <div class="card-body p-2 text-center">
-                            <button type="button" class="btn btn-danger btn-sm" onclick="removeNewImage(${index})">
+                            <button type="button" class="btn btn-danger btn-sm" onclick="removeNewImage('${uniqueId}')">
                                 <i class="fas fa-trash"></i> Xóa
                             </button>
                         </div>
                     </div>
                 </div>
             `;
-            $('#newImagesPreview').append(preview);
-            $('#newImageInputs').append(`<input type="hidden" name="newImages" value="${url}" id="new-input-${index}" />`);
+            $('#newImagesPreview').append(previewHtml);
         }
 
-        function removeNewImage(index) {
-            $(`#new-img-${index}`).remove();
-            $(`#new-input-${index}`).remove();
-            newUploadedImages.splice(index, 1);
+        function removeNewImage(uniqueId) {
+            $(`#ui-${uniqueId}`).remove();    // Xóa UI
+            $(`#input-${uniqueId}`).remove(); // Xóa input hidden
         }
 
-        // ========== XÓA ẢNH CŨ ==========
-        function deleteImage(imageId) {
+        function deleteImage(dbId) {
             Swal.fire({
-                title: 'Xác nhận xóa?',
-                text: "Ảnh sẽ bị xóa vĩnh viễn!",
+                title: 'Xóa ảnh này?',
+                text: "Ảnh sẽ bị xóa sau khi bạn nhấn Lưu thay đổi",
                 icon: 'warning',
                 showCancelButton: true,
                 confirmButtonColor: '#d33',
-                cancelButtonColor: '#3085d6',
-                confirmButtonText: 'Xóa',
-                cancelButtonText: 'Hủy'
+                confirmButtonText: 'Đồng ý xóa'
             }).then((result) => {
                 if (result.isConfirmed) {
-                    deletedImageIds.push(imageId);
-                    $(`#existing-img-${imageId}`).fadeOut(300, function() {
-                        $(this).remove();
-                    });
+                    // Thêm input hidden đánh dấu ID cần xóa
+                    $('#hiddenInputsContainer').append(`<input type="hidden" name="DeletedImageIds" value="${dbId}" />`);
+                    
+                    // Ẩn UI cũ đi
+                    $(`#existing-img-${dbId}`).fadeOut(300, function() { $(this).remove(); });
                 }
             });
         }
 
-        // ========== ĐẶT ẢNH MẶC ĐỊNH ==========
-        function setDefaultImage(imageId) {
-            // Uncheck tất cả các checkbox khác
-            $('input[id^="default-"]').not(`#default-${imageId}`).prop('checked', false);
-        }
-
-        // ========== SUBMIT FORM ==========
+        // ========== SUBMIT FORM (QUAN TRỌNG) ==========
         $('#formEdit').on('submit', function(e) {
-            e.preventDefault;
+            e.preventDefault(); // ✅ Đã sửa lỗi cú pháp ở đây
 
-            // Validate
+            // Validate Sale Logic
             if ($('#enableSale').is(':checked')) {
                 const originalPrice = parseFloat($('#priceAdjustment').val()) || 0;
                 const salePrice = parseFloat($('#salePrice').val()) || 0;
 
                 if (!salePrice) {
-                    Swal.fire({
-                        icon: 'warning',
-                        title: 'Thiếu thông tin!',
-                        text: 'Vui lòng nhập giá sau giảm'
-                    });
+                    Swal.fire('Lỗi', 'Vui lòng nhập giá khuyến mãi', 'error');
                     return false;
                 }
-
                 if (salePrice >= originalPrice) {
-                    Swal.fire({
-                        icon: 'error',
-                        title: 'Giá không hợp lệ!',
-                        text: 'Giá sale phải nhỏ hơn giá gốc'
-                    });
+                    Swal.fire('Lỗi', 'Giá khuyến mãi phải nhỏ hơn giá gốc', 'error');
                     return false;
                 }
             } else {
-                $('input[name="salePrice"]').val('');
-                $('input[name="saleStartDate"]').val('');
-                $('input[name="saleEndDate"]').val('');
+                // Nếu tắt sale, đảm bảo gửi null hoặc rỗng về server
+                $('#salePrice').val(''); 
+                $('#saleStartDate').val('');
+                $('#saleEndDate').val('');
             }
 
             Swal.fire({
                 title: 'Đang lưu...',
                 allowOutsideClick: false,
-                didOpen: () => {
-                    Swal.showLoading();
-                }
+                didOpen: () => Swal.showLoading()
             });
 
-            // Thu thập dữ liệu
-            const formData = new URLSearchParams({
-                id: $('input[name="Id"]').val(),
-                sizeId: $('select[name="sizeId"]').val(),
-                colorId: $('select[name="colorId"]').val(),
-                quantity: $('input[name="quantity"]').val(),
-                priceAdjustment: $('input[name="priceAdjustment"]').val(),
-                salePrice: $('input[name="salePrice"]').val() || '',
-                discountPercent: $('#discountPercent').val() || '',
-                saleStartDate: $('input[name="saleStartDate"]').val() || '',
-                saleEndDate: $('input[name="saleEndDate"]').val() || '',
-                sku: $('input[name="sku"]').val(),
-                __RequestVerificationToken: $('input[name="__RequestVerificationToken"]').val()
-            });
+            // ✅ TỰ ĐỘNG LẤY TOÀN BỘ DATA (Bao gồm cả NewImages, DeletedImageIds đã thêm ở trên)
+            var formData = new FormData(this);
 
-            // Thêm ảnh mới
-            newUploadedImages.forEach(img => {
-                formData.append('newImages', img);
-            });
-
-            // Thêm ảnh bị xóa
-            deletedImageIds.forEach(id => {
-                formData.append('deletedImageIds', id);
-            });
-
-            // Thêm ảnh default
-            const defaultImageId = $('input[id^="default-"]:checked').attr('id')?.replace('default-', '');
-            if (defaultImageId) {
-                formData.append('defaultImageId', defaultImageId);
-            }
-
-            fetch('/admin/productdetail/edit', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/x-www-form-urlencoded',
+            $.ajax({
+                url: '/admin/productdetail/edit',
+                type: 'POST',
+                data: formData,
+                processData: false, // Bắt buộc false khi dùng FormData
+                contentType: false, // Bắt buộc false khi dùng FormData
+                success: function(res) {
+                    if (res.success) {
+                        Swal.fire({
+                            icon: 'success',
+                            title: 'Thành công',
+                            text: res.message || 'Cập nhật thành công',
+                            timer: 1500,
+                            showConfirmButton: false
+                        }).then(() => {
+                            if (res.redirect) window.location.href = res.redirect;
+                            else window.location.reload();
+                        });
+                    } else {
+                        Swal.fire('Lỗi', res.message, 'error');
+                    }
                 },
-                body: formData
-            })
-            .then(response => response.json())
-            .then(data => {
-                if (data.success) {
-                    Swal.fire({
-                        icon: 'success',
-                        title: 'Thành công!',
-                        text: data.message || 'Cập nhật thành công',
-                        timer: 1500,
-                        showConfirmButton: false
-                    }).then(() => {
-                        if (data.redirect) {
-                            window.location.href = data.redirect;
-                        }
-                    });
-                } else {
-                    Swal.fire({
-                        icon: 'error',
-                        title: 'Lỗi!',
-                        text: data.message
-                    });
+                error: function(err) {
+                    console.log(err);
+                    Swal.fire('Lỗi', 'Có lỗi xảy ra khi kết nối server', 'error');
                 }
-            })
-            .catch(error => {
-                console.error('Error:', error);
-                Swal.fire({
-                    icon: 'error',
-                    title: 'Lỗi!',
-                    text: 'Có lỗi xảy ra khi lưu dữ liệu'
-                });
             });
-
-            return false;
         });
     </script>
 }

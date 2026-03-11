@@ -1,13 +1,19 @@
-﻿using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Authentication.Facebook;
+using Microsoft.AspNetCore.Authentication.Google;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Authentication;
-using Microsoft.AspNetCore.Authentication.Google;
-using Microsoft.AspNetCore.Authentication.Facebook;
+using Microsoft.Extensions.Logging;
+using System;
+using System.Linq;
 using System.Security.Claims;
+using System.Threading.Tasks;
 using WebQuanLyBanQuanAo.Models;
+using WebQuanLyBanQuanAo.Services;
 using WebQuanLyBanQuanAo.ViewModels;
-using WebQuanLyBanQuanAo.Services; // ✅ THÊM DÒNG NÀY
+using WebQuanLyBanQuanAo.Models.ViewModels;
 
 namespace WebQuanLyBanQuanAo.Controllers
 {
@@ -16,18 +22,18 @@ namespace WebQuanLyBanQuanAo.Controllers
         private readonly UserManager<ApplicationUser> _userManager;
         private readonly SignInManager<ApplicationUser> _signInManager;
         private readonly ILogger<AccountController> _logger;
-        private readonly ICartService _cartService; // ✅ THÊM DÒNG NÀY
+        private readonly ICartService _cartService;
 
         public AccountController(
             UserManager<ApplicationUser> userManager,
             SignInManager<ApplicationUser> signInManager,
             ILogger<AccountController> logger,
-            ICartService cartService) // ✅ THÊM PARAMETER NÀY
+            ICartService cartService)
         {
             _userManager = userManager;
             _signInManager = signInManager;
             _logger = logger;
-            _cartService = cartService; // ✅ THÊM DÒNG NÀY
+            _cartService = cartService;
         }
 
         // GET: /Account/Login
@@ -39,14 +45,15 @@ namespace WebQuanLyBanQuanAo.Controllers
         }
 
         // POST: /Account/Login
-        // AccountController.cs - Sửa phần Login
-
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Login(LoginViewModel model, string? returnUrl = null)
         {
             if (ModelState.IsValid)
             {
+                // Capture SessionID before login
+                string sessionId = HttpContext.Session.GetString("SessionID");
+
                 var result = await _signInManager.PasswordSignInAsync(
                     model.Email,
                     model.Password,
@@ -56,19 +63,38 @@ namespace WebQuanLyBanQuanAo.Controllers
 
                 if (result.Succeeded)
                 {
-                    // Kiểm tra: Nếu returnUrl bị rỗng (người dùng tự bấm Login) hoặc Url không an toàn
-                    if (string.IsNullOrEmpty(returnUrl) || !Url.IsLocalUrl(returnUrl))
+                    _logger.LogInformation("User logged in.");
+
+                    // Get User from DB
+                    var user = await _userManager.FindByEmailAsync(model.Email);
+
+                    // Merge Cart
+                    await MergeSessionCartToUser(user, sessionId);
+
+                    // Check Role for Redirection
+                    if (await _userManager.IsInRoleAsync(user, "Admin"))
                     {
-                        
-                        return Redirect("/");
-                        
+                        return RedirectToAction("Index", "Home", new { area = "Admin" });
                     }
 
+                    if (!string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl))
+                    {
+                        return Redirect(returnUrl + (returnUrl.Contains("?") ? "&" : "?") + "loginSuccess=true");
+                    }
 
-                    return Redirect(returnUrl + (returnUrl.Contains("?") ? "&" : "?") + "loginSuccess=true");
+                    return RedirectToAction("Index", "Home", new { loginSuccess = true });
                 }
 
+                if (result.IsLockedOut)
+                {
+                    _logger.LogWarning("User account locked out.");
+                    return RedirectToAction(nameof(Lockout));
+                }
+                else
+                {
                     ModelState.AddModelError(string.Empty, "Email hoặc mật khẩu không đúng.");
+                    return View(model);
+                }
             }
 
             return View(model);
@@ -86,38 +112,82 @@ namespace WebQuanLyBanQuanAo.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Register(RegisterViewModel model)
         {
+            if (ModelState.IsValid)
+            {
+                string sessionId = HttpContext.Session.GetString("SessionID");
+
+                var user = new ApplicationUser
+                {
+                    UserName = model.Email,
+                    Email = model.Email,
+                    FullName = model.FullName,
+                    PhoneNumber = model.PhoneNumber,
+                    CreatedDate = DateTime.Now,
+                    IsActive = true
+                };
+
+                var result = await _userManager.CreateAsync(user, model.Password);
+
+                if (result.Succeeded)
+                {
+                    _logger.LogInformation("User created a new account with password.");
+
+                    try
+                    {
+                        await _userManager.AddToRoleAsync(user, "User");
+                    }
+                    catch (Exception ex)
+                    {
+                        _logger.LogError($"Error assigning role: {ex.Message}");
+                    }
+
+                    await _signInManager.SignInAsync(user, isPersistent: false);
+                    await MergeSessionCartToUser(user, sessionId);
+
+                    TempData["Success"] = "Đăng ký thành công!";
+                    return RedirectToAction("Index", "Home", new { registerSuccess = true });
+                }
+
+                foreach (var error in result.Errors)
+                {
+                    ModelState.AddModelError(string.Empty, error.Description);
+                }
+            }
+
+            return View(model);
+        }
+
+        // GET: /Account/ChangePassword
+        [HttpGet]
+        public IActionResult ChangePassword()
+        {
+            return View();
+        }
+
+        // POST: /Account/ChangePassword
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> ChangePassword(ChangePasswordViewModel model)
+        {
             if (!ModelState.IsValid)
             {
                 return View(model);
             }
 
-            var user = new ApplicationUser
+            var user = await _userManager.GetUserAsync(User);
+            if (user == null)
             {
-                UserName = model.Email,
-                Email = model.Email,
-                FullName = model.FullName,
-                PhoneNumber = model.PhoneNumber,
-                CreatedDate = DateTime.Now,
-                IsActive = true
-            };
+                return RedirectToAction("Login");
+            }
 
-            var result = await _userManager.CreateAsync(user, model.Password);
+            var result = await _userManager.ChangePasswordAsync(user, model.CurrentPassword, model.NewPassword);
 
             if (result.Succeeded)
             {
-                _logger.LogInformation("User created a new account with password.");
-
-                // ✅ Assign User role
-                await _userManager.AddToRoleAsync(user, "User");
-
-                // Auto login after register
-                await _signInManager.SignInAsync(user, isPersistent: false);
-
-                // ✅ Merge session cart
-                await MergeSessionCartToUser();
-
-                TempData["Success"] = "Đăng ký thành công!";
-                return RedirectToAction("Login", "Account", new { registerSuccess = true });
+                await _signInManager.RefreshSignInAsync(user);
+                _logger.LogInformation("User changed their password successfully.");
+                TempData["Success"] = "Đổi mật khẩu thành công!";
+                return RedirectToAction("Index", "Profile");
             }
 
             foreach (var error in result.Errors)
@@ -133,66 +203,67 @@ namespace WebQuanLyBanQuanAo.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Logout()
         {
-            // ✅ LƯU SessionID trước khi logout (để có thể merge cart nếu login lại)
             var sessionId = HttpContext.Session.GetString("SessionID");
 
             await _signInManager.SignOutAsync();
             _logger.LogInformation("User logged out.");
 
-            // ✅ GIỮ LẠI SessionID sau khi logout (KHÔNG XÓA)
             if (!string.IsNullOrEmpty(sessionId))
             {
                 HttpContext.Session.SetString("SessionID", sessionId);
-                _logger.LogInformation($"Preserved SessionID after logout: {sessionId}");
             }
 
             return RedirectToAction("Index", "Home", new { logoutSuccess = true });
         }
 
         // GET: /Account/AccessDenied
+        [HttpGet]
         public IActionResult AccessDenied()
         {
-            return RedirectToAction("Login", "Account", new { error = Uri.EscapeDataString("Email hoặc mật khẩu không đúng") });
-           
+            return RedirectToAction("Login", "Account", new { error = "Bạn không có quyền truy cập trang này." });
+        }
+
+        [HttpGet]
+        public IActionResult Lockout()
+        {
+            return View();
         }
 
         // ============================================
-        // GOOGLE LOGIN
+        // EXTERNAL LOGIN (GOOGLE / FACEBOOK)
         // ============================================
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult ExternalLogin(string provider, string? returnUrl = null)
+        {
+            var redirectUrl = Url.Action(nameof(ExternalLoginCallback), "Account", new { returnUrl });
+            var properties = _signInManager.ConfigureExternalAuthenticationProperties(provider, redirectUrl);
+            return Challenge(properties, provider);
+        }
+
         [HttpGet]
         public IActionResult LoginWithGoogle(string? returnUrl = null)
         {
             var redirectUrl = Url.Action(nameof(ExternalLoginCallback), "Account", new { returnUrl });
-            var properties = _signInManager.ConfigureExternalAuthenticationProperties(
-                GoogleDefaults.AuthenticationScheme,
-                redirectUrl);
+            var properties = _signInManager.ConfigureExternalAuthenticationProperties(GoogleDefaults.AuthenticationScheme, redirectUrl);
             return Challenge(properties, GoogleDefaults.AuthenticationScheme);
         }
 
-        // ============================================
-        // FACEBOOK LOGIN
-        // ============================================
         [HttpGet]
         public IActionResult LoginWithFacebook(string? returnUrl = null)
         {
             var redirectUrl = Url.Action(nameof(ExternalLoginCallback), "Account", new { returnUrl });
-            var properties = _signInManager.ConfigureExternalAuthenticationProperties(
-                FacebookDefaults.AuthenticationScheme,
-                redirectUrl);
+            var properties = _signInManager.ConfigureExternalAuthenticationProperties(FacebookDefaults.AuthenticationScheme, redirectUrl);
             return Challenge(properties, FacebookDefaults.AuthenticationScheme);
         }
 
-        // ============================================
-        // EXTERNAL LOGIN CALLBACK
-        // ============================================
         [HttpGet]
         public async Task<IActionResult> ExternalLoginCallback(string? returnUrl = null, string? remoteError = null)
         {
             returnUrl = returnUrl ?? Url.Content("~/");
-
             if (remoteError != null)
             {
-                _logger.LogError($"Error from external provider: {remoteError}");
                 TempData["Error"] = $"Lỗi từ nhà cung cấp: {remoteError}";
                 return RedirectToAction(nameof(Login));
             }
@@ -200,148 +271,114 @@ namespace WebQuanLyBanQuanAo.Controllers
             var info = await _signInManager.GetExternalLoginInfoAsync();
             if (info == null)
             {
-                _logger.LogError("Error loading external login information.");
                 TempData["Error"] = "Không thể lấy thông tin đăng nhập.";
                 return RedirectToAction(nameof(Login));
             }
 
-            var result = await _signInManager.ExternalLoginSignInAsync(
-                info.LoginProvider,
-                info.ProviderKey,
-                isPersistent: false,
-                bypassTwoFactor: true);
+            string sessionId = HttpContext.Session.GetString("SessionID");
 
+            var result = await _signInManager.ExternalLoginSignInAsync(info.LoginProvider, info.ProviderKey, isPersistent: false, bypassTwoFactor: true);
             if (result.Succeeded)
             {
-                _logger.LogInformation($"User logged in with {info.LoginProvider} provider.");
-                await _signInManager.UpdateExternalAuthenticationTokensAsync(info);
+                _logger.LogInformation($"{info.LoginProvider} logged in.");
 
-                // ✅ Merge session cart
-                await MergeSessionCartToUser();
+                var user = await _userManager.FindByLoginAsync(info.LoginProvider, info.ProviderKey);
+                await MergeSessionCartToUser(user, sessionId);
 
-                // ✅ Check role and redirect
-                var existingUser = await _userManager.FindByLoginAsync(info.LoginProvider, info.ProviderKey);
-                if (existingUser != null && await _userManager.IsInRoleAsync(existingUser, "Admin"))
+                // Check Role for Redirection
+                if (user != null && await _userManager.IsInRoleAsync(user, "Admin"))
                 {
-                    return RedirectToAction("Index", "Admin");
+                    return RedirectToAction("Index", "Home", new { area = "Admin" });
                 }
 
                 return RedirectToLocal(returnUrl);
             }
-
             if (result.IsLockedOut)
             {
-                _logger.LogWarning("User account locked out.");
-                TempData["Error"] = "Tài khoản đã bị khóa.";
-                return RedirectToAction(nameof(Login));
+                return RedirectToAction(nameof(Lockout));
             }
-
-            var email = info.Principal.FindFirstValue(ClaimTypes.Email);
-            var name = info.Principal.FindFirstValue(ClaimTypes.Name);
-
-            if (string.IsNullOrEmpty(email))
+            else
             {
-                _logger.LogError("Email claim not received from external provider.");
-                TempData["Error"] = "Email không được cung cấp từ nhà cung cấp.";
-                return RedirectToAction(nameof(Login));
-            }
+          
+                var email = info.Principal.FindFirstValue(ClaimTypes.Email);
+                var name = info.Principal.FindFirstValue(ClaimTypes.Name);
 
-            var user = await _userManager.FindByEmailAsync(email);
-
-            if (user == null)
-            {
-                user = new ApplicationUser
+                if (string.IsNullOrEmpty(email))
                 {
-                    UserName = email,
-                    Email = email,
-                    FullName = name ?? email,
-                    EmailConfirmed = true,
-                    CreatedDate = DateTime.Now,
-                    IsActive = true
-                };
-
-                var createResult = await _userManager.CreateAsync(user);
-                if (!createResult.Succeeded)
-                {
-                    _logger.LogError("Failed to create user from external login.");
-                    TempData["Error"] = "Không thể tạo tài khoản: " + string.Join(", ", createResult.Errors.Select(e => e.Description));
+                    TempData["Error"] = "Email không được cung cấp từ nhà cung cấp.";
                     return RedirectToAction(nameof(Login));
                 }
 
-                await _userManager.AddToRoleAsync(user, "User");
-                _logger.LogInformation($"User created an account using {info.LoginProvider} provider.");
+                var user = await _userManager.FindByEmailAsync(email);
+                if (user == null)
+                {
+                    user = new ApplicationUser
+                    {
+                        UserName = email,
+                        Email = email,
+                        FullName = name ?? email,
+                        EmailConfirmed = true,
+                        CreatedDate = DateTime.Now,
+                        IsActive = true
+                    };
+                    var createResult = await _userManager.CreateAsync(user);
+                    if (!createResult.Succeeded)
+                    {
+                        TempData["Error"] = "Không thể tạo tài khoản: " + string.Join(", ", createResult.Errors.Select(e => e.Description));
+                        return RedirectToAction(nameof(Login));
+                    }
+
+                    await _userManager.AddToRoleAsync(user, "User");
+                }
+
+                var addLoginResult = await _userManager.AddLoginAsync(user, info);
+                if (addLoginResult.Succeeded)
+                {
+                    await _signInManager.SignInAsync(user, isPersistent: false);
+                    _logger.LogInformation($"User created an account using {info.LoginProvider} provider.");
+
+                    await MergeSessionCartToUser(user, sessionId);
+
+                    return RedirectToLocal(returnUrl);
+                }
+
+                TempData["Error"] = "Không thể liên kết tài khoản.";
+                return RedirectToAction(nameof(Login));
             }
-
-            var addLoginResult = await _userManager.AddLoginAsync(user, info);
-            if (addLoginResult.Succeeded)
-            {
-                await _signInManager.SignInAsync(user, isPersistent: false);
-                await _signInManager.UpdateExternalAuthenticationTokensAsync(info);
-
-                _logger.LogInformation($"User account linked to {info.LoginProvider} provider.");
-
-                // ✅ Merge session cart
-                await MergeSessionCartToUser();
-
-                TempData["Success"] = $"Đăng nhập thành công với {info.LoginProvider}!";
-                return RedirectToLocal(returnUrl);
-            }
-
-            _logger.LogError("Failed to link external login.");
-            TempData["Error"] = "Không thể liên kết tài khoản.";
-            return RedirectToAction(nameof(Login));
         }
 
-        // ============================================
-        // HELPER METHODS
-        // ============================================
 
-        /// <summary>
-        /// ✅ FIXED: Merge Session Cart to User Cart
-        /// Gọi khi: Login, Register, External Login
-        /// </summary>
-        private async Task MergeSessionCartToUser()
+        private async Task MergeSessionCartToUser(ApplicationUser user = null, string explicitSessionId = null)
         {
             try
             {
-                var sessionId = HttpContext.Session.GetString("SessionID");
-                var userId = _userManager.GetUserId(User);
+                var sessionId = explicitSessionId ?? HttpContext.Session.GetString("SessionID");
+                var userId = user?.Id ?? _userManager.GetUserId(User);
 
-                _logger.LogInformation($"[MergeCart] SessionID: {sessionId}, UserID: {userId}");
+                if (string.IsNullOrEmpty(userId) && User.Identity.IsAuthenticated)
+                {
+                    userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+                }
 
                 if (!string.IsNullOrEmpty(sessionId) && !string.IsNullOrEmpty(userId))
                 {
-                    _logger.LogInformation($"[MergeCart] Starting merge from session {sessionId} to user {userId}");
-
                     await _cartService.MergeSessionCartToUserAsync(sessionId, userId);
-
-                    // ✅ CHỈ XÓA SessionID SAU KHI MERGE THÀNH CÔNG
                     HttpContext.Session.Remove("SessionID");
-
-                    _logger.LogInformation($"[MergeCart] ✅ Successfully merged and removed SessionID");
-                }
-                else
-                {
-                    _logger.LogInformation($"[MergeCart] ⚠️ No merge needed (SessionID or UserID missing)");
                 }
             }
             catch (Exception ex)
             {
-                _logger.LogError($"[MergeCart] ❌ Error: {ex.Message}");
-                _logger.LogError($"[MergeCart] Stack: {ex.StackTrace}");
+                _logger.LogError(ex, "Error merging cart.");
             }
         }
 
-        /// <summary>
-        /// Redirect to local URL safely
-        /// </summary>
-        private IActionResult RedirectToLocal(string? returnUrl)
+        private IActionResult RedirectToLocal(string returnUrl)
         {
-            if (!string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl))
+            if (Url.IsLocalUrl(returnUrl))
             {
                 return Redirect(returnUrl);
             }
-            return RedirectToAction("Index", "Home");
+            return RedirectToAction(nameof(Controllers.HomeController.Index), "Home");
         }
     }
 }

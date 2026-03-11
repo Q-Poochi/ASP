@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\ASP.net\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj": {}
+    "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj": {}
   },
   "projects": {
-    "C:\\ASP.net\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj": {
+    "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\ASP.net\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj",
+        "projectUniqueName": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj",
         "projectName": "WebQuanLyBanQuanAo",
-        "projectPath": "C:\\ASP.net\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj",
+        "projectPath": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj",
         "packagesPath": "C:\\Users\\ADMIN\\.nuget\\packages\\",
-        "outputPath": "C:\\ASP.net\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\obj\\",
+        "outputPath": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -26,6 +26,7 @@
         ],
         "sources": {
           "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -44,7 +45,7 @@
           "auditLevel": "low",
           "auditMode": "direct"
         },
-        "SdkAnalysisLevel": "9.0.300"
+        "SdkAnalysisLevel": "10.0.100"
       },
       "frameworks": {
         "net6.0": {
@@ -72,7 +73,7 @@
             },
             "Microsoft.Build.Tasks.Core": {
               "target": "Package",
-              "version": "[17.14.28, )"
+              "version": "[17.8.3, )"
             },
             "Microsoft.EntityFrameworkCore": {
               "target": "Package",
@@ -98,7 +99,7 @@
             },
             "X.PagedList.Mvc.Core": {
               "target": "Package",
-              "version": "[10.5.9, )"
+              "version": "[8.4.0, )"
             }
           },
           "imports": [
@@ -120,7 +121,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.308\\RuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.103\\RuntimeIdentifierGraph.json"
         }
       }
     }

@@ -1,0 +1,145 @@
+﻿@model IEnumerable<WebQuanLyBanQuanAo.Models.EF.TbQuangCao>
+
+@{
+    ViewData["Title"] = "Danh sách quảng cáo";
+    Layout = "~/Areas/admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<section class="content-header">
+    <div class="container-fluid">
+        <div class="row mb-2">
+            <div class="col-sm-6">
+                <h1>Quản lý Quảng Cáo / Banner</h1>
+            </div>
+            <div class="col-sm-6 text-right">
+                <a asp-action="Add" class="btn btn-primary">
+                    <i class="fas fa-plus"></i> Thêm mới
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="content">
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">Danh sách hiện có</h3>
+        </div>
+        <div class="card-body">
+            <table class="table table-hover table-bordered text-center">
+                <thead>
+                    <tr>
+                        <th>STT</th>
+                        <th>Hình ảnh</th>
+                        <th>Tiêu đề</th>
+                        <th>Ngày tạo</th>
+                        <th>Hiển thị</th>
+                        <th style="width:150px;">Chức năng</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        var i = 1;
+                        foreach (var item in Model)
+                        {
+                            <tr id="trow_@item.Id">
+                                <td>@i</td>
+                                <td>
+                                    @if (!string.IsNullOrEmpty(item.Image))
+                                    {
+                                        <img src="@item.Image" width="100" style="border-radius:5px;" />
+                                    }
+                                </td>
+                                <td>@item.Title</td>
+                                <td>@item.CreateDate?.ToString("dd/MM/yyyy")</td>
+
+                                <td>
+                                    <a href="#" class="btnActive" data-id="@item.Id">
+                                        @if (item.IsActive)
+                                        {
+                                            <i class="fas fa-check-circle text-success"></i>
+                                        }
+                                        else
+                                        {
+                                            <i class="fas fa-times-circle text-danger"></i>
+                                        }
+                                    </a>
+                                </td>
+
+                                <td>
+                                    <a href="/admin/quangcao/edit/@item.Id" class="btn btn-sm btn-warning">Sửa</a>
+                                    <a href="#" data-id="@item.Id" class="btn btn-sm btn-danger btnDelete">Xóa</a>
+                                </td>
+                            </tr>
+                            i++;
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="6" class="text-center text-muted">Chưa có bản ghi nào !!!</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+
+            // --- XỬ LÝ SỰ KIỆN XÓA ---
+            $('body').on('click', '.btnDelete', function (e) {
+                e.preventDefault();
+                var id = $(this).data("id");
+
+                // Hỏi trước khi xóa
+                if (confirm('Bạn có muốn xóa bản ghi này không?')) {
+                    $.ajax({
+                        url: '/admin/quangcao/delete',
+                        type: 'POST',
+                        data: { id: id },
+                        success: function (rs) {
+                            if (rs.success) {
+                                $('#trow_' + id).remove(); // Xóa dòng HTML
+                            } else {
+                                alert("Xóa thất bại!");
+                            }
+                        },
+                        error: function () {
+                            alert("Lỗi hệ thống! Vui lòng thử lại.");
+                        }
+                    });
+                }
+            });
+
+            // --- XỬ LÝ SỰ KIỆN ẨN/HIỆN (ISACTIVE) ---
+            $('body').on('click', '.btnActive', function (e) {
+                e.preventDefault();
+                var btn = $(this);
+                var id = btn.data("id");
+
+                $.ajax({
+                    url: '/admin/quangcao/isactive',
+                    type: 'POST',
+                    data: { id: id },
+                    success: function (rs) {
+                        if (rs.success) {
+                            // Đổi icon dựa trên trạng thái mới
+                            if (rs.isActive) {
+                                btn.html('<i class="fas fa-check-circle text-success"></i>');
+                            } else {
+                                btn.html('<i class="fas fa-times-circle text-danger"></i>');
+                            }
+                        } else {
+                            alert("Lỗi cập nhật trạng thái!");
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+}

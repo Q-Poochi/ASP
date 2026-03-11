@@ -6,7 +6,7 @@ using System.Security.Cryptography;
 using System.Text;
 using Microsoft.AspNetCore.Http;
 
-namespace WebQuanLyBanQuanAo.Services // Đổi namespace theo dự án của bạn
+namespace WebQuanLyBanQuanAo.Services 
 {
     public class VnPayLibrary
     {

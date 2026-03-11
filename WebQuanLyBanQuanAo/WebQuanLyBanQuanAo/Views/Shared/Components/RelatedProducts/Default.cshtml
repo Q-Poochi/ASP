@@ -172,7 +172,7 @@
                     ?? product.Image
                     ?? "/images/no-image.png";
 
-                    var lowestPrice = product.LowestPrice;
+                    var lowestPrice = product.Price;
                     var hasDiscount = product.PriceSale.HasValue && product.PriceSale < lowestPrice;
                     var discountAmount = hasDiscount ? lowestPrice - product.PriceSale.Value : 0;
                     var isNew = product.CreateDate.HasValue && (DateTime.Now - product.CreateDate.Value).TotalDays <= 7;

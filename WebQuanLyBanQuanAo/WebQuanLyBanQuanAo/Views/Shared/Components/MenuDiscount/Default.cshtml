@@ -1,0 +1,110 @@
+﻿@model IEnumerable<WebQuanLyBanQuanAo.Models.EF.TbDiscount>
+
+@if (Model != null && Model.Any())
+{
+    <div class="discount_section" style="padding: 50px 0; background-color: #f8f9fa;">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center mb-4">
+                    <h2 style="font-weight: 800; text-transform: uppercase; color: #333;">Ưu đãi nổi bật</h2>
+                    <p class="text-muted">Săn ngay mã giảm giá hấp dẫn dành riêng cho bạn</p>
+                </div>
+            </div>
+            <div class="row">
+                @foreach (var item in Model)
+                {
+                    // --- XỬ LÝ HIỂN THỊ TIÊU ĐỀ ---
+                    string title = "";
+                    string desc = "";
+                    if (item.Type == 1) // Giả sử 1 là %
+                    {
+                        title = $"Giảm {item.Value.ToString("N0")}%";
+                        desc = $"Tối đa {item.MaxDiscountAmount?.ToString("N0") ?? "KGH"}đ";
+                    }
+                    else // 2 là tiền mặt
+                    {
+                        // Chuyển 100000 -> 100K cho gọn
+                        title = $"Voucher {item.Value / 1000}K";
+                        desc = $"Giảm trực tiếp {item.Value.ToString("N0")}đ";
+                    }
+
+                    // Xử lý điều kiện
+                    string condition = item.MinOrderAmount > 0
+                    ? $"Đơn từ {item.MinOrderAmount?.ToString("N0")}đ"
+                    : "Cho mọi đơn hàng";
+
+                    <div class="col-lg-3 col-md-6 mb-4">
+                        <div class="card h-100 shadow-sm border-0" style="border-radius: 8px; transition: transform 0.3s;">
+                            <div class="card-body p-4 d-flex flex-column">
+                                <h5 class="card-title font-weight-bold text-dark mb-1" style="font-size: 1.2rem;">
+                                    @title
+                                </h5>
+
+                                <span class="badge badge-light text-secondary border mb-3 align-self-start">
+                                    @item.Code
+                                </span>
+
+                                <p class="card-text text-muted small mb-2 flex-grow-1">
+                                    @desc <br />
+                                    <span class="text-info"><i class="fas fa-info-circle"></i> @condition</span>
+                                </p>
+
+                                <hr style="margin: 10px 0; border-top: 1px dashed #ddd;">
+
+                                <div class="d-flex justify-content-between align-items-end">
+                                    <div class="text-left">
+                                        <small class="text-secondary d-block" style="font-size: 11px;">HSD:</small>
+                                        <small class="text-dark font-weight-bold">
+                                            @(item.EndDate.HasValue? item.EndDate.Value.ToString("dd/MM/yyyy") : "Vô thời hạn")
+                                        </small>
+                                    </div>
+
+                                    <button class="btn btn-dark btn-sm px-3 copy-btn"
+                                            data-code="@item.Code"
+                                            style="border-radius: 4px; font-size: 12px; font-weight: 600;">
+                                        Dùng mã
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+        }
+    </style>
+
+    <script>
+        // Script copy mã voucher vào clipboard
+        document.addEventListener("DOMContentLoaded", function() {
+            var copyBtns = document.querySelectorAll('.copy-btn');
+            copyBtns.forEach(function(btn) {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    var code = this.getAttribute('data-code');
+
+                    // Copy
+                    navigator.clipboard.writeText(code).then(() => {
+                        // Hiệu ứng đổi nút
+                        var originalText = this.innerText;
+                        this.innerText = "Đã lưu";
+                        this.classList.remove('btn-dark');
+                        this.classList.add('btn-success');
+
+                        setTimeout(() => {
+                            this.innerText = originalText;
+                            this.classList.remove('btn-success');
+                            this.classList.add('btn-dark');
+                        }, 2000);
+                    });
+                });
+            });
+        });
+    </script>
+}

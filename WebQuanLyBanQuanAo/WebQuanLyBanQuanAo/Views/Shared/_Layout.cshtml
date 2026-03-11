@@ -1,11 +1,11 @@
 ﻿<!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>Colo</title>
+    <title>Colo Shop</title>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="description" content="Colo Template">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Colo Shop Template">
 
     <link rel="stylesheet" type="text/css" href="~/Content/Assets/styles/bootstrap4/bootstrap.min.css">
     <link rel="stylesheet" type="text/css" href="~/Content/Assets/plugins/OwlCarousel2-2.2.1/owl.carousel.css">
@@ -15,19 +15,23 @@
     <link rel="stylesheet" type="text/css" href="~/Content/Assets/styles/responsive.css">
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
 
+    @await RenderSectionAsync("Styles", required: false)
+
     <style>
+        /* ================= CUSTOM CSS OVERRIDES ================= */
         body {
             overflow-x: hidden;
-           
             margin: 0;
             padding: 0;
         }
-        /* ================= TOP BAR ================= */
-         .top_nav {
+
+        /* Top Bar */
+        .top_nav {
             background: #1e1e27 !important;
             padding: 10px 0 !important;
             font-size: 12px !important;
@@ -43,7 +47,7 @@
             text-transform: uppercase !important;
             font-size: 12px !important;
         }
-        
+
         .top_nav_menu {
             display: flex !important;
             list-style: none !important;
@@ -53,67 +57,7 @@
             justify-content: flex-end !important;
         }
 
-            .top_nav_menu > li {
-                position: relative !important;
-            } 
-
-               /*  .top_nav_menu > li > a {
-                    color: #fff !important;
-                    text-decoration: none !important;
-                    text-transform: uppercase !important;
-                    font-size: 12px !important;
-                    display: flex !important;
-                    align-items: center !important;
-                    gap: 5px !important;
-                } */
-
-                  /*   .top_nav_menu > li > a:hover {
-                        color: #fe4c50 !important;
-                    }
- */
-       /*  .currency_selection,
-        .language_selection,
-        .account_selection {
-            position: absolute !important;
-            top: 100% !important;
-            right: 0 !important;
-            background: red !important;
-            min-width: 120px !important;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.15) !important;
-            list-style: none !important;
-            padding: 10px 0 !important;
-            margin-top: 10px !important;
-            opacity: 0 !important;
-            visibility: hidden !important;
-            transition: all 0.3s !important;
-        } */
-
-      /*   .top_nav_menu > li:hover .currency_selection,
-        .top_nav_menu > li:hover .language_selection,
-        .top_nav_menu > li:hover .account_selection {
-            opacity: 1 !important;
-            visibility: visible !important;
-        }
-
-        .currency_selection li a,
-        .language_selection li a,
-        .account_selection li a {
-            display: block !important;
-            padding: 8px 20px !important;
-            color: #1e1e27 !important;
-            text-decoration: none !important;
-            font-size: 13px !important;
-            text-transform: uppercase !important;
-        }
-
-            .currency_selection li a:hover,
-            .language_selection li a:hover,
-            .account_selection li a:hover {
-                background: #f9f9f9 !important;
-                color: #fe4c50 !important;
-            } */
-
-        /* ================= HEADER FIXED ================= */
+        /* Header Fixed */
         .header {
             position: fixed !important;
             top: 40px !important;
@@ -131,13 +75,8 @@
             background: transparent !important;
         }
 
-        .header .container {
+        .header .container, .header .row {
             height: 100%;
-        }
-
-        .header .row {
-            height: 100%;
-            margin: 0;
         }
 
         .header .col-lg-12 {
@@ -152,7 +91,6 @@
         .logo_container {
             position: relative !important;
             top: auto !important;
-            transform: none !important;
             height: auto !important;
             flex-shrink: 0;
             margin-right: 30px;
@@ -169,7 +107,7 @@
                     color: #fe4c50;
                 }
 
-        /* Menu Wrapper */
+        /* Navbar & User Menu */
         .navbar {
             position: relative !important;
             top: auto !important;
@@ -182,7 +120,6 @@
             width: auto !important;
         }
 
-        /* ================= USER MENU & ICONS ================= */
         .navbar_user {
             display: flex !important;
             align-items: center !important;
@@ -191,13 +128,13 @@
             gap: 25px !important;
             list-style: none !important;
             padding: 0 !important;
-            margin-bottom: 0 !important;
+            margin-bottom: 0px !important;
         }
 
             .navbar_user > li {
                 display: flex !important;
                 align-items: center !important;
-                height: auto !important;
+                height: 50px !important;
                 margin: 0 !important;
                 position: relative !important;
             }
@@ -215,11 +152,7 @@
                         color: #fe4c50 !important;
                     }
 
-                    .navbar_user > li > a i.fa-search {
-                        font-size: 18px !important;
-                    }
-
-        /* ================= USER DROPDOWN ================= */
+        /* User Dropdown */
         .user-dropdown {
             position: relative !important;
         }
@@ -235,14 +168,6 @@
                 transition: color 0.2s !important;
             }
 
-                .user-dropdown > a:hover {
-                    color: #fe4c50 !important;
-                }
-
-                .user-dropdown > a i.fa-user-circle {
-                    font-size: 20px !important;
-                }
-
         .user-name-display {
             display: inline-block !important;
             max-width: 120px !important;
@@ -253,11 +178,6 @@
             white-space: nowrap !important;
         }
 
-        .user-dropdown > a i.fa-angle-down {
-            font-size: 12px !important;
-        }
-
-        /* ================= USER DROPDOWN MENU ================= */
         .user-dropdown-menu {
             position: absolute !important;
             top: 100% !important;
@@ -281,67 +201,31 @@
             margin-top: 8px !important;
         }
 
-        .user-dropdown-menu li {
+        .user-dropdown-menu li a, .user-dropdown-menu li button {
             display: block !important;
-            margin: 0 !important;
             width: 100% !important;
+            padding: 12px 20px !important;
+            text-align: left !important;
+            color: #333 !important;
+            background: transparent !important;
+            border: none !important;
+            cursor: pointer !important;
+            font-size: 14px !important;
+            transition: all 0.2s !important;
+            text-decoration: none !important;
         }
 
-            .user-dropdown-menu li a,
-            .user-dropdown-menu li button {
-                display: block !important;
-                width: 100% !important;
-                padding: 12px 20px !important;
-                text-align: left !important;
-                color: #333 !important;
-                background: transparent !important;
-                border: none !important;
-                cursor: pointer !important;
-                font-size: 14px !important;
-                transition: all 0.2s !important;
-                text-decoration: none !important;
+            .user-dropdown-menu li a:hover, .user-dropdown-menu li button:hover {
+                color: #fe4c50 !important;
+                background: #f9f9f9 !important;
             }
 
-                .user-dropdown-menu li a:hover,
-                .user-dropdown-menu li button:hover {
-                    color: #fe4c50 !important;
-                    background: #f9f9f9 !important;
-                }
-
-            .user-dropdown-menu li i {
-                margin-right: 10px !important;
-                width: 18px !important;
-                text-align: center !important;
-            }
-
-        .user-dropdown-menu form {
-            margin: 0 !important;
-            padding: 0 !important;
-        }
-
-        /* ================= CART ================= */
+        /* Cart & Wishlist Badges */
         .checkout {
             display: flex !important;
             align-items: center !important;
             margin-left: 15px !important;
         }
-
-            .checkout a {
-                display: flex !important;
-                align-items: center !important;
-                position: relative !important;
-                color: #1e1e27 !important;
-                text-decoration: none !important;
-                transition: color 0.2s !important;
-            }
-
-                .checkout a:hover {
-                    color: #fe4c50 !important;
-                }
-
-                .checkout a i.fa-shopping-cart {
-                    font-size: 20px !important;
-                }
 
         .checkout_items {
             position: absolute !important;
@@ -361,18 +245,17 @@
             line-height: 1 !important;
         }
 
-        /* ================= CONTENT SPACING - FIX ĐÂY ================= */
+        /* Spacing & Layout */
         .super_container {
-            padding-top: 0px !important; /* Khớp với header height */ /*Giảm độ cao chj da đen*/
+            padding-top: 0px !important;
             margin-top: 0 !important;
             min-height: 100vh;
             width: 100%;
         }
 
-        /* ================= MAIN SLIDER - FIX ĐÂY ================= */
         .main_slider {
             width: 100%;
-            height: 600px !important; /* Chiều cao cố định */
+            height: 600px !important;
             background-size: cover !important;
             background-position: center !important;
             background-repeat: no-repeat !important;
@@ -385,27 +268,143 @@
             height: 100%;
         }
 
-        /* ================= RESPONSIVE ================= */
+        /* Search Overlay Styles */
+        .search_overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            z-index: 99999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            overflow-y: auto;
+        }
+
+            .search_overlay.active {
+                opacity: 1;
+                visibility: visible;
+            }
+
+        .search_container {
+            max-width: 800px;
+            margin: 100px auto;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        .close_search {
+            position: absolute;
+            top: -50px;
+            right: 0;
+            font-size: 30px;
+            cursor: pointer;
+            color: #333;
+        }
+
+        .search_input_box {
+            position: relative;
+            border-bottom: 2px solid #333;
+        }
+
+        .search_input {
+            width: 100%;
+            border: none;
+            background: transparent;
+            font-size: 24px;
+            padding: 15px 50px;
+            outline: none;
+        }
+
+        .search_icon_input {
+            position: absolute;
+            top: 20px;
+            left: 10px;
+            font-size: 20px;
+            color: #999;
+        }
+
+        .btn_clear {
+            position: absolute;
+            top: 20px;
+            right: 10px;
+            border: none;
+            background: none;
+            color: #999;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        /* Search Result Styles */
+        .search_results_container {
+            margin-top: 30px;
+        }
+
+        .search_header {
+            font-size: 14px;
+            color: #999;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .search_item {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+            transition: background 0.2s;
+            text-decoration: none !important;
+            color: #333;
+        }
+
+            .search_item:hover {
+                background: #f9f9f9;
+            }
+
+            .search_item img {
+                width: 60px;
+                height: 60px;
+                object-fit: cover;
+                border-radius: 4px;
+                margin-right: 15px;
+            }
+
+        .search_info h6 {
+            margin: 0 0 5px;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .search_price {
+            font-size: 14px;
+            color: #fe4c50;
+            font-weight: bold;
+        }
+
+            .search_price del {
+                color: #999;
+                font-weight: normal;
+                font-size: 12px;
+                margin-right: 5px;
+            }
+
+        /* Responsive */
         @@media (max-width: 991px) {
-            .navbar_user
+            .navbar_user {
+                display: none !important;
+            }
 
-        {
-            display: none !important;
-        }
-
-        .main_slider {
-            height: 400px !important;
-        }
-
+            .main_slider {
+                height: 400px !important;
+            }
         }
 
         @@media (max-width: 576px) {
-            .main_slider
-
-        {
-            height: 300px !important;
-        }
-
+            .main_slider {
+                height: 300px !important;
+            }
         }
     </style>
 </head>
@@ -418,35 +417,35 @@
                 <div class="container">
                     <div class="row">
                         <div class="col-md-6">
-                            <div class="top_nav_left">free shipping on all u.s orders over $50</div>
+                            <div class="top_nav_left">FREE SHIPPING ON ALL U.S ORDERS OVER $50</div>
                         </div>
                         <div class="col-md-6 text-right">
                             <div class="top_nav_right">
                                 <ul class="top_nav_menu">
-
-                                    <!-- Currency / Language / My Account -->
-
-                                    
-                                   
                                 </ul>
                             </div>
-                        </div>  
+                        </div>
                     </div>
                 </div>
             </div>
+
             <div class="main_nav_container">
                 <div class="container">
                     <div class="row">
                         <div class="col-lg-12 text-right">
                             <div class="logo_container">
-                                <a href="/">colo<span>shop</span></a>
+                                <a href="/">COLO<span>SHOP</span></a>
                             </div>
                             <nav class="navbar">
                                 @await Component.InvokeAsync("MenuTop")
-                                <ul class="navbar_user">
-                                    <li><a href="#"><i class="fa fa-search" aria-hidden="true"></i></a></li>
 
-                                    @* ================= USER MENU - INLINE ================= *@
+                                <ul class="navbar_user">
+                                    <li class="search_icon_trigger">
+                                        <a href="javascript:void(0)" onclick="openSearch()">
+                                            <i class="fa fa-search" aria-hidden="true"></i>
+                                        </a>
+                                    </li>
+
                                     @if (User.Identity?.IsAuthenticated == true)
                                     {
                                         <li class="user-dropdown">
@@ -456,14 +455,12 @@
                                                 <i class="fa fa-angle-down" aria-hidden="true"></i>
                                             </a>
                                             <ul class="user-dropdown-menu">
-                                                <li><a href="/Account/Profile"><i class="fa fa-user"></i> Hồ sơ</a></li>
-                                                <li><a href="/Order/MyOrders"><i class="fa fa-shopping-bag"></i> Đơn hàng</a></li>
+                                                <li><a href="/Profile"><i class="fa fa-user"></i> Thông tin cá nhân</a></li>
+                                                <li><a href="/Orders"><i class="fa fa-history"></i> Lịch sử đơn hàng</a></li>
                                                 <li>
                                                     <form asp-controller="Account" asp-action="Logout" method="post">
                                                         @Html.AntiForgeryToken()
-                                                        <button type="submit">
-                                                            <i class="fa fa-sign-out"></i> Đăng xuất
-                                                        </button>
+                                                        <button type="submit"><i class="fa fa-sign-out"></i> Đăng xuất</button>
                                                     </form>
                                                 </li>
                                             </ul>
@@ -485,12 +482,20 @@
                                     }
 
                                     <li class="checkout">
+                                        <a href="/Wishlist">
+                                            <i class="fa fa-heart" aria-hidden="true"></i>
+                                            <span id="wishlist_count" class="checkout_items">0</span>
+                                        </a>
+                                    </li>
+
+                                    <li class="checkout">
                                         <a href="/Cart">
                                             <i class="fa fa-shopping-cart" aria-hidden="true"></i>
                                             <span id="checkout_items" class="checkout_items">0</span>
                                         </a>
                                     </li>
                                 </ul>
+
                                 <div class="hamburger_container">
                                     <i class="fa fa-bars" aria-hidden="true"></i>
                                 </div>
@@ -502,7 +507,6 @@
         </header>
 
         <div class="fs_menu_overlay"></div>
-
         <div class="hamburger_menu">
             <div class="hamburger_close"><i class="fa fa-times" aria-hidden="true"></i></div>
             <div class="hamburger_menu_content text-right">
@@ -555,7 +559,7 @@
                         <div class="benefit_item d-flex flex-row align-items-center">
                             <div class="benefit_icon"><i class="fa fa-truck" aria-hidden="true"></i></div>
                             <div class="benefit_content">
-                                <h6>free shipping</h6>
+                                <h6>FREE SHIPPING</h6>
                                 <p>Suffered Alteration in Some Form</p>
                             </div>
                         </div>
@@ -564,7 +568,7 @@
                         <div class="benefit_item d-flex flex-row align-items-center">
                             <div class="benefit_icon"><i class="fa fa-money" aria-hidden="true"></i></div>
                             <div class="benefit_content">
-                                <h6>cash on delivery</h6>
+                                <h6>CASH ON DELIVERY</h6>
                                 <p>The Internet Tend To Repeat</p>
                             </div>
                         </div>
@@ -573,7 +577,7 @@
                         <div class="benefit_item d-flex flex-row align-items-center">
                             <div class="benefit_icon"><i class="fa fa-undo" aria-hidden="true"></i></div>
                             <div class="benefit_content">
-                                <h6>45 days return</h6>
+                                <h6>45 DAYS RETURN</h6>
                                 <p>Making it Look Like Readable</p>
                             </div>
                         </div>
@@ -582,7 +586,7 @@
                         <div class="benefit_item d-flex flex-row align-items-center">
                             <div class="benefit_icon"><i class="fa fa-clock-o" aria-hidden="true"></i></div>
                             <div class="benefit_content">
-                                <h6>opening all week</h6>
+                                <h6>OPENING ALL WEEK</h6>
                                 <p>8AM - 09PM</p>
                             </div>
                         </div>
@@ -596,12 +600,36 @@
                 <div class="row">
                     <div class="col-lg-12">
                         <div class="footer_nav_container">
-                            <div class="cr">©2025 All Rights Reserverd.</div>
+                            <div class="cr">©2025 All Rights Reserved.</div>
                         </div>
                     </div>
                 </div>
             </div>
         </footer>
+        <partial name="_Footer" />
+
+        <div id="search_overlay" class="search_overlay">
+            <div class="search_container">
+                <div class="close_search" onclick="closeSearch()">
+                    <i class="fa fa-times"></i>
+                </div>
+                <div class="search_input_box">
+                    <form action="/Product/Search" method="get" id="search_form">
+                        <i class="fa fa-search search_icon_input"></i>
+                        <input type="text" name="keyword" id="txtKeyword" class="search_input" placeholder="Tìm kiếm sản phẩm (Ví dụ: Áo phông...)" autocomplete="off">
+                        <button type="button" class="btn_clear" onclick="clearSearch()" style="display:none">Xóa</button>
+                    </form>
+                </div>
+                <div class="search_results_container" id="search_results_box" style="display:none;">
+                    <div class="search_header">Sản phẩm gợi ý</div>
+                    <div class="search_list" id="search_list_data"></div>
+                    <div class="view_all_result text-center mt-3">
+                        <a href="javascript:void(0)" onclick="$('#search_form').submit()" class="btn btn-outline-dark btn-sm">Xem tất cả kết quả</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
     </div>
 
     <script src="~/Content/Assets/js/jquery-3.2.1.min.js"></script>
@@ -616,59 +644,7 @@
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
     <script>
-
-         $(document).ready(function() {
-        // ⭐ XỬ LÝ THÔNG BÁO ĐĂNG NHẬP THÀNH CÔNG
-        var urlParams = new URLSearchParams(window.location.search);
-
-        // Đăng nhập thành công
-        if (urlParams.get('loginSuccess') === 'true') {
-            Swal.fire({
-                icon: 'success',
-                title: 'Thành công!',
-                text: 'Đăng nhập thành công! Chào mừng bạn trở lại.',
-                confirmButtonColor: '#28a745',
-                timer: 2500,
-                timerProgressBar: true
-            });
-            // Xóa parameter
-            window.history.replaceState({}, document.title, window.location.pathname);
-        }
-
-        // Đăng ký thành công
-        if (urlParams.get('registerSuccess') === 'true') {
-            Swal.fire({
-                icon: 'success',
-                title: 'Chúc mừng!',
-                text: 'Đăng ký tài khoản thành công!',
-                confirmButtonColor: '#28a745',
-                timer: 2500
-            });
-            window.history.replaceState({}, document.title, window.location.pathname);
-        }
-
-        // Đăng xuất thành công
-        if (urlParams.get('logoutSuccess') === 'true') {
-            Swal.fire({
-                icon: 'info',
-                title: 'Tạm biệt!',
-                text: 'Đăng xuất thành công. Hẹn gặp lại!',
-                confirmButtonColor: '#007bff',
-                timer: 2000
-            });
-            window.history.replaceState({}, document.title, window.location.pathname);
-        }
-
-        // Lỗi chung
-        if (urlParams.get('error') !== null) {
-            Swal.fire({
-                icon: 'error',
-                title: 'Lỗi!',
-                text: decodeURIComponent(urlParams.get('error')),
-                confirmButtonColor: '#dc3545'
-            });
-            window.history.replaceState({}, document.title, window.location.pathname);
-        }
+        // ================= GLOBAL CONFIGURATION =================
         toastr.options = {
             "closeButton": true,
             "progressBar": true,
@@ -676,10 +652,39 @@
             "timeOut": "3000"
         };
 
-        $(document).ready(function() {
-            updateCartCount();
-            setInterval(updateCartCount, 30000);
-        });
+        // Hàm format tiền tệ VNĐ
+        function formatMoney(amount) {
+            return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(amount);
+        }
+
+        // ================= SEARCH FUNCTIONS =================
+        function openSearch() {
+            $('#search_overlay').addClass('active');
+            setTimeout(() => $('#txtKeyword').focus(), 300);
+        }
+
+        function closeSearch() {
+            $('#search_overlay').removeClass('active');
+        }
+
+        function clearSearch() {
+            $('#txtKeyword').val('').focus();
+            $('#search_results_box').hide();
+            $('.btn_clear').hide();
+        }
+
+        // ================= CART & WISHLIST FUNCTIONS =================
+        function updateWishlistCount() {
+            $.ajax({
+                url: '/Wishlist/GetCount',
+                type: 'GET',
+                success: function(data) {
+                    if (data && typeof data.count !== 'undefined') {
+                        $('#wishlist_count').text(data.count);
+                    }
+                }
+            });
+        }
 
         function updateCartCount() {
             $.ajax({
@@ -688,11 +693,10 @@
                 success: function(data) {
                     if (data && typeof data.count !== 'undefined') {
                         $('#checkout_items').text(data.count);
+                        // Animation bounce
                         if (data.count > 0) {
                             $('#checkout_items').addClass('bounce');
-                            setTimeout(function() {
-                                $('#checkout_items').removeClass('bounce');
-                            }, 600);
+                            setTimeout(function() { $('#checkout_items').removeClass('bounce'); }, 600);
                         }
                     }
                 },
@@ -701,8 +705,114 @@
                 }
             });
         }
-    </script>
-    @await RenderSectionAsync("Scripts", required: false)
 
+        // Exposed function for HTML onclick events
+        function AddToWishlist(id) {
+            $.ajax({
+                url: '/Wishlist/Toggle',
+                type: 'POST',
+                data: { productId: id },
+                success: function (res) {
+                    if (res.success) {
+                        if (res.status === 'added') {
+                            toastr.success('❤️ ' + res.message);
+                        } else {
+                            toastr.info('💔 ' + res.message);
+                        }
+                        updateWishlistCount();
+                    } else {
+                        if (res.requireLogin) {
+                            if(confirm('Bạn cần đăng nhập để lưu sản phẩm. Đăng nhập ngay?')) {
+                                window.location.href = "/Account/Login?returnUrl=" + window.location.pathname;
+                            }
+                        } else {
+                            toastr.error(res.message);
+                        }
+                    }
+                },
+                error: function () { toastr.error('Lỗi kết nối Server!'); }
+            });
+        }
+
+        // ================= DOCUMENT READY =================
+        $(document).ready(function() {
+
+            // 1. Initial Updates
+            updateCartCount();
+            updateWishlistCount();
+            setInterval(updateCartCount, 30000); // Auto-refresh cart every 30s
+
+            // 2. Handle URL Parameters (Success/Error Messages)
+            var urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('loginSuccess') === 'true') {
+                Swal.fire({ icon: 'success', title: 'Thành công!', text: 'Đăng nhập thành công!', timer: 2000, showConfirmButton: false });
+                window.history.replaceState({}, document.title, window.location.pathname);
+            }
+            if (urlParams.get('registerSuccess') === 'true') {
+                Swal.fire({ icon: 'success', title: 'Chúc mừng!', text: 'Đăng ký thành công!', timer: 2000, showConfirmButton: false });
+                window.history.replaceState({}, document.title, window.location.pathname);
+            }
+            if (urlParams.get('logoutSuccess') === 'true') {
+                toastr.info('Đăng xuất thành công');
+                window.history.replaceState({}, document.title, window.location.pathname);
+            }
+            if (urlParams.get('error') !== null) {
+                Swal.fire({ icon: 'error', title: 'Lỗi!', text: decodeURIComponent(urlParams.get('error')), confirmButtonColor: '#dc3545' });
+                window.history.replaceState({}, document.title, window.location.pathname);
+            }
+
+            // 3. Search Live Logic
+            var typingTimer;
+            $('#txtKeyword').on('keyup', function() {
+                clearTimeout(typingTimer);
+                var keyword = $(this).val();
+
+                if (keyword.length > 0) $('.btn_clear').show();
+                else $('.btn_clear').hide();
+
+                if (keyword.length < 2) {
+                    $('#search_results_box').hide();
+                    return;
+                }
+
+                typingTimer = setTimeout(function() {
+                    $.ajax({
+                        url: '/Product/FindProduct',
+                        type: 'GET',
+                        data: { keyword: keyword },
+                        success: function(rs) {
+                            if (rs.success && rs.data.length > 0) {
+                                var html = '';
+                                rs.data.forEach(item => {
+                                    var priceHtml = '';
+                                    if(item.priceSale && item.priceSale < item.price) {
+                                        priceHtml = `<span class="search_price"><del>${formatMoney(item.price)}</del> ${formatMoney(item.priceSale)}</span>`;
+                                    } else {
+                                        priceHtml = `<span class="search_price">${formatMoney(item.price)}</span>`;
+                                    }
+                                    var imgUrl = item.image ? item.image : '/Content/Images/default.png';
+                                    html += `
+                                        <a href="/Detail/Index/${item.alias}-${item.id}" class="search_item">
+                                            <img src="${imgUrl}" alt="${item.title}">
+                                            <div class="search_info">
+                                                <h6>${item.title}</h6>
+                                                ${priceHtml}
+                                            </div>
+                                        </a>`;
+                                });
+                                $('#search_list_data').html(html);
+                                $('#search_results_box').fadeIn();
+                            } else {
+                                $('#search_list_data').html('<div class="p-3 text-center text-muted">Không tìm thấy sản phẩm nào.</div>');
+                                $('#search_results_box').show();
+                            }
+                        }
+                    });
+                }, 500);
+            });
+        });
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

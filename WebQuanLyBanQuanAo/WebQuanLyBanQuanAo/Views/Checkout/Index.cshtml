@@ -372,19 +372,43 @@
                         </div>
 
                         <div class="summary-section mt-3">
+                            @{
+                                // 1. Lấy giá trị từ Model và ViewBag
+                                decimal subTotal = Model.TotalAmount;
+                                decimal shipping = Model.ShippingFee; // Hoặc 30000 nếu bạn muốn hardcode
+                                decimal discount = 0;
+
+                                // Lấy discount từ Controller gửi sang
+                                if (ViewBag.Discount != null)
+                                {
+                                    discount = (decimal)ViewBag.Discount;
+                                }
+
+                                // 2. Tính tổng cuối cùng
+                                decimal finalTotal = subTotal + shipping - discount;
+                            }
+
                             <div class="summary-row">
-                                <span>Subtotal:</span>
-                                <strong>@Model.SubTotal.ToString("N0")₫</strong>
+                                <span>Tạm tính (Subtotal):</span>
+                                <strong>@subTotal.ToString("N0")₫</strong>
                             </div>
 
                             <div class="summary-row">
-                                <span>Shipping Fee:</span>
-                                <strong>@Model.ShippingFee.ToString("N0")₫</strong>
+                                <span>Phí vận chuyển (Shipping):</span>
+                                <strong>@shipping.ToString("N0")₫</strong>
                             </div>
+
+                            @if (discount > 0)
+                            {
+                                <div class="summary-row" style="color: #28a745;">
+                                    <span>Voucher giảm giá:</span>
+                                    <strong>- @discount.ToString("N0")₫</strong>
+                                </div>
+                            }
 
                             <div class="summary-row total">
-                                <span>Total:</span>
-                                <strong>@Model.TotalAmount.ToString("N0")₫</strong>
+                                <span>Tổng thanh toán:</span>
+                                <strong style="color: #e74c3c;">@finalTotal.ToString("N0")₫</strong>
                             </div>
                         </div>
 
@@ -417,104 +441,88 @@
             });
 
             // Form submission với AJAX
-            $('#checkoutForm').on('submit', function(e) {
-                e.preventDefault();
+                   $('#checkoutForm').on('submit', function(e) {
+            e.preventDefault();
 
-                const $btn = $('#btnPlaceOrder');
-                const originalText = $btn.html();
+            const $btn = $('#btnPlaceOrder');
+            const originalText = $btn.html();
 
-                // Validate form
-                if (!this.checkValidity()) {
-                    this.reportValidity();
-                    return;
-                }
+            // Validate form
+            if (!this.checkValidity()) {
+                this.reportValidity();
+                return;
+            }
 
-                // Disable button
-                $btn.prop('disabled', true);
-                $btn.html('<i class="fas fa-spinner fa-spin"></i> Đang xử lý...');
+            // Disable button
+            $btn.prop('disabled', true);
+            $btn.html('<i class="fas fa-spinner fa-spin"></i> Đang xử lý...');
 
-                // Submit AJAX
-                $.ajax({
-                    url: '@Url.Action("PlaceOrder", "Checkout")',
-                    type: 'POST',
-                    data: $(this).serialize(),
-                    headers: {
-                        'X-Requested-With': 'XMLHttpRequest' // ⭐ Đánh dấu là AJAX request
-                    },
-                    success: function(response) {
-                        if (response.success) {
-                            // ✅ Thành công
-                            Swal.fire({
-                                icon: 'success',
-                                title: 'Đặt hàng thành công!',
-                                html: `
-                                    <p>Cảm ơn bạn đã mua hàng tại <strong>ColoShop</strong></p>
-                                    <p>Mã đơn hàng: <strong>#${response.orderCode}</strong></p>
-                                    <p>Chúng tôi sẽ liên hệ với bạn sớm nhất.</p>
-                                `,
-                                confirmButtonText: 'Xem đơn hàng',
-                                confirmButtonColor: '#667eea',
-                                allowOutsideClick: false
-                            }).then((result) => {
-                                // Redirect đến trang thành công
-                                window.location.href = '/Checkout/OrderSuccess/' + response.orderCode;
-                            });
-                        } else {
-                            // ⭐ YÊU CẦU ĐĂNG NHẬP
-                            if (response.requireLogin) {
-                                Swal.fire({
-                                    icon: 'warning',
-                                    title: 'Yêu cầu đăng nhập',
-                                    
-                                    showCancelButton: true,
-                                    confirmButtonText: '<i class="fas fa-sign-in-alt"></i> Đăng nhập ngay',
-                                    cancelButtonText: 'Hủy',
-                                    confirmButtonColor: '#667eea',
-                                    cancelButtonColor: '#999',
-                                    reverseButtons: true
-                                }).then((result) => {
-                                    if (result.isConfirmed) {
-                                        // Lưu thông tin form vào localStorage (optional)
-                                        try {
-                                            const formData = $('#checkoutForm').serializeArray();
-                                            localStorage.setItem('checkoutData', JSON.stringify(formData));
-                                        } catch(e) {}
-
-                                        // Redirect đến login
-                                        window.location.href = '/Account/Login?returnUrl=' + encodeURIComponent(window.location.pathname);
-                                    }
-                                });
-                            } else {
-                                // ❌ Lỗi khác
-                                Swal.fire({
-                                    icon: 'error',
-                                    title: 'Không thể đặt hàng',
-                                    text: response.message,
-                                    confirmButtonColor: '#e74c3c'
-                                });
-                            }
-
-                            // Re-enable button
-                            $btn.prop('disabled', false);
-                            $btn.html(originalText);
+            // Submit AJAX
+            $.ajax({
+                url: '@Url.Action("PlaceOrder", "Checkout")',
+                type: 'POST',
+                data: $(this).serialize(),
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest'
+                },
+                success: function(response) { // ✅ CHỈ DÙNG 1 LẦN SUCCESS
+                    if (response.success) {
+                        // 1. Nếu là VNPay -> Chuyển hướng sang cổng thanh toán
+                        if (response.isRedirect) {
+                            window.location.href = response.paymentUrl;
+                            return;
                         }
-                    },
-                    error: function(xhr, status, error) {
-                        console.error('Checkout error:', error);
 
+                        // 2. Nếu là COD -> Hiện thông báo thành công
                         Swal.fire({
-                            icon: 'error',
-                            title: 'Lỗi kết nối',
-                            text: 'Không thể kết nối đến máy chủ. Vui lòng kiểm tra kết nối mạng và thử lại.',
-                            confirmButtonColor: '#e74c3c'
+                            icon: 'success',
+                            title: 'Đặt hàng thành công!',
+                            html: `<p>Cảm ơn bạn đã mua hàng tại <strong>ColoShop</strong></p>
+                                   <p>Mã đơn hàng: <strong>#${response.orderCode}</strong></p>`,
+                            confirmButtonText: 'Xem đơn hàng',
+                            confirmButtonColor: '#667eea',
+                            allowOutsideClick: false
+                        }).then((result) => {
+                            window.location.href = '/Checkout/OrderSuccess/' + response.orderCode;
                         });
 
-                        // Re-enable button
+                    } else {
+                        // Xử lý lỗi (Yêu cầu đăng nhập hoặc lỗi khác)
+                        if (response.requireLogin) {
+                            Swal.fire({
+                                title: 'Vui lòng đăng nhập',
+                                text: response.message,
+                                icon: 'warning',
+                                confirmButtonText: 'Đăng nhập'
+                            }).then(() => {
+                                window.location.href = '/Account/Login?returnUrl=/Checkout';
+                            });
+                        } else {
+                            Swal.fire({
+                                icon: 'error',
+                                title: 'Không thể đặt hàng',
+                                text: response.message,
+                                confirmButtonColor: '#e74c3c'
+                            });
+                        }
+                        // Mở lại nút
                         $btn.prop('disabled', false);
                         $btn.html(originalText);
                     }
-                });
+                },
+                error: function(xhr, status, error) {
+                    console.error('Checkout error:', error);
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Lỗi kết nối',
+                        text: 'Không thể kết nối đến máy chủ. Vui lòng thử lại.',
+                        confirmButtonColor: '#e74c3c'
+                    });
+                    $btn.prop('disabled', false);
+                    $btn.html(originalText);
+                }
             });
+        });
 
             // (Optional) Khôi phục dữ liệu form nếu có
             try {

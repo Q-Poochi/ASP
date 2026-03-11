@@ -1,0 +1,193 @@
+﻿<style>
+    /* ================= CSS CHO FOOTER ================= */
+    .footer-dark {
+        background-color: #2b2b2b; /* Màu xám đen giống mẫu */
+        color: #ffffff;
+        padding-top: 60px;
+        font-family: 'Arial', sans-serif;
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    /* Tiêu đề công ty to ở trên cùng */
+    .footer-company-name {
+        font-size: 24px;
+        font-weight: 800;
+        text-transform: uppercase;
+        margin-bottom: 40px;
+        letter-spacing: 1px;
+    }
+
+    /* Tiêu đề các cột nhỏ */
+    .footer-title {
+        font-size: 14px;
+        font-weight: 700;
+        text-transform: uppercase;
+        margin-bottom: 20px;
+        color: #e5e5e5;
+    }
+
+    /* Link liên kết */
+    .footer-links {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #b3b3b3;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+            .footer-links a:hover {
+                color: #ffffff;
+                text-decoration: underline;
+            }
+
+    /* Thông tin địa chỉ */
+    .footer-info p {
+        color: #b3b3b3;
+        margin-bottom: 10px;
+    }
+
+    /* Mạng xã hội */
+    .social-icons a {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        width: 36px;
+        height: 36px;
+        background-color: #fff;
+        color: #2b2b2b;
+        border-radius: 4px;
+        margin-right: 10px;
+        font-size: 18px;
+        transition: all 0.3s;
+        text-decoration: none;
+    }
+
+        .social-icons a:hover {
+            background-color: #667eea;
+            color: #fff;
+        }
+
+    /* Phương thức thanh toán (Ảnh/Icon) */
+    .payment-icons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 15px;
+    }
+
+    .payment-icon {
+        background: #fff;
+        padding: 5px 10px;
+        border-radius: 4px;
+        color: #333;
+        font-size: 20px;
+    }
+
+    /* Dòng bản quyền dưới cùng */
+    .footer-bottom {
+        background-color: #232323;
+        padding: 20px 0;
+        margin-top: 50px;
+        border-top: 1px solid #3d3d3d;
+    }
+
+    .bct-badge {
+        width: 120px;
+        margin-top: 10px;
+    }
+</style>
+
+<footer class="footer-dark">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <h2 class="footer-company-name">CÔNG TY CỔ PHẦN COLOSHOP</h2>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-4 col-md-6 mb-4 footer-info">
+                <p>
+                    <strong>Số ĐKKD:</strong> 0107574310, ngày cấp: 23/09/2016<br>
+                    Nơi cấp:xxx xxx xxx.
+                </p>
+                <p>
+                    <strong>Trụ sở chính:</strong>xxx, xxx<br>
+                    xxx, Lâm Đồng.
+                </p>
+                <p>
+                    <strong>Điện thoại:</strong> 024 - 7303.0222<br>
+                    <strong>Fax:</strong> 024 - 6277.6419<br>
+                    <strong>Email:</strong> hello@coloshop.com
+                </p>
+            </div>
+
+            <div class="col-lg-2 col-md-3 col-6 mb-4">
+                <h5 class="footer-title">THƯƠNG HIỆU</h5>
+                <ul class="footer-links">
+                    <li><a href="#">Giới thiệu</a></li>
+                    <li><a href="#">Hệ thống cửa hàng</a></li>
+                    <li><a href="#">Tin tức</a></li>
+                    <li><a href="#">Tuyển dụng</a></li>
+                    <li><a href="#">Với cộng đồng</a></li>
+                    <li><a href="#">Liên hệ</a></li>
+                </ul>
+            </div>
+
+            <div class="col-lg-3 col-md-3 col-6 mb-4">
+                <h5 class="footer-title">HỖ TRỢ</h5>
+                <ul class="footer-links">
+                    <li><a href="#">Hỏi đáp</a></li>
+                    <li><a href="#">Điều kiện - Điều khoản KHTT</a></li>
+                    <li><a href="#">Chính sách KHTT</a></li>
+                    <li><a href="#">Chính sách vận chuyển</a></li>
+                    <li><a href="#">Chính sách bảo mật thông tin</a></li>
+                    <li><a href="#">Bảng kích cỡ</a></li>
+                </ul>
+            </div>
+
+            <div class="col-lg-3 col-md-12 mb-4">
+                <h5 class="footer-title">THEO DÕI CHÚNG TÔI</h5>
+                <div class="social-icons mb-4">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                </div>
+
+                <h5 class="footer-title">PHƯƠNG THỨC THANH TOÁN</h5>
+                <div class="payment-icons">
+                    <span class="payment-icon"><i class="fas fa-money-bill-wave"></i></span>
+                    <span class="payment-icon"><i class="fas fa-university"></i></span>
+                    <span class="payment-icon"><i class="fab fa-cc-visa"></i></span>
+                    <span class="payment-icon"><i class="fab fa-cc-mastercard"></i></span>
+                    <span class="payment-icon"><i class="fas fa-qrcode"></i></span>
+                </div>
+
+                <div class="mt-4">
+                    <img src="http://online.gov.vn/Content/EndUser/LogoCCDVSaleNoti/logoSaleNoti.png" alt="Đã thông báo bộ công thương" class="bct-badge">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <div class="container d-flex justify-content-between align-items-center">
+            <span>© 2025 COLOSHOP - All Rights Reserved.</span>
+            <div class="d-none d-md-block">
+                <a href="#" style="color: #fff; text-decoration: none;">
+                    <i class="fas fa-arrow-up"></i> Lên đầu trang
+                </a>
+            </div>
+        </div>
+    </div>
+</footer>

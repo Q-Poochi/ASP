@@ -1,4 +1,4 @@
-html {
+﻿html {
   font-size: 14px;
 }
 
@@ -15,4 +15,21 @@ html {
 
 body {
   margin-bottom: 60px;
+}
+/* Chiều cao của Slide - Bạn có thể chỉnh 600px thành số khác nếu muốn */
+.carousel-item {
+    height: 600px;
+    min-height: 600px;
+}
+
+/* Đè style gốc để main_slider full màn hình carousel */
+.main_slider {
+    height: 100% !important;
+    padding-top: 0 !important;
+}
+
+/* Đẩy nút điều hướng lên trên một chút để dễ bấm */
+.carousel-control-prev, .carousel-control-next {
+    width: 5%;
+    z-index: 100;
 }

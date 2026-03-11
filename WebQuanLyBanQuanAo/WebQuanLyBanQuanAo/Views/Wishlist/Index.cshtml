@@ -1,0 +1,306 @@
+﻿@using X.PagedList.Mvc.Core
+@using X.PagedList
+@model IPagedList<WebQuanLyBanQuanAo.Models.EF.TbUserWishlist>
+
+@{
+    ViewData["Title"] = "Danh sách yêu thích";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .wishlist_area { padding-top: 150px; padding-bottom: 50px; }
+    
+    /* Card Container */
+    .wishlist-card {
+        background: #fff;
+        border: 1px solid #e1e1e1;
+        border-radius: 8px;
+        overflow: hidden;
+        transition: all 0.3s ease;
+        height: 100%; 
+        display: flex;
+        flex-direction: column;
+        position: relative;
+    }
+
+    .wishlist-card:hover {
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        transform: translateY(-5px);
+        border-color: #fe4c50;
+    }
+
+    /* Image Area */
+    .card-image-wrapper {
+        position: relative;
+        width: 100%;
+        padding-top: 100%; /* Square 1:1 ratio */
+        overflow: hidden;
+    }
+
+    .card-image-wrapper img {
+        position: absolute;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+    }
+
+    .wishlist-card:hover .card-image-wrapper img {
+        transform: scale(1.05);
+    }
+
+    /* Discount Badge */
+    .product_bubble {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        font-weight: 700;
+        color: white;
+        z-index: 2;
+        background: #fe4c50;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+
+    /* Remove Button */
+    .btn-remove {
+        position: absolute;
+        top: 10px;
+        left: 10px; 
+        width: 32px; height: 32px;
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+        cursor: pointer;
+        z-index: 10;
+        color: #333;
+        transition: all 0.2s;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+    }
+    .btn-remove:hover { background: #fe4c50; color: white; }
+
+    /* Info Area */
+    .card-body {
+        padding: 15px;
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+    .product-title a {
+        font-size: 15px;
+        font-weight: 600;
+        color: #2c2c2c;
+        text-decoration: none;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        margin-bottom: 10px;
+        min-height: 42px; 
+    }
+    
+    .product-title a:hover { color: #fe4c50; }
+
+    .price-box { font-size: 16px; margin-bottom: 10px; }
+    .price-old { text-decoration: line-through; color: #b5b5b5; font-size: 14px; margin-right: 5px; }
+    .price-new { color: #fe4c50; font-weight: 700; }
+
+    /* Action Button */
+    .btn-view-detail {
+        display: block;
+        width: 100%;
+        padding: 10px;
+        background: #1e1e27;
+        color: white;
+        text-align: center;
+        border-radius: 4px;
+        text-transform: uppercase;
+        font-size: 12px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: 0.3s;
+    }
+    .btn-view-detail:hover { background: #fe4c50; color: white; }
+</style>
+
+<div class="container wishlist_area">
+    <div class="row">
+        <div class="col-12 text-center mb-5">
+            <h2 style="font-weight: 700;">MY WISHLIST <i class="fas fa-heart text-danger"></i></h2>
+            <p class="text-muted">Danh sách các sản phẩm bạn đã yêu thích</p>
+        </div>
+    </div>
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="row">
+            @foreach (var item in Model)
+            {
+                if (item.Product == null) continue;
+
+                // =========================================================
+                // ⭐ LOGIC TÍNH GIÁ CHÍNH XÁC TỪ BIẾN THỂ (DetailProduct)
+                // =========================================================
+                decimal displayPrice = 0;
+                decimal? displayOriginalPrice = null;
+                bool hasDiscount = false;
+                int discountPercent = 0;
+
+                // 1. Kiểm tra xem sản phẩm có biến thể (Size/Màu) không
+                if (item.Product.TbDetailProducts != null && item.Product.TbDetailProducts.Any())
+                {
+                    // Lấy biến thể có giá thấp nhất (Logic thường dùng cho trang danh sách)
+                    // Giả sử 'PriceSale' trong TbDetailProduct là giá bán thực tế
+                    // Nếu Model bạn dùng 'Price' hoặc 'PriceAdjustment', hãy đổi tên cho khớp
+                    
+                    var variants = item.Product.TbDetailProducts.Where(v => v.Quantity > 0).ToList();
+                    
+                    if (variants.Any())
+                    {
+                        // Lấy giá bán (ưu tiên SalePrice nếu có, không thì lấy Price)
+                        var minVariant = variants.OrderBy(v => (v.SalePrice ?? v.PriceAdjustment)).FirstOrDefault();
+                        
+                        if (minVariant != null)
+                        {
+                            displayPrice = minVariant.SalePrice ?? minVariant.PriceAdjustment ?? 0;
+                            
+                            // Nếu đang Sale -> Tính giá gốc để gạch ngang
+                            if (minVariant.SalePrice.HasValue && minVariant.SalePrice < minVariant.PriceAdjustment)
+                            {
+                                displayOriginalPrice = minVariant.PriceAdjustment;
+                                hasDiscount = true;
+                            }
+                        }
+                    }
+                }
+                
+                // 2. Nếu không có biến thể hoặc không tìm thấy giá -> Lấy giá từ bảng Product gốc
+                if (displayPrice == 0)
+                {
+                    displayPrice = item.Product.PriceSale ?? item.Product.Price;
+                    
+                    if (item.Product.PriceSale.HasValue && item.Product.PriceSale < item.Product.Price)
+                    {
+                        displayOriginalPrice = item.Product.Price;
+                        hasDiscount = true;
+                    }
+                }
+
+                // 3. Tính phần trăm giảm giá
+                if (hasDiscount && displayOriginalPrice > 0)
+                {
+                    discountPercent = (int)Math.Round((displayOriginalPrice.Value - displayPrice) / displayOriginalPrice.Value * 100);
+                }
+                // =========================================================
+
+                <div class="col-lg-3 col-md-4 col-6 mb-4" id="wishlist-item-@item.WishlistID">
+                    <div class="wishlist-card">
+                        
+                        <div class="card-image-wrapper">
+                            <img src="@(string.IsNullOrEmpty(item.Product.Image) ? "/Content/Images/default.png" : item.Product.Image)" 
+                                 alt="@item.Product.Title">
+                            
+                            @if (hasDiscount)
+                            {
+                                <div class="product_bubble">
+                                    <span>-@discountPercent%</span>
+                                </div>
+                            }
+                            
+                            <div class="btn-remove" onclick="removeWishlistItem(@item.WishlistID)" title="Bỏ thích">
+                                <i class="fas fa-times"></i>
+                            </div>
+                        </div>
+
+                        <div class="card-body">
+                            <div class="product-title">
+                                <a href="/Detail/Index/@item.Product.Alias-@item.Product.Id">
+                                    @item.Product.Title
+                                </a>
+                            </div>
+
+                            <div class="price-box">
+                                @if (hasDiscount)
+                                {
+                                    <span class="price-old">@displayOriginalPrice?.ToString("N0")₫</span>
+                                    <span class="price-new">@displayPrice.ToString("N0")₫</span>
+                                }
+                                else
+                                {
+                                    <span class="price-new">@displayPrice.ToString("N0")₫</span>
+                                }
+                            </div>
+
+                            <a href="/Detail/Index/@item.Product.Alias-@item.Product.Id" class="btn-view-detail">
+                                Xem chi tiết
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-12 d-flex justify-content-center">
+                @Html.PagedListPager(Model, page => Url.Action("Index", new { page }),
+                new X.PagedList.Web.Common.PagedListRenderOptions {
+                    LiElementClasses = new string[] { "page-item" },
+                    PageClasses = new string[] { "page-link" }
+                })
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="text-center py-5">
+            <div class="mb-4">
+                <i class="far fa-heart fa-4x text-muted" style="opacity: 0.5;"></i>
+            </div>
+            <h4>Danh sách yêu thích đang trống!</h4>
+            <p class="text-muted mb-4">Hãy thêm những món đồ bạn thích vào đây để xem lại sau nhé.</p>
+            <a href="/Product" class="btn btn-danger px-4 py-2" style="background: #fe4c50; border: none;">
+                <i class="fa fa-arrow-left mr-2"></i> Tiếp tục mua sắm
+            </a>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        function removeWishlistItem(id) {
+            if(confirm('Bạn có chắc muốn bỏ sản phẩm này khỏi danh sách yêu thích?')) {
+                $.ajax({
+                    url: '/Wishlist/Remove',
+                    type: 'POST',
+                    data: { id: id },
+                    success: function(rs) {
+                        if(rs.success) {
+                            $('#wishlist-item-' + id).fadeOut(300, function() { 
+                                $(this).remove(); 
+                                if($('.wishlist-card').length == 0) location.reload();
+                            });
+                            
+                            if(typeof updateWishlistCount === 'function') {
+                                updateWishlistCount();
+                            }
+                            toastr.success("Đã xóa thành công!");
+                        } else {
+                            toastr.error("Có lỗi xảy ra!");
+                        }
+                    },
+                    error: function() {
+                        toastr.error("Lỗi kết nối server!");
+                    }
+                });
+            }
+        }
+    </script>
+}

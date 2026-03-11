@@ -1,0 +1,2183 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\views\\detail\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\views\\detail\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\views\\product\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\views\\product\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\areas\\admin\\views\\discount\\add.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\areas\\admin\\views\\discount\\add.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\migrations\\20251202123710_addoauthlogin.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\migrations\\20251202123710_addoauthlogin.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\areas\\admin\\views\\shared\\_partialsidebar.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\areas\\admin\\views\\shared\\_partialsidebar.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\areas\\admin\\views\\shared\\_adminlayout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\areas\\admin\\views\\shared\\_adminlayout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\controllers\\detailcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\controllers\\detailcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\controllers\\productcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\controllers\\productcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\views\\orders\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\views\\orders\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\views\\checkout\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\views\\checkout\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\models\\ef\\tbquangcao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\models\\ef\\tbquangcao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\views\\shared\\components\\menusale\\default.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\views\\shared\\components\\menusale\\default.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\views\\shared\\components\\menuarrivals\\default.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\views\\shared\\components\\menuarrivals\\default.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\models\\ef\\tbsubcribe.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\models\\ef\\tbsubcribe.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\models\\ef\\tbsizemanage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\models\\ef\\tbsizemanage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\models\\ef\\tbproductreview.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\models\\ef\\tbproductreview.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\models\\ef\\tbproductimage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\models\\ef\\tbproductimage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\models\\ef\\tbproductcategory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\models\\ef\\tbproductcategory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\models\\ef\\tbproduct.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\models\\ef\\tbproduct.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\models\\ef\\tbpost.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\models\\ef\\tbpost.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\models\\ef\\tborderdetail.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\models\\ef\\tborderdetail.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\models\\ef\\tborder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\models\\ef\\tborder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\models\\ef\\tbnews.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\models\\ef\\tbnews.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\models\\ef\\tbdiscount.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\models\\ef\\tbdiscount.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\models\\ef\\tbdetailproduct.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\models\\ef\\tbdetailproduct.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\models\\ef\\tbcontact.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\models\\ef\\tbcontact.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\models\\ef\\tbcolormanage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\models\\ef\\tbcolormanage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\models\\ef\\tbcategory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\models\\ef\\tbcategory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\models\\ef\\tbcartdetail.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\models\\ef\\tbcartdetail.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\models\\ef\\tbcart.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\models\\ef\\tbcart.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\models\\ef\\tb_userwishlist.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\models\\ef\\tb_userwishlist.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\models\\ef\\tb_userreview.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\models\\ef\\tb_userreview.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\models\\ef\\tb_usernotification.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\models\\ef\\tb_usernotification.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\models\\ef\\tb_useraddress.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\models\\ef\\tb_useraddress.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\models\\ef\\tb_useractivitylog.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\models\\ef\\tb_useractivitylog.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\models\\ef\\tb_role.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\models\\ef\\tb_role.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\services\\cartservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\services\\cartservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\controllers\\cartcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\controllers\\cartcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\viewmodels\\shoppingcartviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\viewmodels\\shoppingcartviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\extension\\sessionextensions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\extension\\sessionextensions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\views\\cart\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\views\\cart\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\areas\\admin\\views\\products\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\areas\\admin\\views\\products\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\viewcomponents\\menusaleviewcomponent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\viewcomponents\\menusaleviewcomponent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\viewcomponents\\menuarrivalsviewcomponent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\viewcomponents\\menuarrivalsviewcomponent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\viewmodels\\productitemviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\viewmodels\\productitemviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\areas\\admin\\controllers\\productscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\areas\\admin\\controllers\\productscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\viewmodels\\menuarrivalsviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\viewmodels\\menuarrivalsviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\areas\\admin\\controllers\\productdetailcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\areas\\admin\\controllers\\productdetailcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\views\\shared\\components\\relatedproducts\\default.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\views\\shared\\components\\relatedproducts\\default.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\views\\shared\\components\\menudiscount\\default.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\views\\shared\\components\\menudiscount\\default.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\views\\checkout\\ordersuccess.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\views\\checkout\\ordersuccess.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\views\\wishlist\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\views\\wishlist\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\controllers\\wishlistcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\controllers\\wishlistcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\migrations\\20251217174815_updatewishlistschema.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\migrations\\20251217174815_updatewishlistschema.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\views\\shared\\_footer.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\views\\shared\\_footer.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\controllers\\checkoutcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\controllers\\checkoutcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\areas\\admin\\views\\discount\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\areas\\admin\\views\\discount\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\areas\\admin\\views\\discount\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\areas\\admin\\views\\discount\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\areas\\admin\\controllers\\discountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\areas\\admin\\controllers\\discountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\viewcomponents\\menudiscount.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\viewcomponents\\menudiscount.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\areas\\admin\\views\\quangcao\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\areas\\admin\\views\\quangcao\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\areas\\admin\\views\\quangcao\\add.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\areas\\admin\\views\\quangcao\\add.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\areas\\admin\\views\\quangcao\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\areas\\admin\\views\\quangcao\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\areas\\admin\\controllers\\quangcaocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\areas\\admin\\controllers\\quangcaocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\areas\\admin\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\areas\\admin\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\viewmodels\\changepasswordviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\viewmodels\\changepasswordviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\areas\\admin\\views\\order\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\areas\\admin\\views\\order\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\areas\\admin\\views\\productdetail\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\areas\\admin\\views\\productdetail\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\areas\\admin\\controllers\\ordercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\areas\\admin\\controllers\\ordercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Program Files\\dotnet\\sdk\\9.0.308\\Sdks\\Microsoft.NET.Sdk\\targets\\Microsoft.NET.EolTargetFrameworks.targets||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\webquanlybanquanao.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\webquanlybanquanao.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\views\\_viewimports.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\views\\_viewimports.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\wwwroot\\css\\site.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\wwwroot\\css\\site.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\views\\shared\\components\\mainslider\\default.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\views\\shared\\components\\mainslider\\default.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\viewcomponents\\mainsliderviewcomponent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\viewcomponents\\mainsliderviewcomponent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\views\\home\\about.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\views\\home\\about.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\views\\home\\contact.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\views\\home\\contact.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\views\\shared\\components\\usermenu\\loggedin.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\views\\shared\\components\\usermenu\\loggedin.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\views\\shared\\components\\usermenu\\default.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\views\\shared\\components\\usermenu\\default.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\views\\shared\\components\\menutop\\default.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\views\\shared\\components\\menutop\\default.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\areas\\admin\\views\\order\\view.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\areas\\admin\\views\\order\\view.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\ADMIN\\.nuget\\packages\\microsoft.bcl.cryptography\\9.0.0\\buildTransitive\\netcoreapp2.0\\Microsoft.Bcl.Cryptography.targets||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\views\\shared\\components\\menusale\\saleproducts\\default.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\views\\shared\\components\\menusale\\saleproducts\\default.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\areas\\admin\\views\\shared\\_validationscriptspartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\areas\\admin\\views\\shared\\_validationscriptspartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\areas\\admin\\views\\shared\\error.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\areas\\admin\\views\\shared\\error.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\areas\\admin\\controllers\\reviewmanagementcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\areas\\admin\\controllers\\reviewmanagementcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\areas\\admin\\views\\reviewmanagement\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\areas\\admin\\views\\reviewmanagement\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\areas\\admin\\views\\reviewmanagement\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\areas\\admin\\views\\reviewmanagement\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\areas\\admin\\views\\products\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\areas\\admin\\views\\products\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\areas\\admin\\views\\products\\add.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\areas\\admin\\views\\products\\add.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\areas\\admin\\views\\productdetail\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\areas\\admin\\views\\productdetail\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\areas\\admin\\views\\productdetail\\add.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\areas\\admin\\views\\productdetail\\add.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\areas\\admin\\views\\productcategory\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\areas\\admin\\views\\productcategory\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\areas\\admin\\views\\productcategory\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\areas\\admin\\views\\productcategory\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\areas\\admin\\views\\productcategory\\add.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\areas\\admin\\views\\productcategory\\add.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\areas\\admin\\views\\category\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\areas\\admin\\views\\category\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\areas\\admin\\views\\category\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\areas\\admin\\views\\category\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\areas\\admin\\views\\category\\add.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\areas\\admin\\views\\category\\add.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\areas\\admin\\views\\news\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\areas\\admin\\views\\news\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\areas\\admin\\views\\productdetail\\addvariant.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\areas\\admin\\views\\productdetail\\addvariant.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\areas\\admin\\views\\news\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\areas\\admin\\views\\news\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\areas\\admin\\views\\news\\add.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\areas\\admin\\views\\news\\add.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\views\\shared\\_partialsidebar.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\views\\shared\\_partialsidebar.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\viewmodels\\productreviewviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\viewmodels\\productreviewviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\controllers\\reviewcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\controllers\\reviewcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\wwwroot\\content\\assets\\js\\categories_custom.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\wwwroot\\content\\assets\\js\\categories_custom.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\migrations\\applicationdbcontextmodelsnapshot.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\migrations\\applicationdbcontextmodelsnapshot.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\migrations\\20251210084337_final_create_orders_table.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\migrations\\20251210084337_final_create_orders_table.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\migrations\\20251210070358_addproductreviewtable.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\migrations\\20251210070358_addproductreviewtable.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\views\\review\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\views\\review\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\areas\\admin\\controllers\\colormanagecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\areas\\admin\\controllers\\colormanagecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\views\\shop\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\views\\shop\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\viewmodels\\checkoutviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\viewmodels\\checkoutviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\viewmodels\\registerviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\viewmodels\\registerviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\viewmodels\\loginviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\viewmodels\\loginviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\viewcomponents\\saleproductsviewcomponent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\viewcomponents\\saleproductsviewcomponent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\viewcomponents\\menutopviewcomponent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\viewcomponents\\menutopviewcomponent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\viewcomponents\\relatedproductsviewcomponent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\viewcomponents\\relatedproductsviewcomponent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\viewcomponents\\usermenuviewcomponent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\viewcomponents\\usermenuviewcomponent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\wwwroot\\js\\cart.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\wwwroot\\js\\cart.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\migrations\\20251202155638_fixcartuserrelationship.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\migrations\\20251202155638_fixcartuserrelationship.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\views\\contact\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\views\\contact\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|c:\\project\\asp\\webquanlybanquanao\\webquanlybanquanao\\viewcomponents\\menuproductcategoryviewcomponent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A9D12328-BB4B-419E-8DE2-FDE1481E4844}|WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj|solutionrelative:webquanlybanquanao\\viewcomponents\\menuproductcategoryviewcomponent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 9,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{d78612c7-9962-4b83-95d9-268046dad23a}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{0ad07096-bba9-4900-a651-0598d26f6d24}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{004be353-6879-467c-9d1e-9ac23cdf6d49}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Views\\Product\\Index.cshtml",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Views\\Product\\Index.cshtml",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Views\\Product\\Index.cshtml",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Views\\Product\\Index.cshtml",
+              "ViewState": "AgIAAL4AAAAAAAAAAAAuwHQAAAAiAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-16T05:19:20.772Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Views\\Home\\Index.cshtml",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Views\\Home\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAALAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-02T02:31:49.698Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "_PartialSideBar.cshtml",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Areas\\admin\\Views\\Shared\\_PartialSideBar.cshtml",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Areas\\admin\\Views\\Shared\\_PartialSideBar.cshtml",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Areas\\admin\\Views\\Shared\\_PartialSideBar.cshtml",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Areas\\admin\\Views\\Shared\\_PartialSideBar.cshtml",
+              "ViewState": "AgIAAB4AAAAAAAAAAAAAAAoAAAAKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-11T08:57:55.919Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "_AdminLayout.cshtml",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Areas\\admin\\Views\\Shared\\_AdminLayout.cshtml",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Areas\\admin\\Views\\Shared\\_AdminLayout.cshtml",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Areas\\admin\\Views\\Shared\\_AdminLayout.cshtml",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Areas\\admin\\Views\\Shared\\_AdminLayout.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAALQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-11T09:03:46.287Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Add.cshtml",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Areas\\admin\\Views\\Discount\\Add.cshtml",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Areas\\admin\\Views\\Discount\\Add.cshtml",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Areas\\admin\\Views\\Discount\\Add.cshtml",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Areas\\admin\\Views\\Discount\\Add.cshtml",
+              "ViewState": "AgIAACAAAAAAAAAAAAAAACsAAAAkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-17T09:01:12.625Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Views\\Detail\\Index.cshtml",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Views\\Detail\\Index.cshtml",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Views\\Detail\\Index.cshtml",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Views\\Detail\\Index.cshtml",
+              "ViewState": "AgIAAJsDAAAAAAAAAAASwKcDAAA1AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-16T18:11:27.053Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "ApplicationDbContext.cs",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Data\\ApplicationDbContext.cs",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Data\\ApplicationDbContext.cs",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Data\\ApplicationDbContext.cs",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Data\\ApplicationDbContext.cs",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAwwCMAAABDAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-02T15:19:12.026Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Views\\Orders\\Details.cshtml",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Views\\Orders\\Details.cshtml",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Views\\Orders\\Details.cshtml",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Views\\Orders\\Details.cshtml",
+              "ViewState": "AgIAAFEAAAAAAAAAAAAAADcAAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-17T11:22:39.446Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "20251202123710_AddOAuthLogin.cs",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Migrations\\20251202123710_AddOAuthLogin.cs",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Migrations\\20251202123710_AddOAuthLogin.cs",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Migrations\\20251202123710_AddOAuthLogin.cs",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Migrations\\20251202123710_AddOAuthLogin.cs",
+              "ViewState": "AgIAABwAAAAAAAAAAAAuwCoAAAAoAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-02T15:19:45.866Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "DetailController.cs",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Controllers\\DetailController.cs",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Controllers\\DetailController.cs",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Controllers\\DetailController.cs",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Controllers\\DetailController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-25T03:09:28.563Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "ProductController.cs",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Controllers\\ProductController.cs",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Controllers\\ProductController.cs",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Controllers\\ProductController.cs",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Controllers\\ProductController.cs",
+              "ViewState": "AgIAAK4AAAAAAAAAAAAAAL8AAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-03T08:41:40.447Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "index.cshtml",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Views\\Checkout\\index.cshtml",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Views\\Checkout\\index.cshtml",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Views\\Checkout\\index.cshtml",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Views\\Checkout\\index.cshtml",
+              "ViewState": "AgIAAHgBAAAAAAAAAAAwwIwBAABHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-16T18:11:33.501Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "TbQuangCao.cs",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Models\\EF\\TbQuangCao.cs",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Models\\EF\\TbQuangCao.cs",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Models\\EF\\TbQuangCao.cs",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Models\\EF\\TbQuangCao.cs",
+              "ViewState": "AgIAAAUAAAAAAAAAAAAuwBUAAAAqAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-16T16:10:54.805Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "AccountController.cs",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Controllers\\AccountController.cs",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Controllers\\AccountController.cs",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Controllers\\AccountController.cs",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Controllers\\AccountController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAAvAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-20T00:59:59.487Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "Login.cshtml",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Views\\Account\\Login.cshtml",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Views\\Account\\Login.cshtml",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Views\\Account\\Login.cshtml",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Views\\Account\\Login.cshtml",
+              "ViewState": "AgIAAAwDAAAAAAAAAAAAANgBAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-16T18:11:38.101Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\appsettings.json",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\appsettings.json",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\appsettings.json",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\appsettings.json",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAAAAoAAAAWAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-12-16T18:10:57.796Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "TbProductReview.cs",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Models\\EF\\TbProductReview.cs",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Models\\EF\\TbProductReview.cs",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Models\\EF\\TbProductReview.cs",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Models\\EF\\TbProductReview.cs",
+              "ViewState": "AgIAAC8AAAAAAAAAAAAuwEkAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-09T15:56:57.279Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "TbPost.cs",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Models\\EF\\TbPost.cs",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Models\\EF\\TbPost.cs",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Models\\EF\\TbPost.cs",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Models\\EF\\TbPost.cs",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAuwCIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-22T13:47:28.75Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "TbNews.cs",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Models\\EF\\TbNews.cs",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Models\\EF\\TbNews.cs",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Models\\EF\\TbNews.cs",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Models\\EF\\TbNews.cs",
+              "ViewState": "AgIAABQAAAAAAAAAAAAuwC4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-22T13:47:12.929Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "TbOrder.cs",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Models\\EF\\TbOrder.cs",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Models\\EF\\TbOrder.cs",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Models\\EF\\TbOrder.cs",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Models\\EF\\TbOrder.cs",
+              "ViewState": "AgIAAIQAAAAAAAAAAAAuwJ4AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-16T18:11:50.924Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Program.cs",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Program.cs",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Program.cs",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Program.cs",
+              "ViewState": "AgIAAGMAAAAAAAAAAAAQwG4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-11T08:54:43.504Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "TbProduct.cs",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Models\\EF\\TbProduct.cs",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Models\\EF\\TbProduct.cs",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Models\\EF\\TbProduct.cs",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Models\\EF\\TbProduct.cs",
+              "ViewState": "AgIAAHEAAAAAAAAAAAAuwIsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-18T04:29:21.417Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "TbSizeManage.cs",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Models\\EF\\TbSizeManage.cs",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Models\\EF\\TbSizeManage.cs",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Models\\EF\\TbSizeManage.cs",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Models\\EF\\TbSizeManage.cs",
+              "ViewState": "AgIAAAUAAAAAAAAAAAAuwB8AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-22T13:47:57.14Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "TbProductImage.cs",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Models\\EF\\TbProductImage.cs",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Models\\EF\\TbProductImage.cs",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Models\\EF\\TbProductImage.cs",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Models\\EF\\TbProductImage.cs",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAuwCYAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-22T13:47:42.653Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "Default.cshtml",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Views\\Shared\\Components\\MenuSale\\Default.cshtml",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Views\\Shared\\Components\\MenuSale\\Default.cshtml",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Views\\Shared\\Components\\MenuSale\\Default.cshtml",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Views\\Shared\\Components\\MenuSale\\Default.cshtml",
+              "ViewState": "AgIAAJQCAAAAAAAAAAAuwK4CAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-17T15:22:01.578Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "Default.cshtml",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Views\\Shared\\Components\\MenuArrivals\\Default.cshtml",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Views\\Shared\\Components\\MenuArrivals\\Default.cshtml",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Views\\Shared\\Components\\MenuArrivals\\Default.cshtml",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Views\\Shared\\Components\\MenuArrivals\\Default.cshtml",
+              "ViewState": "AgIAAHYAAAAAAAAAAAAMwIYAAAAsAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-05T14:42:10.001Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "TbSubcribe.cs",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Models\\EF\\TbSubcribe.cs",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Models\\EF\\TbSubcribe.cs",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Models\\EF\\TbSubcribe.cs",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Models\\EF\\TbSubcribe.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAxAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-22T13:48:02.11Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "TbDetailProduct.cs",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Models\\EF\\TbDetailProduct.cs",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Models\\EF\\TbDetailProduct.cs",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Models\\EF\\TbDetailProduct.cs",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Models\\EF\\TbDetailProduct.cs",
+              "ViewState": "AgIAAIAAAAAAAAAAAAAuwJoAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-18T09:13:21.426Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "TbContact.cs",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Models\\EF\\TbContact.cs",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Models\\EF\\TbContact.cs",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Models\\EF\\TbContact.cs",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Models\\EF\\TbContact.cs",
+              "ViewState": "AgIAAAsAAAAAAAAAAAAuwCUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-22T13:46:54.253Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "TbProductCategory.cs",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Models\\EF\\TbProductCategory.cs",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Models\\EF\\TbProductCategory.cs",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Models\\EF\\TbProductCategory.cs",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Models\\EF\\TbProductCategory.cs",
+              "ViewState": "AgIAACMAAAAAAAAAAAAuwD0AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-16T05:31:05.737Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "TbColorManage.cs",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Models\\EF\\TbColorManage.cs",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Models\\EF\\TbColorManage.cs",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Models\\EF\\TbColorManage.cs",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Models\\EF\\TbColorManage.cs",
+              "ViewState": "AgIAAAQAAAAAAAAAAAAuwB4AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-22T13:46:48.139Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 34,
+              "Title": "TbCartDetail.cs",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Models\\EF\\TbCartDetail.cs",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Models\\EF\\TbCartDetail.cs",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Models\\EF\\TbCartDetail.cs",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Models\\EF\\TbCartDetail.cs",
+              "ViewState": "AgIAAHEAAAAAAAAAAAAuwIsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-22T13:46:38Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "TbOrderDetail.cs",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Models\\EF\\TbOrderDetail.cs",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Models\\EF\\TbOrderDetail.cs",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Models\\EF\\TbOrderDetail.cs",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Models\\EF\\TbOrderDetail.cs",
+              "ViewState": "AgIAACIAAAAAAAAAAAAuwDwAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-06T13:41:55.222Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 36,
+              "Title": "tb_UserWishlist.cs",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Models\\EF\\tb_UserWishlist.cs",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Models\\EF\\tb_UserWishlist.cs",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Models\\EF\\tb_UserWishlist.cs",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Models\\EF\\tb_UserWishlist.cs",
+              "ViewState": "AgIAAAUAAAAAAAAAAAAuwB8AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-03T15:36:05.021Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 37,
+              "Title": "tb_UserReview.cs",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Models\\EF\\tb_UserReview.cs",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Models\\EF\\tb_UserReview.cs",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Models\\EF\\tb_UserReview.cs",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Models\\EF\\tb_UserReview.cs",
+              "ViewState": "AgIAABYAAAAAAAAAAAAuwDAAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-22T13:46:22.012Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "TbDiscount.cs",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Models\\EF\\TbDiscount.cs",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Models\\EF\\TbDiscount.cs",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Models\\EF\\TbDiscount.cs",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Models\\EF\\TbDiscount.cs",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAuwCIAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-11T04:09:37.43Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 38,
+              "Title": "tb_UserNotification.cs",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Models\\EF\\tb_UserNotification.cs",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Models\\EF\\tb_UserNotification.cs",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Models\\EF\\tb_UserNotification.cs",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Models\\EF\\tb_UserNotification.cs",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAuwCcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-22T13:46:15.54Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 39,
+              "Title": "tb_UserAddress.cs",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Models\\EF\\tb_UserAddress.cs",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Models\\EF\\tb_UserAddress.cs",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Models\\EF\\tb_UserAddress.cs",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Models\\EF\\tb_UserAddress.cs",
+              "ViewState": "AgIAACIAAAAAAAAAAAAuwDwAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-22T13:46:10.644Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "TbCategory.cs",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Models\\EF\\TbCategory.cs",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Models\\EF\\TbCategory.cs",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Models\\EF\\TbCategory.cs",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Models\\EF\\TbCategory.cs",
+              "ViewState": "AgIAABIAAAAAAAAAAAAuwCwAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-05T10:41:14.59Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 40,
+              "Title": "tb_UserActivityLog.cs",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Models\\EF\\tb_UserActivityLog.cs",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Models\\EF\\tb_UserActivityLog.cs",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Models\\EF\\tb_UserActivityLog.cs",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Models\\EF\\tb_UserActivityLog.cs",
+              "ViewState": "AgIAAAcAAAAAAAAAAAAuwCEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-22T13:46:05.18Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 35,
+              "Title": "TbCart.cs",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Models\\EF\\TbCart.cs",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Models\\EF\\TbCart.cs",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Models\\EF\\TbCart.cs",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Models\\EF\\TbCart.cs",
+              "ViewState": "AgIAABYAAAAAAAAAAAAuwDAAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-02T15:18:37.538Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 41,
+              "Title": "tb_Role.cs",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Models\\EF\\tb_Role.cs",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Models\\EF\\tb_Role.cs",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Models\\EF\\tb_Role.cs",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Models\\EF\\tb_Role.cs",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAuwCIAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-22T13:44:01.733Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 42,
+              "Title": "CartService.cs",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Services\\CartService.cs",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Services\\CartService.cs",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Services\\CartService.cs",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Services\\CartService.cs",
+              "ViewState": "AgIAACoBAAAAAAAAAAAuwDYBAABHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-20T01:14:24.884Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 44,
+              "Title": "ShoppingCartViewModel.cs",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\ViewModels\\ShoppingCartViewModel.cs",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\ViewModels\\ShoppingCartViewModel.cs",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\ViewModels\\ShoppingCartViewModel.cs",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\ViewModels\\ShoppingCartViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-20T00:53:00.653Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 45,
+              "Title": "SessionExtensions.cs",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Extension\\SessionExtensions.cs",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Extension\\SessionExtensions.cs",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Extension\\SessionExtensions.cs",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Extension\\SessionExtensions.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-17T09:44:30.557Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 43,
+              "Title": "CartController.cs",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Controllers\\CartController.cs",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Controllers\\CartController.cs",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Controllers\\CartController.cs",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Controllers\\CartController.cs",
+              "ViewState": "AgIAAAIBAAAAAAAAAAAuwBIBAAAmAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-17T09:40:00.156Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 47,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Areas\\admin\\Views\\Products\\Index.cshtml",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Areas\\admin\\Views\\Products\\Index.cshtml",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Areas\\admin\\Views\\Products\\Index.cshtml",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Areas\\admin\\Views\\Products\\Index.cshtml",
+              "ViewState": "AgIAACwCAAAAAAAAAAAewDwCAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-04T06:56:52.491Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 48,
+              "Title": "MenuSaleViewComponent.cs",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\ViewComponents\\MenuSaleViewComponent.cs",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\ViewComponents\\MenuSaleViewComponent.cs",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\ViewComponents\\MenuSaleViewComponent.cs",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\ViewComponents\\MenuSaleViewComponent.cs",
+              "ViewState": "AgIAAEkAAAAAAAAAAAAAwFYAAAAkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-05T15:26:56.142Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 46,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Views\\Cart\\Index.cshtml",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Views\\Cart\\Index.cshtml",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Views\\Cart\\Index.cshtml",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Views\\Cart\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAIcDAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-17T09:08:33.303Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 49,
+              "Title": "MenuArrivalsViewComponent.cs",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\ViewComponents\\MenuArrivalsViewComponent.cs",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\ViewComponents\\MenuArrivalsViewComponent.cs",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\ViewComponents\\MenuArrivalsViewComponent.cs",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\ViewComponents\\MenuArrivalsViewComponent.cs",
+              "ViewState": "AgIAACsAAAAAAAAAAADwvzsAAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-06T04:47:17.074Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 50,
+              "Title": "ProductItemViewModel.cs",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\ViewModels\\ProductItemViewModel.cs",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\ViewModels\\ProductItemViewModel.cs",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\ViewModels\\ProductItemViewModel.cs",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\ViewModels\\ProductItemViewModel.cs",
+              "ViewState": "AgIAABAAAAAAAAAAAAAewB0AAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-07T03:20:35.749Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 51,
+              "Title": "ProductsController.cs",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Areas\\admin\\Controllers\\ProductsController.cs",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Areas\\admin\\Controllers\\ProductsController.cs",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Areas\\admin\\Controllers\\ProductsController.cs",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Areas\\admin\\Controllers\\ProductsController.cs",
+              "ViewState": "AgIAAJYBAAAAAAAAAAAuwKIBAAAhAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-18T09:49:56.897Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 53,
+              "Title": "MenuArrivalsViewModel.cs",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\ViewModels\\MenuArrivalsViewModel.cs",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\ViewModels\\MenuArrivalsViewModel.cs",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\ViewModels\\MenuArrivalsViewModel.cs",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\ViewModels\\MenuArrivalsViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-06T07:42:19.782Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 52,
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Controllers\\HomeController.cs",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Controllers\\HomeController.cs",
+              "ViewState": "AgIAABMAAAAAAAAAAAAlwCMAAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-17T05:52:02.663Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 56,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAAHsAAAAAAAAAAAAAAIcAAAAvAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-16T18:10:53.373Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 55,
+              "Title": "Default.cshtml",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Views\\Shared\\Components\\RelatedProducts\\Default.cshtml",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Views\\Shared\\Components\\RelatedProducts\\Default.cshtml",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Views\\Shared\\Components\\RelatedProducts\\Default.cshtml",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Views\\Shared\\Components\\RelatedProducts\\Default.cshtml",
+              "ViewState": "AgIAAKEAAAAAAAAAAAAowK4AAAA0AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-05T15:28:56.971Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 54,
+              "Title": "ProductDetailController.cs",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Areas\\admin\\Controllers\\ProductDetailController.cs",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Areas\\admin\\Controllers\\ProductDetailController.cs",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Areas\\admin\\Controllers\\ProductDetailController.cs",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Areas\\admin\\Controllers\\ProductDetailController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAA0AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-03T08:34:31.669Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 59,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Views\\Wishlist\\Index.cshtml",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Views\\Wishlist\\Index.cshtml",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Views\\Wishlist\\Index.cshtml",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Views\\Wishlist\\Index.cshtml",
+              "ViewState": "AgIAAPkAAAAAAAAAAAAuwCoBAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-17T15:18:17.756Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 58,
+              "Title": "OrderSuccess.cshtml",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Views\\Checkout\\OrderSuccess.cshtml",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Views\\Checkout\\OrderSuccess.cshtml",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Views\\Checkout\\OrderSuccess.cshtml",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Views\\Checkout\\OrderSuccess.cshtml",
+              "ViewState": "AgIAACEAAAAAAAAAAAAqwEkAAAA6AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-18T04:59:59.005Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 57,
+              "Title": "Default.cshtml",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Views\\Shared\\Components\\MenuDiscount\\Default.cshtml",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Views\\Shared\\Components\\MenuDiscount\\Default.cshtml",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Views\\Shared\\Components\\MenuDiscount\\Default.cshtml",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Views\\Shared\\Components\\MenuDiscount\\Default.cshtml",
+              "ViewState": "AgIAAEsAAAAAAAAAAAAAABAAAAAmAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-17T08:35:26.158Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 60,
+              "Title": "WishlistController.cs",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Controllers\\WishlistController.cs",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Controllers\\WishlistController.cs",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Controllers\\WishlistController.cs",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Controllers\\WishlistController.cs",
+              "ViewState": "AgIAAF4AAAAAAAAAAAAuwHsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-17T15:16:55.555Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 62,
+              "Title": "_Footer.cshtml",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Views\\Shared\\_Footer.cshtml",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Views\\Shared\\_Footer.cshtml",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Views\\Shared\\_Footer.cshtml",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Views\\Shared\\_Footer.cshtml",
+              "ViewState": "AgIAACIAAAAAAAAAAAAuwDAAAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-17T14:49:40.059Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 61,
+              "Title": "20251217174815_UpdateWishlistSchema.cs",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Migrations\\20251217174815_UpdateWishlistSchema.cs",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Migrations\\20251217174815_UpdateWishlistSchema.cs",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Migrations\\20251217174815_UpdateWishlistSchema.cs",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Migrations\\20251217174815_UpdateWishlistSchema.cs",
+              "ViewState": "AgIAAGAAAAAAAAAAAAAuwHEAAABSAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-17T17:48:16.696Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 65,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Areas\\admin\\Views\\Discount\\Index.cshtml",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Areas\\admin\\Views\\Discount\\Index.cshtml",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Areas\\admin\\Views\\Discount\\Index.cshtml",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Areas\\admin\\Views\\Discount\\Index.cshtml",
+              "ViewState": "AgIAAE4AAAAAAAAAAAAQwFwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-17T09:00:30.526Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 66,
+              "Title": "DiscountController.cs",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Areas\\admin\\Controllers\\DiscountController.cs",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Areas\\admin\\Controllers\\DiscountController.cs",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Areas\\admin\\Controllers\\DiscountController.cs",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Areas\\admin\\Controllers\\DiscountController.cs",
+              "ViewState": "AgIAAAoAAAAAAAAAAAAQwEMAAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-17T08:58:58.768Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 64,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Areas\\admin\\Views\\Discount\\Edit.cshtml",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Areas\\admin\\Views\\Discount\\Edit.cshtml",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Areas\\admin\\Views\\Discount\\Edit.cshtml",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Areas\\admin\\Views\\Discount\\Edit.cshtml",
+              "ViewState": "AgIAACkAAAAAAAAAAAAQwDwAAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-17T09:01:35.584Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 63,
+              "Title": "CheckoutController.cs",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Controllers\\CheckoutController.cs",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Controllers\\CheckoutController.cs",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Controllers\\CheckoutController.cs",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Controllers\\CheckoutController.cs",
+              "ViewState": "AgIAALYAAAAAAAAAAAAuwMcAAAASAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-17T10:05:37.539Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 67,
+              "Title": "MenuDiscount.cs",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\ViewComponents\\MenuDiscount.cs",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\ViewComponents\\MenuDiscount.cs",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\ViewComponents\\MenuDiscount.cs",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\ViewComponents\\MenuDiscount.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-17T08:33:25.217Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 69,
+              "Title": "Add.cshtml",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Areas\\admin\\Views\\QuangCao\\Add.cshtml",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Areas\\admin\\Views\\QuangCao\\Add.cshtml",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Areas\\admin\\Views\\QuangCao\\Add.cshtml",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Areas\\admin\\Views\\QuangCao\\Add.cshtml",
+              "ViewState": "AgIAABwAAAAAAAAAAAAQwDwAAAAKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-16T16:09:39.377Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 71,
+              "Title": "QuangCaoController.cs",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Areas\\admin\\Controllers\\QuangCaoController.cs",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Areas\\admin\\Controllers\\QuangCaoController.cs",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Areas\\admin\\Controllers\\QuangCaoController.cs",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Areas\\admin\\Controllers\\QuangCaoController.cs",
+              "ViewState": "AgIAAIwAAAAAAAAAAAAQwKwAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-16T16:07:21.66Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 68,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Areas\\admin\\Views\\QuangCao\\Index.cshtml",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Areas\\admin\\Views\\QuangCao\\Index.cshtml",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Areas\\admin\\Views\\QuangCao\\Index.cshtml",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Areas\\admin\\Views\\QuangCao\\Index.cshtml",
+              "ViewState": "AgIAAE4AAAAAAAAAAAAAAFgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-16T16:09:12.886Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 70,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Areas\\admin\\Views\\QuangCao\\Edit.cshtml",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Areas\\admin\\Views\\QuangCao\\Edit.cshtml",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Areas\\admin\\Views\\QuangCao\\Edit.cshtml",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Areas\\admin\\Views\\QuangCao\\Edit.cshtml",
+              "ViewState": "AgIAABsAAAAAAAAAAAAQwDsAAAAKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-16T16:10:02.543Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 72,
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Areas\\admin\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Areas\\admin\\Controllers\\HomeController.cs",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Areas\\admin\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Areas\\admin\\Controllers\\HomeController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-03T08:19:57.176Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 73,
+              "Title": "ChangePasswordViewModel.cs",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\ViewModels\\ChangePasswordViewModel.cs",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\ViewModels\\ChangePasswordViewModel.cs",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\ViewModels\\ChangePasswordViewModel.cs",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\ViewModels\\ChangePasswordViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-16T18:11:44.284Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 74,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Areas\\admin\\Views\\Order\\Index.cshtml",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Areas\\admin\\Views\\Order\\Index.cshtml",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Areas\\admin\\Views\\Order\\Index.cshtml",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Areas\\admin\\Views\\Order\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-16T11:26:27.859Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 75,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Areas\\admin\\Views\\ProductDetail\\Edit.cshtml",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Areas\\admin\\Views\\ProductDetail\\Edit.cshtml",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Areas\\admin\\Views\\ProductDetail\\Edit.cshtml",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Areas\\admin\\Views\\ProductDetail\\Edit.cshtml",
+              "ViewState": "AgIAADcAAAAAAAAAAABBwEUAAABdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-11T14:17:17.505Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 77,
+              "Title": "Microsoft.NET.EolTargetFrameworks.targets",
+              "DocumentMoniker": "C:\\Program Files\\dotnet\\sdk\\9.0.308\\Sdks\\Microsoft.NET.Sdk\\targets\\Microsoft.NET.EolTargetFrameworks.targets",
+              "RelativeDocumentMoniker": "..\\..\\..\\Program Files\\dotnet\\sdk\\9.0.308\\Sdks\\Microsoft.NET.Sdk\\targets\\Microsoft.NET.EolTargetFrameworks.targets",
+              "ToolTip": "C:\\Program Files\\dotnet\\sdk\\9.0.308\\Sdks\\Microsoft.NET.Sdk\\targets\\Microsoft.NET.EolTargetFrameworks.targets",
+              "RelativeToolTip": "..\\..\\..\\Program Files\\dotnet\\sdk\\9.0.308\\Sdks\\Microsoft.NET.Sdk\\targets\\Microsoft.NET.EolTargetFrameworks.targets",
+              "ViewState": "AgIAABUAAAAAAAAAAAApwB8AAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003801|",
+              "WhenOpened": "2025-12-16T17:26:02.33Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 78,
+              "Title": "WebQuanLyBanQuanAo.csproj",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo.csproj",
+              "ViewState": "AgIAABkAAAAAAAAAAAAswCYAAAACAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2025-12-16T17:11:31.88Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 76,
+              "Title": "OrderController.cs",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Areas\\admin\\Controllers\\OrderController.cs",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Areas\\admin\\Controllers\\OrderController.cs",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Areas\\admin\\Controllers\\OrderController.cs",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Areas\\admin\\Controllers\\OrderController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAASAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-16T11:23:59.939Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 80,
+              "Title": "site.css",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\wwwroot\\css\\site.css",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\wwwroot\\css\\site.css",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\wwwroot\\css\\site.css",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\wwwroot\\css\\site.css",
+              "ViewState": "AgIAAAoAAAAAAAAAAAAqwB0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2025-12-05T09:54:19.082Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 81,
+              "Title": "Default.cshtml",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Views\\Shared\\Components\\MainSlider\\Default.cshtml",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Views\\Shared\\Components\\MainSlider\\Default.cshtml",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Views\\Shared\\Components\\MainSlider\\Default.cshtml",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Views\\Shared\\Components\\MainSlider\\Default.cshtml",
+              "ViewState": "AgIAABgAAAAAAAAAAAAQwCgAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-16T16:03:19.141Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 79,
+              "Title": "_ViewImports.cshtml",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Views\\_ViewImports.cshtml",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Views\\_ViewImports.cshtml",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Views\\_ViewImports.cshtml",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Views\\_ViewImports.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-10T06:05:10.537Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 82,
+              "Title": "MainSliderViewComponent.cs",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\ViewComponents\\MainSliderViewComponent.cs",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\ViewComponents\\MainSliderViewComponent.cs",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\ViewComponents\\MainSliderViewComponent.cs",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\ViewComponents\\MainSliderViewComponent.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-16T16:02:02.283Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 83,
+              "Title": "About.cshtml",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Views\\Home\\About.cshtml",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Views\\Home\\About.cshtml",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Views\\Home\\About.cshtml",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Views\\Home\\About.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-16T15:24:51.915Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 84,
+              "Title": "Contact.cshtml",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Views\\Home\\Contact.cshtml",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Views\\Home\\Contact.cshtml",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Views\\Home\\Contact.cshtml",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Views\\Home\\Contact.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-16T15:24:50.644Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 86,
+              "Title": "Default.cshtml",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Views\\Shared\\Components\\UserMenu\\Default.cshtml",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Views\\Shared\\Components\\UserMenu\\Default.cshtml",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Views\\Shared\\Components\\UserMenu\\Default.cshtml",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Views\\Shared\\Components\\UserMenu\\Default.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-03T10:00:54.549Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 87,
+              "Title": "Default.cshtml",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Views\\Shared\\Components\\MenuTop\\Default.cshtml",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Views\\Shared\\Components\\MenuTop\\Default.cshtml",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Views\\Shared\\Components\\MenuTop\\Default.cshtml",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Views\\Shared\\Components\\MenuTop\\Default.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAABHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-05T10:33:45.012Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 85,
+              "Title": "LoggedIn.cshtml",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Views\\Shared\\Components\\UserMenu\\LoggedIn.cshtml",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Views\\Shared\\Components\\UserMenu\\LoggedIn.cshtml",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Views\\Shared\\Components\\UserMenu\\LoggedIn.cshtml",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Views\\Shared\\Components\\UserMenu\\LoggedIn.cshtml",
+              "ViewState": "AgIAAAUAAAAAAAAAAAAIwBgAAAAmAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-03T15:52:00.674Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 88,
+              "Title": "View.cshtml",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Areas\\admin\\Views\\Order\\View.cshtml",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Areas\\admin\\Views\\Order\\View.cshtml",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Areas\\admin\\Views\\Order\\View.cshtml",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Areas\\admin\\Views\\Order\\View.cshtml",
+              "ViewState": "AgIAAHgAAAAAAAAAAABBwH0AAAA1AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-16T11:26:59.634Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 90,
+              "Title": "Default.cshtml",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Views\\Shared\\Components\\MenuSale\\SaleProducts\\Default.cshtml",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Views\\Shared\\Components\\MenuSale\\SaleProducts\\Default.cshtml",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Views\\Shared\\Components\\MenuSale\\SaleProducts\\Default.cshtml",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Views\\Shared\\Components\\MenuSale\\SaleProducts\\Default.cshtml",
+              "ViewState": "AgIAACwAAAAAAAAAAABRwEoAAAA6AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-06T14:42:11.506Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 91,
+              "Title": "_ValidationScriptsPartial.cshtml",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Areas\\admin\\Views\\Shared\\_ValidationScriptsPartial.cshtml",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Areas\\admin\\Views\\Shared\\_ValidationScriptsPartial.cshtml",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Areas\\admin\\Views\\Shared\\_ValidationScriptsPartial.cshtml",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Areas\\admin\\Views\\Shared\\_ValidationScriptsPartial.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-11T14:18:13.951Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 92,
+              "Title": "Error.cshtml",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Areas\\admin\\Views\\Shared\\Error.cshtml",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Areas\\admin\\Views\\Shared\\Error.cshtml",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Areas\\admin\\Views\\Shared\\Error.cshtml",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Areas\\admin\\Views\\Shared\\Error.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-11T14:18:16.986Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 93,
+              "Title": "ReviewManagementController.cs",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Areas\\admin\\Controllers\\ReviewManagementController.cs",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Areas\\admin\\Controllers\\ReviewManagementController.cs",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Areas\\admin\\Controllers\\ReviewManagementController.cs",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Areas\\admin\\Controllers\\ReviewManagementController.cs",
+              "ViewState": "AgIAABoAAAAAAAAAAABRwMwAAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-11T08:40:33.85Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 94,
+              "Title": "index.cshtml",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Areas\\admin\\Views\\ReviewManagement\\index.cshtml",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Areas\\admin\\Views\\ReviewManagement\\index.cshtml",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Areas\\admin\\Views\\ReviewManagement\\index.cshtml",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Areas\\admin\\Views\\ReviewManagement\\index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-11T08:43:41.02Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 95,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Areas\\admin\\Views\\ReviewManagement\\Details.cshtml",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Areas\\admin\\Views\\ReviewManagement\\Details.cshtml",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Areas\\admin\\Views\\ReviewManagement\\Details.cshtml",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Areas\\admin\\Views\\ReviewManagement\\Details.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAsAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-11T08:46:53.82Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 96,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Areas\\admin\\Views\\Products\\Edit.cshtml",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Areas\\admin\\Views\\Products\\Edit.cshtml",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Areas\\admin\\Views\\Products\\Edit.cshtml",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Areas\\admin\\Views\\Products\\Edit.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAA1AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-11T14:17:37.171Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 97,
+              "Title": "Add.cshtml",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Areas\\admin\\Views\\Products\\Add.cshtml",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Areas\\admin\\Views\\Products\\Add.cshtml",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Areas\\admin\\Views\\Products\\Add.cshtml",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Areas\\admin\\Views\\Products\\Add.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAA2AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-11T14:17:31.097Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 98,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Areas\\admin\\Views\\ProductDetail\\Index.cshtml",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Areas\\admin\\Views\\ProductDetail\\Index.cshtml",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Areas\\admin\\Views\\ProductDetail\\Index.cshtml",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Areas\\admin\\Views\\ProductDetail\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAA2AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-11T14:17:23.345Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 99,
+              "Title": "Add.cshtml",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Areas\\admin\\Views\\ProductDetail\\Add.cshtml",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Areas\\admin\\Views\\ProductDetail\\Add.cshtml",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Areas\\admin\\Views\\ProductDetail\\Add.cshtml",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Areas\\admin\\Views\\ProductDetail\\Add.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAA1AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-11T14:16:42.001Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 100,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Areas\\admin\\Views\\ProductCategory\\Index.cshtml",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Areas\\admin\\Views\\ProductCategory\\Index.cshtml",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Areas\\admin\\Views\\ProductCategory\\Index.cshtml",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Areas\\admin\\Views\\ProductCategory\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAqAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-11T14:16:23.249Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 101,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Areas\\admin\\Views\\ProductCategory\\Edit.cshtml",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Areas\\admin\\Views\\ProductCategory\\Edit.cshtml",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Areas\\admin\\Views\\ProductCategory\\Edit.cshtml",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Areas\\admin\\Views\\ProductCategory\\Edit.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAA8AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-11T14:16:18.512Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 102,
+              "Title": "Add.cshtml",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Areas\\admin\\Views\\ProductCategory\\Add.cshtml",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Areas\\admin\\Views\\ProductCategory\\Add.cshtml",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Areas\\admin\\Views\\ProductCategory\\Add.cshtml",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Areas\\admin\\Views\\ProductCategory\\Add.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAA8AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-11T14:16:12.785Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 103,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Areas\\admin\\Views\\Category\\Index.cshtml",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Areas\\admin\\Views\\Category\\Index.cshtml",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Areas\\admin\\Views\\Category\\Index.cshtml",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Areas\\admin\\Views\\Category\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAA8AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-11T14:16:05.066Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 104,
+              "Title": "edit.cshtml",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Areas\\admin\\Views\\Category\\edit.cshtml",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Areas\\admin\\Views\\Category\\edit.cshtml",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Areas\\admin\\Views\\Category\\edit.cshtml",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Areas\\admin\\Views\\Category\\edit.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAA8AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-11T14:16:00.706Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 105,
+              "Title": "add.cshtml",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Areas\\admin\\Views\\Category\\add.cshtml",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Areas\\admin\\Views\\Category\\add.cshtml",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Areas\\admin\\Views\\Category\\add.cshtml",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Areas\\admin\\Views\\Category\\add.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAA8AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-11T14:15:56.576Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 106,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Areas\\admin\\Views\\News\\Edit.cshtml",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Areas\\admin\\Views\\News\\Edit.cshtml",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Areas\\admin\\Views\\News\\Edit.cshtml",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Areas\\admin\\Views\\News\\Edit.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAA8AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-11T14:15:45.554Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 107,
+              "Title": "AddVariant.cshtml",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Areas\\admin\\Views\\ProductDetail\\AddVariant.cshtml",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Areas\\admin\\Views\\ProductDetail\\AddVariant.cshtml",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Areas\\admin\\Views\\ProductDetail\\AddVariant.cshtml",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Areas\\admin\\Views\\ProductDetail\\AddVariant.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAA1AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-09T14:08:57.478Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 108,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Areas\\admin\\Views\\News\\Index.cshtml",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Areas\\admin\\Views\\News\\Index.cshtml",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Areas\\admin\\Views\\News\\Index.cshtml",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Areas\\admin\\Views\\News\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAA8AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-11T14:15:12.745Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 109,
+              "Title": "Add.cshtml",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Areas\\admin\\Views\\News\\Add.cshtml",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Areas\\admin\\Views\\News\\Add.cshtml",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Areas\\admin\\Views\\News\\Add.cshtml",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Areas\\admin\\Views\\News\\Add.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAA8AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-11T14:12:35.701Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 110,
+              "Title": "_PartialSideBar.cshtml",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Views\\Shared\\_PartialSideBar.cshtml",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Views\\Shared\\_PartialSideBar.cshtml",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Views\\Shared\\_PartialSideBar.cshtml",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Views\\Shared\\_PartialSideBar.cshtml",
+              "ViewState": "AgIAAF0AAAAAAAAAAAAUwGwAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-11T08:48:45.855Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 111,
+              "Title": "ProductReviewViewModel.cs",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\ViewModels\\ProductReviewViewModel.cs",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\ViewModels\\ProductReviewViewModel.cs",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\ViewModels\\ProductReviewViewModel.cs",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\ViewModels\\ProductReviewViewModel.cs",
+              "ViewState": "AgIAACgAAAAAAAAAAAAUwEUAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-09T15:57:43.129Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 112,
+              "Title": "ReviewController.cs",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Controllers\\ReviewController.cs",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Controllers\\ReviewController.cs",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Controllers\\ReviewController.cs",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Controllers\\ReviewController.cs",
+              "ViewState": "AgIAAMMAAAAAAAAAAAAUwOAAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-09T16:20:04.633Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 113,
+              "Title": "categories_custom.js",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\wwwroot\\Content\\Assets\\js\\categories_custom.js",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\wwwroot\\Content\\Assets\\js\\categories_custom.js",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\wwwroot\\Content\\Assets\\js\\categories_custom.js",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\wwwroot\\Content\\Assets\\js\\categories_custom.js",
+              "ViewState": "AgIAAE4BAAAAAAAAAAAmwFkBAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2025-12-11T05:14:23.333Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 114,
+              "Title": "ApplicationDbContextModelSnapshot.cs",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Migrations\\ApplicationDbContextModelSnapshot.cs",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Migrations\\ApplicationDbContextModelSnapshot.cs",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Migrations\\ApplicationDbContextModelSnapshot.cs",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Migrations\\ApplicationDbContextModelSnapshot.cs",
+              "ViewState": "AgIAAGkGAAAAAAAAAAAUwHYGAAA1AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-10T07:26:34.439Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 115,
+              "Title": "20251210084337_Final_Create_Orders_Table.cs",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Migrations\\20251210084337_Final_Create_Orders_Table.cs",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Migrations\\20251210084337_Final_Create_Orders_Table.cs",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Migrations\\20251210084337_Final_Create_Orders_Table.cs",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Migrations\\20251210084337_Final_Create_Orders_Table.cs",
+              "ViewState": "AgIAABQAAAAAAAAAAABRwCIAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-10T08:43:38.299Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 116,
+              "Title": "20251210070358_AddProductReviewTable.cs",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Migrations\\20251210070358_AddProductReviewTable.cs",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Migrations\\20251210070358_AddProductReviewTable.cs",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Migrations\\20251210070358_AddProductReviewTable.cs",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Migrations\\20251210070358_AddProductReviewTable.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-10T07:03:58.833Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 117,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Views\\Review\\Create.cshtml",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Views\\Review\\Create.cshtml",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Views\\Review\\Create.cshtml",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Views\\Review\\Create.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-09T16:24:01.079Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 118,
+              "Title": "ColorManageController.cs",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Areas\\admin\\Controllers\\ColorManageController.cs",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Areas\\admin\\Controllers\\ColorManageController.cs",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Areas\\admin\\Controllers\\ColorManageController.cs",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Areas\\admin\\Controllers\\ColorManageController.cs",
+              "ViewState": "AgIAAFQAAAAAAAAAAAAgwHEAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-09T14:00:38.328Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 119,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Views\\Shop\\Index.cshtml",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Views\\Shop\\Index.cshtml",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Views\\Shop\\Index.cshtml",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Views\\Shop\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-05T08:53:07.762Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 120,
+              "Title": "bootstrap.css",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.css",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.css",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.css",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.css",
+              "ViewState": "AgIAADsAAAAAAAAAAABRwEkAAAAOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2025-12-09T01:07:40.022Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 121,
+              "Title": "bootstrap-grid.css",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css",
+              "ViewState": "AgIAAKQAAAAAAAAAAABRwBQAAAAbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2025-12-09T01:08:02.674Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 122,
+              "Title": "bootstrap-reboot.css",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2025-12-09T01:08:17.083Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 123,
+              "Title": "CheckoutViewModel.cs",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\ViewModels\\CheckoutViewModel.cs",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\ViewModels\\CheckoutViewModel.cs",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\ViewModels\\CheckoutViewModel.cs",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\ViewModels\\CheckoutViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-06T14:04:15.09Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 124,
+              "Title": "RegisterViewModel.cs",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\ViewModels\\RegisterViewModel.cs",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\ViewModels\\RegisterViewModel.cs",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\ViewModels\\RegisterViewModel.cs",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\ViewModels\\RegisterViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-07T03:53:29.244Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 125,
+              "Title": "LoginViewModel.cs",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\ViewModels\\LoginViewModel.cs",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\ViewModels\\LoginViewModel.cs",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\ViewModels\\LoginViewModel.cs",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\ViewModels\\LoginViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-07T03:54:14.572Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 126,
+              "Title": "SaleProductsViewComponent.cs",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\ViewComponents\\SaleProductsViewComponent.cs",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\ViewComponents\\SaleProductsViewComponent.cs",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\ViewComponents\\SaleProductsViewComponent.cs",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\ViewComponents\\SaleProductsViewComponent.cs",
+              "ViewState": "AgIAACIAAAAAAAAAAAAcwDgAAABAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-06T14:35:15.829Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 89,
+              "Title": "Microsoft.Bcl.Cryptography.targets",
+              "DocumentMoniker": "C:\\Users\\ADMIN\\.nuget\\packages\\microsoft.bcl.cryptography\\9.0.0\\buildTransitive\\netcoreapp2.0\\Microsoft.Bcl.Cryptography.targets",
+              "RelativeDocumentMoniker": "..\\..\\..\\Users\\ADMIN\\.nuget\\packages\\microsoft.bcl.cryptography\\9.0.0\\buildTransitive\\netcoreapp2.0\\Microsoft.Bcl.Cryptography.targets",
+              "ToolTip": "C:\\Users\\ADMIN\\.nuget\\packages\\microsoft.bcl.cryptography\\9.0.0\\buildTransitive\\netcoreapp2.0\\Microsoft.Bcl.Cryptography.targets",
+              "RelativeToolTip": "..\\..\\..\\Users\\ADMIN\\.nuget\\packages\\microsoft.bcl.cryptography\\9.0.0\\buildTransitive\\netcoreapp2.0\\Microsoft.Bcl.Cryptography.targets",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003801|",
+              "WhenOpened": "2025-12-06T09:20:48.034Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 127,
+              "Title": "MenuTopViewComponent.cs",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\ViewComponents\\MenuTopViewComponent.cs",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\ViewComponents\\MenuTopViewComponent.cs",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\ViewComponents\\MenuTopViewComponent.cs",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\ViewComponents\\MenuTopViewComponent.cs",
+              "ViewState": "AgIAAAQAAAAAAAAAAAAUwBAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-06T04:43:58.527Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 128,
+              "Title": "RelatedProductsViewComponent.cs",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\ViewComponents\\RelatedProductsViewComponent.cs",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\ViewComponents\\RelatedProductsViewComponent.cs",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\ViewComponents\\RelatedProductsViewComponent.cs",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\ViewComponents\\RelatedProductsViewComponent.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-05T15:27:26.229Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 129,
+              "Title": "UserMenuViewComponent.cs",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\ViewComponents\\UserMenuViewComponent.cs",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\ViewComponents\\UserMenuViewComponent.cs",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\ViewComponents\\UserMenuViewComponent.cs",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\ViewComponents\\UserMenuViewComponent.cs",
+              "ViewState": "AgIAAA8AAAAAAAAAAAAIwCMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-02T02:59:22.643Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 130,
+              "Title": "cart.js",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\wwwroot\\js\\cart.js",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\wwwroot\\js\\cart.js",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\wwwroot\\js\\cart.js",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\wwwroot\\js\\cart.js",
+              "ViewState": "AgIAACgAAAAAAAAAAABRwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2025-12-05T09:54:24.346Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 131,
+              "Title": "20251202155638_FixCartUserRelationship.cs",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Migrations\\20251202155638_FixCartUserRelationship.cs",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Migrations\\20251202155638_FixCartUserRelationship.cs",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Migrations\\20251202155638_FixCartUserRelationship.cs",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Migrations\\20251202155638_FixCartUserRelationship.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-02T15:56:41.289Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 132,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Views\\Contact\\Index.cshtml",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\Views\\Contact\\Index.cshtml",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\Views\\Contact\\Index.cshtml",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\Views\\Contact\\Index.cshtml",
+              "ViewState": "AgIAABMAAAAAAAAAAABhwCoAAAATAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-02T02:35:07.152Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 133,
+              "Title": "MenuProductCategoryViewComponent.cs",
+              "DocumentMoniker": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\ViewComponents\\MenuProductCategoryViewComponent.cs",
+              "RelativeDocumentMoniker": "WebQuanLyBanQuanAo\\ViewComponents\\MenuProductCategoryViewComponent.cs",
+              "ToolTip": "C:\\Project\\ASP\\WebQuanLyBanQuanAo\\WebQuanLyBanQuanAo\\ViewComponents\\MenuProductCategoryViewComponent.cs",
+              "RelativeToolTip": "WebQuanLyBanQuanAo\\ViewComponents\\MenuProductCategoryViewComponent.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAA9AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-02T02:54:25.078Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -76,6 +76,9 @@ namespace WebQuanLyBanQuanAo.Models.EF
         [StringLength(50)]
         public string? PaymentStatus { get; set; } = "Pending"; // Pending, Paid, Failed
 
+        [Column(TypeName = "datetime")]
+        public DateTime? PaymentDate { get; set; }
+
         [StringLength(100)]
         public string? TransactionID { get; set; } // Mã giao dịch từ payment gateway
 

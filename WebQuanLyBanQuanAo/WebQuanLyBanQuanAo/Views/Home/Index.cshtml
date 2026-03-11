@@ -1,139 +1,112 @@
-﻿@{
+﻿@model IEnumerable<WebQuanLyBanQuanAo.Models.EF.TbQuangCao>
+
+@{
     ViewData["Title"] = "Trang chủ - ColoShop";
     Layout = "~/Views/Shared/_Layout.cshtml";
+    // Hứng dữ liệu sản phẩm từ ViewBag (do Controller gửi sang)
+    var newProducts = ViewBag.NewProducts as List<WebQuanLyBanQuanAo.Models.EF.TbProduct>;
+    var bestSellers = ViewBag.BestSellers as List<WebQuanLyBanQuanAo.Models.EF.TbProduct>;
 }
 
-<!-- Main Slider Section -->
-<div class="main_slider" style="background-image:url('@Url.Content("~/Content/Assets/images/slider_1.jpg")')">
-    <div class="container fill_height">
-        <div class="row align-items-center fill_height">
-            <div class="col">
-                <div class="main_slider_content">
-                    <h6>Spring / Summer Collection 2025</h6>
-                    <h1>Get up to 30% Off New Arrivals</h1>
-                    <div class="red_button shop_now_button">
-                        <a href="/Product">Mua sắm ngay</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
+@section Styles {
+    <link rel="stylesheet" type="text/css" href="~/Content/assets/styles/main_styles.css">
+    <link rel="stylesheet" type="text/css" href="~/Content/assets/styles/responsive.css">
+    <style>
+        /* ==================== 1. CSS CHO SLIDER (FADE EFFECT) ==================== */
 
-<!-- Product Category Banner -->
-<div class="banner_section">
-    @await Component.InvokeAsync("MenuProductCategory")
-</div>
-
-<!-- New Arrivals Section -->
-<div class="new_arrivals">
-    <div class="container">
-        @await Component.InvokeAsync("MenuArrivals")
-    </div>
-</div>
-
-<!-- ✅ SALE PRODUCTS SECTION -->
-@*<div class="sale_products_section" style="padding: 80px 0; background: #f8f9fa;">
-     @await Component.InvokeAsync("SaleProducts") 
-</div>*@
-
-<!-- Deal of the Week Section -->
-<div class="deal_ofthe_week">
-    <div class="container">
-        <div class="row align-items-center">
-            <div class="col-lg-6">
-                <div class="deal_ofthe_week_img">
-                    <img src="~/Content/Assets/images/deal_ofthe_week.png" alt="Deal of the Week">
-                </div>
-            </div>
-
-            <div class="col-lg-6 text-right deal_ofthe_week_col">
-                <div class="deal_ofthe_week_content d-flex flex-column align-items-center float-right">
-                    <div class="section_title">
-                        <h2>Deal Of The Week</h2>
-                    </div>
-
-                    <ul class="timer">
-                        <li class="d-inline-flex flex-column justify-content-center align-items-center">
-                            <div id="day" class="timer_num">03</div>
-                            <div class="timer_unit">Ngày</div>
-                        </li>
-                        <li class="d-inline-flex flex-column justify-content-center align-items-center">
-                            <div id="hour" class="timer_num">15</div>
-                            <div class="timer_unit">Giờ</div>
-                        </li>
-                        <li class="d-inline-flex flex-column justify-content-center align-items-center">
-                            <div id="minute" class="timer_num">45</div>
-                            <div class="timer_unit">Phút</div>
-                        </li>
-                        <li class="d-inline-flex flex-column justify-content-center align-items-center">
-                            <div id="second" class="timer_num">23</div>
-                            <div class="timer_unit">Giây</div>
-                        </li>
-                    </ul>
-
-                    <div class="red_button deal_ofthe_week_button">
-                        <a href="/Product">Mua ngay</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Best Sellers Section - Tất cả sản phẩm giảm giá -->
-<div class="best_sellers" style="padding: 80px 0;">
-    <div class="container">
-        @* Hiển thị tất cả sản phẩm sale *@
-        @await Component.InvokeAsync("MenuSale", new { count = 12, featuredOnly = false })
-    </div>
-</div>
-
-<!-- Featured Sale Section - CHỈ sản phẩm nổi bật đang giảm giá (Tùy chọn) -->
-@* 
-<div class="featured_sale_section" style="padding: 80px 0; background: #f8f9fa;">
-    <div class="container">
-        @await Component.InvokeAsync("MenuSale", new { count = 8, featuredOnly = true })
-    </div>
-</div>
-*@
-
-<style>
-    /* Fix cho product images - đảm bảo hiển thị đầy đủ */
-    .product_image {
-        width: 100%;
-        height: 300px;
-        overflow: hidden;
-        position: relative;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        background: #f8f9fa;
-    }
-
-        .product_image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center;
+        .main_slider_area {
+            /* Bạn hãy tăng/giảm số px này cho khớp với chiều cao menu của bạn */
+            margin-top: 150px;
         }
 
-   
-    .product-item {
-        position: relative;
-        margin-bottom: 30px;
-    }
-
-        /* Product image container */
-        .product-item .product_image {
+        /* 1.1. Fix khung hình */
+        .carousel-inner {
+            height: 550px;
+            background-color: #000; /* Nền đen sang trọng */
             position: relative;
             overflow: hidden;
+        }
+
+        .carousel-item {
+            height: 550px;
+            width: 100%;
+            background-color: #000;
+        }
+
+            .carousel-item img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover; /* Cắt ảnh để lấp đầy khung */
+                object-position: center;
+                display: block;
+            }
+
+        /* 1.2. Hiệu ứng FADE (Mờ dần) - Quan trọng */
+        .carousel-fade .carousel-item {
+            opacity: 0;
+            transition-duration: .8s; /* Thời gian chuyển cảnh (0.8 giây) */
+            transition-property: opacity;
+        }
+
+            .carousel-fade .carousel-item.active,
+            .carousel-fade .carousel-item-next.carousel-item-left,
+            .carousel-fade .carousel-item-prev.carousel-item-right {
+                opacity: 1;
+            }
+
+        .carousel-fade .active.carousel-item-left,
+        .carousel-fade .active.carousel-item-right {
+            opacity: 0;
+        }
+
+        .carousel-fade .carousel-item-next,
+        .carousel-fade .carousel-item-prev,
+        .carousel-fade .carousel-item.active,
+        .carousel-fade .active.carousel-item-left,
+        .carousel-fade .active.carousel-item-prev {
+            transform: translateX(0);
+            transform: translate3d(0, 0, 0);
+        }
+
+        /* Caption */
+        .carousel-caption {
+            bottom: 150px;
+            z-index: 10;
+        }
+
+            .carousel-caption h1 {
+                font-size: 60px;
+                font-weight: 700;
+                text-transform: uppercase;
+                color: #fff;
+                text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            }
+
+      
+        .product_image {
             width: 100%;
             height: 300px;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             background: #f8f9fa;
         }
 
-            /* Overlay tối khi hover - KHÔNG CHẶN CHUỘT */
+            .product_image img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                object-position: center;
+            }
+
+        .product-item {
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+            /* Overlay */
             .product-item .product_image::before {
                 content: '';
                 position: absolute;
@@ -145,269 +118,228 @@
                 opacity: 0;
                 transition: opacity 0.3s ease;
                 z-index: 1;
-                pointer-events: none; /* ⭐ QUAN TRỌNG: Không chặn sự kiện chuột */
+                pointer-events: none;
             }
 
-        .product-item:hover .product_image::before {
-            opacity: 1;
-        }
-
-        /* Favorite icon */
-        .product-item .favorite {
-            position: absolute;
-            top: 10px;
-            left: 10px;
-            width: 36px;
-            height: 36px;
-            background: white;
-            border-radius: 50%;
-            cursor: pointer;
-            opacity: 0;
-            visibility: hidden;
-            transition: all 0.3s ease;
-            z-index: 10;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-            .product-item .favorite::before {
-                content: '\f08a'; /* Font Awesome heart-o */
-                font-family: 'FontAwesome';
-                color: #1e1e27;
-                font-size: 18px;
+            .product-item:hover .product_image::before {
+                opacity: 1;
             }
 
-        .product-item:hover .favorite {
-            opacity: 1;
-            visibility: visible;
-        }
+            /* Button Add to Cart */
+            .product-item .red_button.add_to_cart_button {
+                position: absolute;
+                bottom: 60px;
+                left: 50%;
+                transform: translateX(-50%) translateY(20px);
+                opacity: 0;
+                visibility: hidden;
+                transition: all 0.3s ease;
+                z-index: 10;
+                pointer-events: auto;
+            }
 
-        .product-item .favorite:hover {
-            background: #fe4c50;
-        }
+            .product-item:hover .red_button.add_to_cart_button {
+                opacity: 1;
+                visibility: visible;
+                transform: translateX(-50%) translateY(0);
+            }
 
-            .product-item .favorite:hover::before {
-                content: '\f004'; /* Font Awesome heart solid */
+            .product-item .red_button.add_to_cart_button a {
+                display: block;
+                padding: 12px 30px;
+                background: #fe4c50;
                 color: white;
+                text-decoration: none;
+                border-radius: 25px;
+                font-weight: 600;
+                text-transform: uppercase;
+                font-size: 13px;
+                white-space: nowrap;
+                box-shadow: 0 4px 15px rgba(254, 76, 80, 0.4);
+                transition: all 0.3s ease;
             }
 
-        /* Nút "Xem chi tiết" */
-        .product-item .red_button.add_to_cart_button {
-            position: absolute;
-            bottom: 60px; /* Đặt phía trên product_info */
-            left: 50%;
-            transform: translateX(-50%) translateY(20px);
-            opacity: 0;
-            visibility: hidden;
-            transition: all 0.3s ease;
-            z-index: 10;
-            pointer-events: auto; /* ⭐ Cho phép click */
-        }
+                .product-item .red_button.add_to_cart_button a:hover {
+                    background: #e74c3c;
+                    transform: translateY(-2px);
+                }
 
-        .product-item:hover .red_button.add_to_cart_button {
-            opacity: 1;
-            visibility: visible;
-            transform: translateX(-50%) translateY(0);
-        }
-
-        .product-item .red_button.add_to_cart_button a {
-            display: block;
-            padding: 12px 30px;
-            background: #fe4c50;
-            color: white;
-            text-decoration: none;
-            border-radius: 25px;
-            font-weight: 600;
-            text-transform: uppercase;
-            font-size: 13px;
-            white-space: nowrap;
-            box-shadow: 0 4px 15px rgba(254, 76, 80, 0.4);
-            transition: all 0.3s ease;
-        }
-
-            .product-item .red_button.add_to_cart_button a:hover {
-                background: #e74c3c;
-                box-shadow: 0 6px 20px rgba(231, 76, 60, 0.5);
-                transform: translateY(-2px);
+            /* Card Effect */
+            .product-item .product.discount, .product-item .product.product_filter {
+                border-radius: 8px;
+                overflow: hidden;
+                box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+                transition: all 0.3s ease;
+                background: white;
             }
 
-    /* Product bubble (sale badge) - giữ nguyên vị trí */
-    .product_bubble {
-        position: absolute;
-        z-index: 5;
-        pointer-events: none;
-    }
+            .product-item:hover .product.discount, .product-item:hover .product.product_filter {
+                box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+                transform: translateY(-5px);
+            }
+    </style>
+}
 
-    .product_bubble_right {
-        top: 10px;
-        right: 10px;
-    }
-
-    .product_bubble_left {
-        top: 10px;
-        left: 10px;
-    }
-
-    /* Product info - đảm bảo không bị overlay che */
-    .product-item .product_info {
-        position: relative;
-        z-index: 2;
-        background: white;
-        padding: 20px 15px;
-        min-height: 120px;
-    }
-
-    /* Đảm bảo toàn bộ product card có thể hover */
-    .product-item .product.discount,
-    .product-item .product.product_filter {
-        position: relative;
-        background: white;
-        border-radius: 8px;
-        overflow: hidden;
-        box-shadow: 0 2px 10px rgba(0,0,0,0.08);
-        transition: all 0.3s ease;
-    }
-
-    .product-item:hover .product.discount,
-    .product-item:hover .product.product_filter {
-        box-shadow: 0 5px 20px rgba(0,0,0,0.15);
-        transform: translateY(-5px);
-    }
-
-    /* Responsive */
-@@media (max-width: 991px) {
-        .product-item .product_image
-
+<div class="main_slider_area">
+    @if (Model != null && Model.Any())
     {
-        height: 250px;
-    }
+        <div id="mainSlider" class="carousel slide carousel-fade" data-ride="carousel" data-interval="5000">
+            <ol class="carousel-indicators">
+                @for (int i = 0; i < Model.Count(); i++)
+                {
+                    <li data-target="#mainSlider" data-slide-to="@i" class="@(i == 0 ? "active" : "")"></li>
+                }
+            </ol>
 
-    .product-item .red_button.add_to_cart_button {
-        bottom: 50px;
-    }
+            <div class="carousel-inner">
+                @{
+                    var first = true;
+                }
+                @foreach (var item in Model)
+                {
+                    <div class="carousel-item @(first ? "active" : "")">
+                        <img src="@item.Image" class="d-block w-100" alt="@item.Title">
 
-    }
+                        <div class="carousel-caption d-none d-md-block">
+                            <div class="container fill_height">
+                                <div class="row align-items-center fill_height">
+                                    <div class="col">
+                                        <div class="main_slider_content text-left">
+                                            @if (!string.IsNullOrEmpty(item.Decription))
+                                            {
+                                                <h6>@item.Decription</h6>
+                                            }
+                                            <h1>@item.Title</h1>
+                                            @if (!string.IsNullOrEmpty(item.Link))
+                                            {
+                                                <div class="red_button shop_now_button" style="margin-top: 20px;">
+                                                    <a href="@item.Link">Xem ngay</a>
+                                                </div>
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    first = false;
+                }
+            </div>
 
-@@media (max-width: 767px) {
-        .product-item .product_image
-
-    {
-        height: 300px;
+            <a class="carousel-control-prev" href="javascript:void(0);" data-target="#mainSlider" role="button" data-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="sr-only">Previous</span>
+            </a>
+            <a class="carousel-control-next" href="javascript:void(0);" data-target="#mainSlider" role="button" data-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="sr-only">Next</span>
+            </a>
+        </div>
     }
+</div>
 
-    .product-item .red_button.add_to_cart_button a {
-        padding: 10px 20px;
-        font-size: 12px;
-    }
+<div class="banner_section"></div>
+@await Component.InvokeAsync("MenuDiscount")
+<div class="new_arrivals">
+    <div class="container">
+        @await Component.InvokeAsync("MenuArrivals")
+    </div>
+</div>
 
-    }
-</style>
+<div class="deal_ofthe_week">
+    <div class="container">
+        <div class="row align-items-center">    
+            <div class="col-lg-6">
+                <div class="deal_ofthe_week_img">
+                    <img src="~/Content/Assets/images/deal_ofthe_week.png" alt="Deal of the Week">
+                </div>
+            </div>
+            <div class="col-lg-6 text-right deal_ofthe_week_col">
+                <div class="deal_ofthe_week_content d-flex flex-column align-items-center float-right">
+                    <div class="section_title"><h2>Deal Of The Week</h2></div>
+                    <ul class="timer">
+                        <li class="d-inline-flex flex-column justify-content-center align-items-center">
+                            <div id="day" class="timer_num">03</div><div class="timer_unit">Ngày</div>
+                        </li>
+                        <li class="d-inline-flex flex-column justify-content-center align-items-center">
+                            <div id="hour" class="timer_num">15</div><div class="timer_unit">Giờ</div>
+                        </li>
+                        <li class="d-inline-flex flex-column justify-content-center align-items-center">
+                            <div id="minute" class="timer_num">45</div><div class="timer_unit">Phút</div>
+                        </li>
+                        <li class="d-inline-flex flex-column justify-content-center align-items-center">
+                            <div id="second" class="timer_num">23</div><div class="timer_unit">Giây</div>
+                        </li>
+                    </ul>
+                    <div class="red_button deal_ofthe_week_button"><a href="/Product">Mua ngay</a></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="best_sellers" style="padding: 80px 0;">
+    <div class="container">
+        @await Component.InvokeAsync("MenuSale", new { count = 12, featuredOnly = false })
+    </div>
+</div>
 
 @section Scripts {
     <script>
         $(document).ready(function() {
-            // ===== Khởi tạo Owl Carousel cho Sale Products =====
+            // ===== 1. Slider Banner (Đã có class carousel-fade trong HTML) =====
+            $('.carousel').carousel({
+                interval: 5000,
+                pause: "hover"
+            });
+
+            // ===== 2. Owl Carousel Sale Products =====
             if ($('.sale_products_slider').length) {
                 var saleSlider = $('.sale_products_slider');
-
                 saleSlider.owlCarousel({
-                    loop: true,
-                    margin: 20,
-                    dots: true,
-                    nav: false,
-                    autoplay: true,
-                    autoplayTimeout: 4000,
-                    autoplayHoverPause: true,
-                    smartSpeed: 800,
+                    loop: true, margin: 20, dots: true, nav: false, autoplay: true, autoplayTimeout: 4000, smartSpeed: 800,
                     responsive: {
-                        0: {
-                            items: 1,
-                            margin: 15
-                        },
-                        576: {
-                            items: 2,
-                            margin: 15
-                        },
-                        768: {
-                            items: 3,
-                            margin: 20
-                        },
-                        992: {
-                            items: 4,
-                            margin: 20
-                        }
+                        0: { items: 1, margin: 15 }, 576: { items: 2, margin: 15 }, 768: { items: 3, margin: 20 }, 992: { items: 4, margin: 20 }
                     }
                 });
-
-                // Navigation buttons
-                $('.sale_products_nav_left').on('click', function() {
-                    saleSlider.trigger('prev.owl.carousel', [800]);
-                });
-
-                $('.sale_products_nav_right').on('click', function() {
-                    saleSlider.trigger('next.owl.carousel', [800]);
-                });
+                $('.sale_products_nav_left').on('click', function() { saleSlider.trigger('prev.owl.carousel'); });
+                $('.sale_products_nav_right').on('click', function() { saleSlider.trigger('next.owl.carousel'); });
             }
 
-            // ===== Countdown Timer cho Deal of the Week =====
+            // ===== 3. Countdown Timer =====
             function updateTimer() {
                 var now = new Date().getTime();
                 var targetDate = new Date();
                 targetDate.setDate(targetDate.getDate() + 3);
                 targetDate.setHours(15, 45, 23);
-
                 var distance = targetDate - now;
-
-                if (distance < 0) {
-                    // Timer hết hạn
-                    $('#day, #hour, #minute, #second').text('00');
-                    return;
-                }
-
+                if (distance < 0) return;
                 var days = Math.floor(distance / (1000 * 60 * 60 * 24));
                 var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
                 var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
                 var seconds = Math.floor((distance % (1000 * 60)) / 1000);
-
-                $('#day').text(String(days).padStart(2, '0'));
-                $('#hour').text(String(hours).padStart(2, '0'));
-                $('#minute').text(String(minutes).padStart(2, '0'));
-                $('#second').text(String(seconds).padStart(2, '0'));
+                $('#day').text(String(days).padStart(2, '0')); $('#hour').text(String(hours).padStart(2, '0'));
+                $('#minute').text(String(minutes).padStart(2, '0')); $('#second').text(String(seconds).padStart(2, '0'));
             }
-
-            updateTimer();
             setInterval(updateTimer, 1000);
 
-            // ===== Lazy Loading cho Images =====
+            // ===== 4. Lazy Loading =====
             if ('IntersectionObserver' in window) {
-                const imageObserver = new IntersectionObserver((entries, observer) => {
+                const imgObserver = new IntersectionObserver((entries, observer) => {
                     entries.forEach(entry => {
                         if (entry.isIntersecting) {
                             const img = entry.target;
-                            if (img.dataset.src) {
-                                img.src = img.dataset.src;
-                                img.removeAttribute('data-src');
-                                observer.unobserve(img);
-                            }
+                            if (img.dataset.src) { img.src = img.dataset.src; img.removeAttribute('data-src'); observer.unobserve(img); }
                         }
                     });
                 });
-
-                document.querySelectorAll('img[data-src]').forEach(img => {
-                    imageObserver.observe(img);
-                });
+                document.querySelectorAll('img[data-src]').forEach(img => imgObserver.observe(img));
             }
 
-            // ===== Smooth Scroll cho các button =====
+            // ===== 5. Smooth Scroll =====
             $('a[href^="#"]').on('click', function(e) {
                 var target = $(this.getAttribute('href'));
-                if(target.length) {
-                    e.preventDefault();
-                    $('html, body').stop().animate({
-                        scrollTop: target.offset().top - 70
-                    }, 1000);
-                }
+                if(target.length) { e.preventDefault(); $('html, body').stop().animate({ scrollTop: target.offset().top - 70 }, 1000); }
             });
         });
     </script>

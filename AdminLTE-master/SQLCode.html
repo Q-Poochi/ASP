@@ -1,0 +1,99 @@
+-- ============================================
+-- FILE: database/insert_sample_data.sql
+-- MÔ TẢ: Thêm dữ liệu mẫu vào database
+-- ============================================
+
+-- 1. Thêm dữ liệu vào bảng ROLE
+INSERT INTO `role` (`id`, `ten`) VALUES
+(1, 'Quản lý'),
+(2, 'Nhân viên'),
+(3, 'Thực tập sinh'),
+(4, 'Trưởng phòng'),
+(5, 'Phó phòng');
+
+-- 2. Thêm dữ liệu vào bảng TRÌNH ĐỘ
+INSERT INTO `trinhdo` (`id`, `loai`) VALUES
+(1, 'Đại học'),
+(2, 'Cao đẳng'),
+(3, 'Trung cấp'),
+(4, 'Thạc sĩ'),
+(5, 'Tiến sĩ'),
+(6, 'Chứng chỉ nghề');
+
+-- 3. Thêm dữ liệu vào bảng NHÂN VIÊN
+INSERT INTO `nhanvien` (`id`, `ho`, `ten`, `diachi`, `sdt`, `ngaysinh`, `id_trinhdo`, `id_role`, `luongcoban`, `ngayvaolam`) VALUES
+(1, 'Nguyễn Văn', 'An', '123 Lê Lợi, Q1, TP.HCM', '0901234567', '1990-05-15', 1, 1, 15000000.00, '2020-01-15'),
+(2, 'Trần Thị', 'Bình', '456 Nguyễn Huệ, Q1, TP.HCM', '0912345678', '1995-08-20', 2, 2, 10000000.00, '2021-03-10'),
+(3, 'Lê Văn', 'Cường', '789 Võ Văn Tần, Q3, TP.HCM', '0923456789', '1988-12-01', 1, 4, 18000000.00, '2019-06-20'),
+(4, 'Phạm Thị', 'Dung', '321 Hai Bà Trưng, Q3, TP.HCM', '0934567890', '1992-03-25', 2, 2, 9000000.00, '2022-09-01'),
+(5, 'Hoàng Văn', 'Em', '654 Điện Biên Phủ, Q10, TP.HCM', '0945678901', '1998-07-10', 3, 3, 7000000.00, '2023-01-15'),
+(6, 'Võ Thị', 'Giang', '147 Cách Mạng Tháng 8, Q10, TP.HCM', '0956789012', '1993-11-30', 4, 4, 20000000.00, '2018-08-05'),
+(7, 'Đặng Văn', 'Hùng', '258 Lý Thường Kiệt, Q5, TP.HCM', '0967890123', '1991-02-14', 1, 5, 16000000.00, '2020-05-20'),
+(8, 'Bùi Thị', 'Lan', '369 Nguyễn Trãi, Q5, TP.HCM', '0978901234', '1996-09-08', 2, 2, 8500000.00, '2021-11-12'),
+(9, 'Phan Văn', 'Minh', '741 Trần Hưng Đạo, Q1, TP.HCM', '0989012345', '1994-06-22', 1, 2, 11000000.00, '2022-02-28'),
+(10, 'Trương Thị', 'Nga', '852 Phan Xích Long, Phú Nhuận, TP.HCM', '0990123456', '1997-04-18', 3, 3, 7500000.00, '2023-07-01');
+
+-- 4. Thêm dữ liệu vào bảng CHẤM CÔNG (tháng hiện tại)
+INSERT INTO `chamcong` (`id`, `id_nv`, `ngay`, `gio_vao`, `gio_ra`, `trangthai`) VALUES
+-- Ngày 01/12/2025
+(1, 1, '2024-12-01', '08:00:00', '17:30:00', 'DiLam'),
+(2, 2, '2024-12-01', '08:15:00', '17:35:00', 'DiTre'),
+(3, 3, '2024-12-01', '07:55:00', '17:25:00', 'DiLam'),
+(4, 4, '2024-12-01', NULL, NULL, 'NghiPhep'),
+(5, 5, '2024-12-01', '08:00:00', '17:30:00', 'DiLam'),
+(6, 6, '2024-12-01', '08:00:00', '18:00:00', 'TangCa'),
+(7, 7, '2024-12-01', '08:10:00', '17:30:00', 'DiLam'),
+(8, 8, '2024-12-01', '08:00:00', '17:30:00', 'DiLam'),
+(9, 9, '2024-12-01', NULL, NULL, 'NghiKhongPhep'),
+(10, 10, '2024-12-01', '08:00:00', '17:30:00', 'DiLam'),
+
+-- Ngày 02/12/2025 (hôm nay)
+(11, 1, '2024-12-02', '08:00:00', NULL, 'DiLam'),
+(12, 2, '2024-12-02', '08:05:00', NULL, 'DiLam'),
+(13, 3, '2024-12-02', '08:00:00', NULL, 'DiLam'),
+(14, 4, '2024-12-02', '08:00:00', NULL, 'DiLam'),
+(15, 5, '2024-12-02', NULL, NULL, 'NghiPhep'),
+(16, 6, '2024-12-02', '08:00:00', NULL, 'DiLam'),
+(17, 7, '2024-12-02', '08:20:00', NULL, 'DiTre'),
+(18, 8, '2024-12-02', '08:00:00', NULL, 'DiLam'),
+(19, 9, '2024-12-02', '08:00:00', NULL, 'DiLam'),
+(20, 10, '2024-12-02', '08:00:00', NULL, 'DiLam');
+
+-- 5. Thêm dữ liệu vào bảng LƯƠNG (tháng 11/2024)
+INSERT INTO `luong` (`id`, `id_nv`, `thang`, `nam`, `luongcoban`, `phucap`, `thuong`, `phat`, `thucnhan`) VALUES
+(1, 1, 11, 2024, 15000000.00, 2000000.00, 1000000.00, 0.00, 18000000.00),
+(2, 2, 11, 2024, 10000000.00, 1000000.00, 500000.00, 0.00, 11500000.00),
+(3, 3, 11, 2024, 18000000.00, 3000000.00, 2000000.00, 0.00, 23000000.00),
+(4, 4, 11, 2024, 9000000.00, 800000.00, 0.00, 200000.00, 9600000.00),
+(5, 5, 11, 2024, 7000000.00, 500000.00, 0.00, 0.00, 7500000.00),
+(6, 6, 11, 2024, 20000000.00, 4000000.00, 3000000.00, 0.00, 27000000.00),
+(7, 7, 11, 2024, 16000000.00, 2500000.00, 1500000.00, 0.00, 20000000.00),
+(8, 8, 11, 2024, 8500000.00, 700000.00, 300000.00, 0.00, 9500000.00),
+(9, 9, 11, 2024, 11000000.00, 1200000.00, 800000.00, 0.00, 13000000.00),
+(10, 10, 11, 2024, 7500000.00, 600000.00, 0.00, 0.00, 8100000.00);
+
+-- 6. Thêm dữ liệu vào bảng ĐƠN TĂNG LƯƠNG
+INSERT INTO `dontangluong` (`id`, `id_nv`, `ngaygui`, `muc_tang`, `lydo`, `trangthai`) VALUES
+(1, 2, '2024-11-15', 2000000.00, 'Hoàn thành xuất sắc dự án Q3', 'ChoDuyet'),
+(2, 5, '2024-11-20', 1500000.00, 'Đã hoàn thành khóa đào tạo chuyên môn', 'DaDuyet'),
+(3, 8, '2024-11-25', 1000000.00, 'Năng suất làm việc tăng cao', 'ChoDuyet'),
+(4, 9, '2024-11-28', 2500000.00, 'Được khách hàng đánh giá cao', 'TuChoi');
+
+-- 7. Thêm dữ liệu vào bảng ĐƠN NGHỈ
+INSERT INTO `donnghi` (`id`, `id_nv`, `ngaynghi`, `songay`, `lydo`, `trangthai`) VALUES
+(1, 4, '2024-12-01', 1, 'Khám sức khỏe định kỳ', 'DaDuyet'),
+(2, 5, '2024-12-02', 2, 'Việc gia đình', 'DaDuyet'),
+(3, 7, '2024-12-05', 3, 'Du lịch nghỉ phép', 'ChoDuyet'),
+(4, 10, '2024-12-10', 1, 'Giải quyết việc cá nhân', 'ChoDuyet'),
+(5, 3, '2024-12-15', 5, 'Nghỉ phép năm', 'ChoDuyet');
+
+-- ============================================
+-- RESET AUTO_INCREMENT (nếu cần)
+-- ============================================
+ALTER TABLE `role` AUTO_INCREMENT = 6;
+ALTER TABLE `trinhdo` AUTO_INCREMENT = 7;
+ALTER TABLE `nhanvien` AUTO_INCREMENT = 11;
+ALTER TABLE `chamcong` AUTO_INCREMENT = 21;
+ALTER TABLE `luong` AUTO_INCREMENT = 11;
+ALTER TABLE `dontangluong` AUTO_INCREMENT = 5;
+ALTER TABLE `donnghi` AUTO_INCREMENT = 6;

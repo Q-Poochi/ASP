@@ -1,0 +1,53 @@
+﻿@model IEnumerable<WebQuanLyBanQuanAo.Models.EF.TbQuangCao>
+
+@if (Model != null && Model.Any())
+{
+    <div id="mainSliderCarousel" class="carousel slide" data-ride="carousel">
+        <ol class="carousel-indicators">
+            @for (int i = 0; i < Model.Count(); i++)
+            {
+                <li data-target="#mainSliderCarousel" data-slide-to="@i" class="@(i == 0 ? "active" : "")"></li>
+            }
+        </ol>
+
+        <div class="carousel-inner">
+            @{
+                int index = 0;
+            }
+            @foreach (var item in Model)
+            {
+                <div class="carousel-item @(index == 0 ? "active" : "")">
+
+                    <div class="main_slider" style="background-image:url('@item.Image'); background-size: cover; background-position: center center;">
+                        <div class="container fill_height">
+                            <div class="row align-items-center fill_height">
+                                <div class="col">
+                                    <div class="main_slider_content">
+                                        <h6>@item.Title</h6>
+
+                                        <h1>@Html.Raw(item.Decription)</h1>
+
+                                        <div class="red_button shop_now_button">
+                                            <a href="@(string.IsNullOrEmpty(item.Link) ? "/Product" : item.Link)">Mua sắm ngay</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                index++;
+            }
+        </div>
+
+        <a class="carousel-control-prev" href="#mainSliderCarousel" role="button" data-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="sr-only">Previous</span>
+        </a>
+        <a class="carousel-control-next" href="#mainSliderCarousel" role="button" data-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="sr-only">Next</span>
+        </a>
+    </div>
+}

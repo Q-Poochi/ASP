@@ -1,0 +1,60 @@
+﻿@model WebQuanLyBanQuanAo.Models.EF.TbQuangCao
+@{
+    ViewData["Title"] = "Cập nhật Quảng Cáo";
+    Layout = "~/Areas/admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<section class="content-header">
+    <div class="container-fluid">
+        <h1>Cập nhật Banner / Quảng cáo</h1>
+    </div>
+</section>
+
+<section class="content">
+    <div class="card">
+        <div class="card-body">
+            <form asp-action="Edit" method="post" enctype="multipart/form-data">
+                <input type="hidden" asp-for="Id" />
+
+                <div class="form-group">
+                    <label>Tiêu đề</label>
+                    <input asp-for="Title" class="form-control" />
+                    <span asp-validation-for="Title" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label>Mô tả (Decription)</label>
+                    <textarea asp-for="Decription" class="form-control" rows="3"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Hình ảnh hiện tại</label><br />
+                    @if (!string.IsNullOrEmpty(Model.Image))
+                    {
+                        <img src="@Model.Image" style="width: 200px; margin-bottom: 10px; border: 1px solid #ddd;" />
+                    }
+                    <input type="hidden" asp-for="Image" />
+
+                    <label class="d-block mt-2">Chọn ảnh mới (nếu muốn thay đổi)</label>
+                    <input type="file" name="AnhDaiDien" class="form-control" />
+                </div>
+
+                <div class="form-group">
+                    <label>Link liên kết</label>
+                    <input asp-for="Link" class="form-control" />
+                </div>
+
+                <div class="form-group">
+                    <label>Loại (Type)</label>
+                    <select asp-for="Type" class="form-control">
+                        <option value="1">Slide Chính (Trang chủ)</option>
+                        <option value="2">Banner Quảng cáo nhỏ</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Cập nhật</button>
+                <a asp-action="Index" class="btn btn-secondary">Quay lại</a>
+            </form>
+        </div>
+    </div>
+</section>

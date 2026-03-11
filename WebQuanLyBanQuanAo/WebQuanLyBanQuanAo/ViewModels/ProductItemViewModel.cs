@@ -27,7 +27,7 @@ namespace WebQuanLyBanQuanAo.ViewModel
         public bool IsFeature { get; set; }
         public bool IsHome { get; set; }
         public int TotalQuantity { get; set; }
-
+        public bool IsNew { get; set; }
         // Category
         public string CategoryAlias { get; set; } = string.Empty;
         public string CategoryName { get; set; } = string.Empty;
@@ -45,16 +45,7 @@ namespace WebQuanLyBanQuanAo.ViewModel
             return 0;
         }
 
-        public bool IsNew()
-        {
-            if (CreateDate.HasValue)
-            {
-                var daysSinceCreated = (DateTime.Now - CreateDate.Value).TotalDays;
-                return daysSinceCreated <= 30; // Sản phẩm mới trong 30 ngày
-            }
-            return false;
-        }
-
+        
         public string GetImageUrl()
         {
             // Ưu tiên: MainImage > Image > Default

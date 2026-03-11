@@ -16,7 +16,7 @@
     }
 
     .page-title {
-        font-size: 1.8rem;
+        Apply font-size: 1.8rem;
         font-weight: 700;
         color: #2c3e50;
         margin-bottom: 10px;
@@ -735,16 +735,18 @@
                             </div>
 
                             <!-- Discount Code -->
-                            <div class="discount-section">
-                                <label>Discount Code</label>
-                                <div class="discount-input-group">
-                                    <input type="text"
-                                           class="discount-input"
-                                           placeholder="Enter code"
-                                           id="discountCode" />
-                                    <button class="btn-apply" id="btnApplyDiscount">Apply</button>
+                        <div class="cart_discount">
+                            <div class="form-group">
+                                <label>Mã giảm giá</label>
+                                <div class="input-group">
+                                    <input type="text" id="discountCode" class="form-control" placeholder="Nhập mã voucher">
+
+                                    <div class="input-group-append">
+                                        <button type="button" id="btnApplyDiscount" class="btn btn-success">Apply</button>
+                                    </div>
                                 </div>
                             </div>
+                        </div>
 
                             <div class="summary-row total">
                                 <span class="label">Total</span>
@@ -900,30 +902,60 @@
                 });
             });
 
-            // ===== APPLY DISCOUNT =====
-            $(document).on('click', '#btnApplyDiscount', function(e) {
-                e.preventDefault();
-                const $btn = $(this);
-                const code = $('#discountCode').val().trim();
+        $(document).on('click', '#btnApplyDiscount', function(e) {
+            e.preventDefault();
+            const $btn = $(this);
+            const code = $('#discountCode').val().trim(); // Lấy mã từ ô input
 
-                if (!code) {
-                    Swal.fire({
-                        icon: 'warning',
-                        title: 'Thiếu mã giảm giá',
-                        text: 'Vui lòng nhập mã giảm giá!',
-                        confirmButtonColor: '#667eea'
-                    });
-                    return;
+            if (!code) {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Thiếu mã giảm giá',
+                    text: 'Vui lòng nhập mã giảm giá!',
+                    confirmButtonColor: '#667eea'
+                });
+                return;
+            }
+
+            // 1. Khóa nút để tránh bấm nhiều lần
+            $btn.prop('disabled', true);
+            var originalText = $btn.html(); // Lưu lại chữ cũ (Apply)
+            $btn.html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>');
+
+            // 2. Gửi AJAX lên Server
+            $.ajax({
+                url: '/Cart/ApplyDiscount', 
+                type: 'POST',
+                data: { code: code },
+                       success: function(rs) {
+            if (rs.success) {
+                // A. Thành công
+                toastr.success('✔️ ' + rs.msg);
+
+               
+                if ($('.summary-row.discount').length === 0) {
+                    $('<div class="summary-row discount"><span class="label">Discount</span><span class="value text-success"></span></div>').insertBefore('.summary-row.total');
                 }
 
-                $btn.prop('disabled', true);
-                $btn.html('<span class="loading-spinner"></span>');
+                // 2. Cập nhật số tiền giảm
+                $('.summary-row.discount .value').text('- ' + rs.discountAmount.toLocaleString('vi-VN') + '₫');
 
-                setTimeout(() => {
-                    toastr.error('❌ Mã giảm giá không hợp lệ');
+                // 3. Cập nhật Tổng tiền thanh toán (Total)
+                $('.summary-row.total .value').text(rs.newTotal.toLocaleString('vi-VN') + '₫');
+
+              
+
+            } else {
+                toastr.error('❌ ' + rs.msg);
+                $btn.prop('disabled', false);
+                $btn.html(originalText);
+            }
+        },
+                error: function() {
+                    toastr.error('❌ Lỗi kết nối đến Server!');
                     $btn.prop('disabled', false);
-                    $btn.html('Apply');
-                }, 1000);
+                    $btn.html(originalText);
+                }
             });
         });
 
@@ -1093,5 +1125,6 @@
             const $btnGroup = $card.find('.qty-btn-group');
             updateQuantity(cartDetailId, maxQuantity, $btnGroup, $card, '');
         }
+        });
     </script>
 }

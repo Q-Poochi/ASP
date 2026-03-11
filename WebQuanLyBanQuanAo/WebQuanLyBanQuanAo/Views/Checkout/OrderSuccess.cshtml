@@ -1,0 +1,103 @@
+﻿@model WebQuanLyBanQuanAo.Models.EF.TbOrder
+
+@{
+    ViewData["Title"] = "Đặt hàng thành công";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .success-container {
+        margin-top: 150px;
+        margin-bottom: 100px;
+    }
+
+    .icon-box {
+        color: #28a745;
+        margin-bottom: 20px;
+    }
+
+    .order-card {
+        border: none;
+        box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        border-radius: 10px;
+        background: #fff;
+    }
+
+    .btn-shopping {
+        background-color: #fe4c50;
+        color: white;
+        border: none;
+        padding: 10px 25px;
+        border-radius: 5px;
+        text-transform: uppercase;
+        font-weight: 600;
+        transition: all 0.3s;
+    }
+
+        .btn-shopping:hover {
+            background-color: #e04448;
+            color: white;
+        }
+</style>
+
+<div class="container success-container">
+    <div class="row justify-content-center">
+        <div class="col-md-8 text-center">
+            <div class="card order-card p-5">
+                <div class="icon-box">
+                    <i class="fa fa-check-circle fa-5x"></i>
+                </div>
+
+                <h2 class="font-weight-bold text-success mb-3">Đặt Hàng Thành Công!</h2>
+                <p class="lead">Cảm ơn bạn đã mua sắm tại ColoShop.</p>
+
+                <p>Mã đơn hàng của bạn là: <strong class="text-danger">#@Model.OrderCode</strong></p>
+
+                <div class="text-left mt-4 p-4 bg-light rounded border">
+                    <h5 class="border-bottom pb-2 mb-3 text-dark font-weight-bold">Thông tin đơn hàng</h5>
+
+                    <p class="mb-2">
+                        <strong>Người nhận:</strong> @Model.CustomerName
+                    </p>
+
+                    <p class="mb-2">
+                        <strong>Số điện thoại:</strong> @Model.CustomerPhone
+                    </p>
+
+                    <p class="mb-2">
+                        <strong>Địa chỉ:</strong>
+                        @Model.ShippingAddress@(string.IsNullOrEmpty(Model.Ward) ? "" : ", " + Model.Ward)@(string.IsNullOrEmpty(Model.District) ? "" : ", " + Model.District)@(string.IsNullOrEmpty(Model.Province) ? "" : ", " + Model.Province)
+                    </p>
+
+                    <p class="mb-2">
+                        <strong>Phương thức thanh toán:</strong>
+                        @if (Model.PaymentMethod == "COD")
+                        {
+                            <span>Tiền mặt khi nhận hàng (COD)</span>
+                        }
+                        else if (Model.PaymentMethod == "BankTransfer")
+                        {
+                            <span>Chuyển khoản ngân hàng</span>
+                        }
+                        else
+                        {
+                            <span>@Model.PaymentMethod</span>
+                        }
+                    </p>
+
+                    <p class="mb-0 mt-3 pt-3 border-top" style="font-size: 1.2em;">
+                        <strong>Tổng thanh toán:</strong>
+                        <span class="text-danger font-weight-bold">
+                            @Model.FinalAmount.ToString("N0")₫
+                        </span>
+                    </p>
+                </div>
+
+                <div class="mt-5">
+                    <a href="/" class="btn btn-outline-dark mr-2">Về trang chủ</a>
+                    <a href="/Product" class="btn btn-shopping">Tiếp tục mua sắm</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

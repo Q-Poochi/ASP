@@ -1,8 +1,9 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using WebQuanLyBanQuanAo.Data;
-using X.PagedList.Extensions;
 using System.Linq;
+using System.Security.Claims;
+using WebQuanLyBanQuanAo.Data;
+using X.PagedList;
 
 namespace WebQuanLyBanQuanAo.Controllers
 {
@@ -55,6 +56,19 @@ namespace WebQuanLyBanQuanAo.Controllers
                 .Distinct()
                 .OrderBy(x => x.SortOrder)
                 .ToList();
+
+            var wishlistIds = new List<int>();
+            if (User.Identity.IsAuthenticated)
+            {
+                var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+                wishlistIds = _db.TbUserWishlists
+                    .Where(x => x.UserID == userId)
+                    .Select(x => x.ProductID)
+                    .ToList();
+            }
+
+            // Truyền danh sách ID này sang View
+            ViewBag.WishlistIds = wishlistIds;
 
             return View(products);
         }
@@ -172,6 +186,59 @@ namespace WebQuanLyBanQuanAo.Controllers
             {
                 return Json(new { success = false, message = ex.Message });
             }
+        }
+
+        // Replace your existing FindProduct method with this:
+        [HttpGet]
+        public IActionResult FindProduct(string keyword)
+        {
+            if (string.IsNullOrEmpty(keyword) || keyword.Length < 2)
+            {
+                return Json(new { success = false });
+            }
+
+            // We need to include TbDetailProducts to calculate price dynamically
+            var products = _db.TbProducts
+                .AsNoTracking()
+                .Include(x => x.TbDetailProducts) // Load variants
+                .Where(x => x.Title.Contains(keyword) || x.CategoryProduct.Title.Contains(keyword))
+                .Take(10)
+                .ToList() // Execute query first to do complex logic in memory
+                .Select(x => new
+                {
+                    id = x.Id,
+                    alias = x.Alias,
+                    title = x.Title,
+                    image = x.Image,
+                    // Use the calculated property we added to TbProduct model
+                    price =  x.Price,
+                    priceSale = x.PriceSale
+                })
+                .ToList();
+
+            return Json(new { success = true, data = products });
+        }
+
+        // 2. Trang kết quả tìm kiếm (Khi nhấn Enter)
+        public IActionResult Search(string keyword, int? page)
+        {
+            var items = _db.TbProducts
+                .Include(x => x.CategoryProduct)
+                .Include(x => x.TbDetailProducts) // 👈 QUAN TRỌNG: Phải có dòng này mới lấy được giá biến thể
+                .AsQueryable();
+
+            if (!string.IsNullOrEmpty(keyword))
+            {
+                items = items.Where(x => x.Title.Contains(keyword) || x.CategoryProduct.Title.Contains(keyword));
+            }
+
+            ViewBag.Keyword = keyword;
+
+            int pageSize = 12;
+            int pageNumber = (page ?? 1);
+
+            // Trả về View Index để hiển thị
+            return View("Index", items.ToPagedList(pageNumber, pageSize));
         }
     }
 }

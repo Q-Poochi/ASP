@@ -1,5 +1,6 @@
 ﻿@using X.PagedList
 @using X.PagedList.Mvc.Core
+@using X.PagedList.Web.Common
 @model IPagedList<WebQuanLyBanQuanAo.Models.EF.TbProduct>
 
 @{
@@ -127,6 +128,14 @@
                                                 <i class="fas fa-home"></i> Home
                                             </span>
                                         }
+
+                                        @if (item.IsNew)
+                                        {
+                                            <span id="new-badge-@item.Id" class="badge @(item.IsNew ? "badge-info" : "d-none")" style="font-size: 10px;">
+                                                <i class="fas fa-certificate"></i> New
+                                            </span>
+                                        }
+
                                         @if (item.IsFeature)
                                         {
                                             <span class="badge badge-warning" style="font-size: 10px;">
@@ -184,6 +193,13 @@
                                                 onclick="toggleHome(@item.Id, @item.IsHome.ToString().ToLower())"
                                                 title="@(item.IsHome ? "Đang hiện trang chủ" : "Click để hiện trang chủ")">
                                             <i class="fas fa-home"></i>
+                                        </button>
+                                        <!-- Toggle NEW -->
+                                        <button id="new-btn-@item.Id"
+                                                class="btn @(item.IsNew ? "btn-info" : "btn-outline-info")"
+                                                onclick="toggleNew(@item.Id, @item.IsNew.ToString().ToLower())"
+                                                title="@(item.IsNew ? "Đang có nhãn Mới" : "Gán nhãn Mới")">
+                                            <i class="fas fa-certificate"></i>
                                         </button>
 
                                         <!-- Toggle Feature -->
@@ -542,6 +558,45 @@
                             // Reload để cập nhật badge
                             setTimeout(() => location.reload(), 1500);
                         }
+                    });
+                }
+            });
+        }
+
+              // ========== TOGGLE NEW ==========
+        function toggleNew(id, currentStatus) {
+            
+            fetch('/admin/products/togglenew', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams({
+                    'id': id,
+                    '__RequestVerificationToken': $('input[name="__RequestVerificationToken"]').val()
+                })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    // Cập nhật giao diện nút bấm và badge
+                    const btn = $('#new-btn-' + id);
+                    const badge = $('#new-badge-' + id);
+
+                    if (data.isNew) {
+                        btn.removeClass('btn-outline-info').addClass('btn-info');
+                        badge.removeClass('d-none').addClass('badge-info');
+                    } else {
+                        btn.removeClass('btn-info').addClass('btn-outline-info');
+                        badge.removeClass('badge-info').addClass('d-none');
+                    }
+                    // Update lại onclick
+                    btn.attr('onclick', `toggleNew(${id}, ${data.isNew})`);
+
+                    // Thông báo nhỏ (Toast)
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Thành công',
+                        text: data.message,
+                        toast: true, position: 'top-end', showConfirmButton: false, timer: 1500
                     });
                 }
             });

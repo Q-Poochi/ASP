@@ -1,0 +1,61 @@
+﻿@model WebQuanLyBanQuanAo.Models.EF.TbQuangCao
+@{
+    ViewData["Title"] = "Thêm mới Quảng Cáo";
+    Layout = "~/Areas/admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<section class="content-header">
+    <div class="container-fluid">
+        <div class="row mb-2">
+            <div class="col-sm-6">
+                <h1>Thêm mới Banner / Quảng cáo</h1>
+            </div>
+            <div class="col-sm-6 text-right">
+                <a asp-action="Index" class="btn btn-secondary">Quay lại</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="content">
+    <div class="card">
+        <div class="card-body">
+            <form asp-action="Add" method="post" enctype="multipart/form-data">
+
+                <div class="form-group">
+                    <label>Tiêu đề <span class="text-danger">*</span></label>
+                    <input asp-for="Title" class="form-control" placeholder="Ví dụ: Sale mùa hè 2025" />
+                    <span asp-validation-for="Title" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label>Mô tả</label>
+                    <textarea asp-for="Decription" class="form-control" rows="3" placeholder="Giảm giá 50%..."></textarea>
+                    <span asp-validation-for="Decription" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label>Hình ảnh</label>
+                    <input type="file" name="AnhDaiDien" class="form-control" />
+                </div>
+
+                <div class="form-group">
+                    <label>Link liên kết</label>
+                    <input asp-for="Link" class="form-control" placeholder="/Product" />
+                </div>
+
+                <div class="form-group">
+                    <label>Loại (Type)</label>
+                    <select asp-for="Type" class="form-control">
+                        <option value="1">Slide Chính (Trang chủ)</option>
+                        <option value="2">Banner Quảng cáo nhỏ</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <button type="submit" class="btn btn-success">Lưu lại</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>

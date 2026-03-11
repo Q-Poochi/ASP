@@ -1,5 +1,6 @@
 ﻿@using X.PagedList.Mvc.Core
 @using X.PagedList
+@using X.PagedList.Web.Common
 @model IPagedList<WebQuanLyBanQuanAo.Models.EF.TbProduct>
 
 @{
@@ -138,7 +139,7 @@
                                     </li>
 
                                     <!-- ⭐ FIX PAGE SIZE SELECTOR -->
-                                    <li>
+                                  @*   <li>
                                         <span>Show</span>
                                         <span class="num_sorting_text">@currentPageSize</span>
                                         <i class="fa fa-angle-down"></i>
@@ -156,7 +157,7 @@
                                             }
                                         </ul>
                                     </li>
-                                </ul>
+                                </ul> *@
 
                                 <div class="pages d-flex flex-row align-items-center">
                                     @if (Model.PageCount > 1)
@@ -187,87 +188,139 @@
 
                                     foreach (var product in Model)
                                     {
-                                        // Lấy ảnh mặc định
+                                        // 1. Xử lý ảnh đại diện (Ưu tiên ảnh Default -> Ảnh đầu -> Ảnh gốc)
                                         var defaultImage = product.TbProductImages?.FirstOrDefault(x => x.IsDefault)?.Image
                                         ?? product.TbProductImages?.FirstOrDefault()?.Image
                                         ?? product.Image;
                                         var imageUrl = string.IsNullOrEmpty(defaultImage) ? "/Content/Images/default.png" : defaultImage;
 
-                                        // Tính giá từ TbDetailProducts (variants)
-                                        var activeVariants = product.TbDetailProducts?.Where(v => v.IsActive && v.Quantity > 0).ToList();
+                                        // 2. LOGIC TÍNH GIÁ THÔNG MINH 
+                                        // Lấy các biến thể đang hoạt động & còn hàng
+                                        var activeVariants = product.TbDetailProducts?
+                                        .Where(v => v.IsActive && v.Quantity > 0)
+                                        .ToList();
 
-                                        decimal productMinPrice = 0;
-                                        decimal productMaxPrice = 0;
-                                        decimal productOriginalPrice = 0;
-                                        bool hasActiveSale = false;
-
-                                        if (activeVariants != null && activeVariants.Any())
+                                        int totalQuantity = 0;
+                                        if (product.TbDetailProducts != null && product.TbDetailProducts.Any())
                                         {
-                                            var currentPrices = new List<decimal>();
-
-                                            foreach (var v in activeVariants)
-                                            {
-                                                decimal variantPrice = v.PriceAdjustment ?? product.Price;
-
-                                                if (v.SalePrice.HasValue && v.SalePrice < variantPrice)
-                                                {
-                                                    bool isSaleActive = true;
-
-                                                    if (v.SaleStartDate.HasValue && now < v.SaleStartDate.Value)
-                                                        isSaleActive = false;
-
-                                                    if (v.SaleEndDate.HasValue && now > v.SaleEndDate.Value)
-                                                        isSaleActive = false;
-
-                                                    if (isSaleActive)
-                                                    {
-                                                        hasActiveSale = true;
-                                                        currentPrices.Add(v.SalePrice.Value);
-                                                    }
-                                                    else
-                                                    {
-                                                        currentPrices.Add(variantPrice);
-                                                    }
-                                                }
-                                                else
-                                                {
-                                                    currentPrices.Add(variantPrice);
-                                                }
-                                            }
-
-                                            productMinPrice = currentPrices.Min();
-                                            productMaxPrice = currentPrices.Max();
-
-                                            var basePrices = activeVariants.Select(v => v.PriceAdjustment ?? product.Price).ToList();
-                                            productOriginalPrice = basePrices.Min();
+                                            // Nếu có biến thể, tổng tồn kho = tổng active variants
+                                            // Lưu ý: activeVariants ở trên đã filter quantity > 0, nên nếu muốn check hết hàng thì phải check activeVariants count hoặc sum lại
+                                            totalQuantity = activeVariants.Sum(x => x.Quantity);
                                         }
                                         else
                                         {
-                                            productMinPrice = product.PriceSale ?? product.Price;
-                                            productOriginalPrice = product.Price;
-                                            hasActiveSale = product.PriceSale.HasValue && product.PriceSale < product.Price;
+                                            // Nếu không có biến thể, lấy số lượng gốc
+                                            totalQuantity = product.TotalQuantity;
                                         }
 
+                                        bool isOutOfStock = totalQuantity <= 0;
+                                        decimal minPriceDisplay = 0;
+                                        decimal maxPriceDisplay = 0;
+                                        decimal originalPriceDisplay = 0;
+                                        bool isSale = false;
+
+                                        if (activeVariants != null && activeVariants.Any())
+                                        {
+                                            // TRƯỜNG HỢP A: CÓ BIẾN THỂ (Size/Màu) -> Tính từ bảng con
+                                            var variantPrices = activeVariants.Select(v =>
+                                            {
+                                                // Giá gốc của biến thể (nếu null thì lấy giá cha, nếu cha 0 thì chịu :D)
+                                                var regularPrice = v.PriceAdjustment ?? product.Price;
+
+                                                // Check Sale
+                                                bool variantIsSale = v.SalePrice.HasValue && v.SalePrice < regularPrice;
+
+                                                // Check ngày Sale
+                                                if (variantIsSale && v.SaleStartDate.HasValue && now < v.SaleStartDate.Value) variantIsSale = false;
+                                                if (variantIsSale && v.SaleEndDate.HasValue && now > v.SaleEndDate.Value) variantIsSale = false;
+
+                                                return new
+                                                {
+                                                    FinalPrice = variantIsSale ? v.SalePrice.Value : regularPrice,
+                                                    OriginalPrice = regularPrice,
+                                                    IsSale = variantIsSale
+                                                };
+                                            }).ToList();
+
+                                            if (variantPrices.Any())
+                                            {
+                                                minPriceDisplay = variantPrices.Min(x => x.FinalPrice);
+                                                maxPriceDisplay = variantPrices.Max(x => x.FinalPrice);
+                                                isSale = variantPrices.Any(x => x.IsSale);
+
+                                                // Lấy giá gốc của thằng rẻ nhất để gạch ngang
+                                                var cheapest = variantPrices.OrderBy(x => x.FinalPrice).First();
+                                                if (cheapest.IsSale) originalPriceDisplay = cheapest.OriginalPrice;
+                                            }
+                                        }
+                                        else
+                                        {
+                                            // TRƯỜNG HỢP B: KHÔNG CÓ BIẾN THỂ -> Lấy từ bảng cha
+                                            var regularPrice = product.Price;
+                                            bool productIsSale = product.PriceSale.HasValue && product.PriceSale < regularPrice;
+
+                                            if (productIsSale)
+                                            {
+                                                minPriceDisplay = product.PriceSale.Value;
+                                                maxPriceDisplay = product.PriceSale.Value;
+                                                originalPriceDisplay = regularPrice;
+                                                isSale = true;
+                                            }
+                                            else
+                                            {
+                                                minPriceDisplay = regularPrice;
+                                                maxPriceDisplay = regularPrice;
+                                                isSale = false;
+                                            }
+                                        }
+
+                                        // 3. Xử lý nhãn & Link
                                         var categoryClass = product.CategoryProduct?.Alias ?? "general";
-                                        var isNew = product.CreateDate.HasValue && (now - product.CreateDate.Value).TotalDays <= 30;
+                                        var isNew=product.IsNew;
+
+                                        // Lấy danh sách Wishlist từ Controller để tô đỏ tim (nếu có)
+                                        var wishlistIds = ViewBag.WishlistIds as List<int> ?? new List<int>();
+                                        bool isWishlist = wishlistIds.Contains(product.Id);
 
                                         <div class="product-item @categoryClass">
-                                            <div class="product @(hasActiveSale ? "discount" : "") product_filter">
-
-                                                @* Product Image *@
+                                            <div class="product @(isSale ? "discount" : "") product_filter">
+                                                @if (isOutOfStock)
+                                                {
+                                                    <div class="out-of-stock-overlay">
+                                                        <span>HẾT HÀNG</span>
+                                                    </div>
+                                                }
+                                                @* Ảnh sản phẩm *@
                                                 <div class="product_image">
                                                     <img src="@imageUrl" alt="@product.Title" onerror="this.onerror=null;this.src='/Content/Images/default.png';">
                                                 </div>
 
-                                                <div class="favorite @(hasActiveSale ? "favorite_left" : "")"></div>
+                                                @* Nút Tim (Wishlist) *@
+                                                <div class="favorite favorite_left @(isWishlist ? "active" : "")"
+                                                     onclick="AddToWishlist(@product.Id)">
+                                                </div>
 
-                                                @* Badge Sale/New *@
-                                                @if (hasActiveSale && productOriginalPrice > productMinPrice)
+                                                @* Badge Sale / New *@
+                                                @if (isSale)
                                                 {
-                                                    var discountPercentage = Math.Round((productOriginalPrice - productMinPrice) / productOriginalPrice * 100);
-                                                    <div class="product_bubble product_bubble_right product_bubble_red d-flex flex-column align-items-center">
-                                                        <span>-@discountPercentage%</span>
-                                                    </div>
+                                                    var discountPercent = 0;
+                                                    if (originalPriceDisplay > 0)
+                                                    {
+                                                        discountPercent = (int)Math.Round((originalPriceDisplay - minPriceDisplay) / originalPriceDisplay * 100);
+                                                    }
+
+                                                    if (discountPercent > 0)
+                                                    {
+                                                        <div class="product_bubble product_bubble_right product_bubble_red d-flex flex-column align-items-center">
+                                                            <span>-@discountPercent%</span>
+                                                        </div>
+                                                    }
+                                                    else
+                                                    {
+                                                        <div class="product_bubble product_bubble_right product_bubble_red d-flex flex-column align-items-center">
+                                                            <span>sale</span>
+                                                        </div>
+                                                    }
                                                 }
                                                 else if (isNew)
                                                 {
@@ -275,36 +328,51 @@
                                                         <span>new</span>
                                                     </div>
                                                 }
-                                                else if (product.IsSale)
-                                                {
-                                                    <div class="product_bubble product_bubble_right product_bubble_red d-flex flex-column align-items-center">
-                                                        <span>sale</span>
-                                                    </div>
-                                                }
 
-                                                @* Product Info *@
+                                                @* Thông tin *@
                                                 <div class="product_info">
                                                     <h6 class="product_name">
                                                         <a href="/Detail/Index/@(product.Alias)-@product.Id">@product.Title</a>
                                                     </h6>
-
+                                                    
                                                     <div class="product_price">
-                                                        @if (hasActiveSale && productOriginalPrice > productMinPrice)
+                                                        @if (isSale)
                                                         {
-                                                            <text>@productMinPrice.ToString("N0")đ</text>
-                                                            <span>@productOriginalPrice.ToString("N0")đ</span>
-                                                        }
-                                                        else if (productMinPrice != productMaxPrice)
-                                                        {
-                                                            <text>@productMinPrice.ToString("N0")đ - @productMaxPrice.ToString("N0")đ</text>
+                                                         
+                                                            @:@minPriceDisplay.ToString("N0")đ
+
+                                                            
+                                                            if (originalPriceDisplay > minPriceDisplay)
+                                                            {
+                                                                <span>@originalPriceDisplay.ToString("N0")đ</span>
+                                                            }
                                                         }
                                                         else
                                                         {
-                                                            <text>@productMinPrice.ToString("N0")đ</text>
+                                                          
+                                                            @:@minPriceDisplay.ToString("N0")đ
                                                         }
                                                     </div>
+                                                    @* <div class="product_price">
+                                                        @if (minPriceDisplay != maxPriceDisplay)
+                                                        {
+                                                            // Hiển thị khoảng giá: 100k - 200k
+                                                            <text>@minPriceDisplay.ToString("N0")đ - @maxPriceDisplay.ToString("N0")đ</text>
+                                                        }
+                                                        else
+                                                        {
+                                                            // Hiển thị 1 giá
+                                                            <text>@minPriceDisplay.ToString("N0")đ</text>
+
+                                                            if (isSale && originalPriceDisplay > minPriceDisplay)
+                                                            {
+                                                                <span>@originalPriceDisplay.ToString("N0")đ</span>
+                                                            }
+                                                        }
+                                                    </div> *@
                                                 </div>
-                                            </div>
+                                            </div>  
+
                                             <div class="red_button add_to_cart_button">
                                                 <a href="/Detail/Index/@(product.Alias)-@product.Id">Xem chi tiết</a>
                                             </div>
@@ -314,7 +382,7 @@
                                 else
                                 {
                                     <div class="col-12 text-center py-5">
-                                        <p>Xin lỗi, không tìm thấy sản phẩm nào phù hợp với tiêu chí lọc của bạn.</p>
+                                        <div class="alert alert-warning">Không tìm thấy sản phẩm nào phù hợp.</div>
                                     </div>
                                 }
                             </div>
@@ -351,10 +419,78 @@
 </div>
 
 <style>
+    /* ==================== OUT OF STOCK STYLES ==================== */
+
+    /* Overlay che ảnh khi hết hàng */
+    .out-of-stock-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.6);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 10;
+        pointer-events: none; /* Vẫn cho phép click xuyên qua vào ảnh nếu muốn */
+    }
+
+        .out-of-stock-overlay span {
+            background: #6c757d; /* Màu xám cho chữ hết hàng */
+            color: white;
+            padding: 6px 16px;
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: 12px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+    /* Làm mờ toàn bộ card nếu cần (Tùy chọn) */
+    .product-item.out-of-stock .product_info {
+        opacity: 0.7 !important;
+    }
+
+    /* Style cho nút khi bị Disable (Hết hàng) */
+    .red_button.add_to_cart_button.disabled {
+        visibility: visible; /* Luôn hiện nút kể cả ko hover để khách biết hết hàng */
+        opacity: 1;
+        bottom: 20px; /* Cố định vị trí */
+        pointer-events: none; /* Không cho click */
+    }
+
+        .red_button.add_to_cart_button.disabled a {
+            background: #95a5a6 !important; /* Màu xám */
+            box-shadow: none !important;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+    /* Chỉnh lại vị trí nút một chút cho đẹp */
+    .product-item:hover .red_button.add_to_cart_button:not(.disabled) {
+        visibility: visible;
+        opacity: 1;
+    }
+    .product_sorting_container {
+        position: relative;
+        z-index: 1000 !important; /* Đảm bảo thanh này nằm trên các sản phẩm */
+    }
+
+    /* Menu xổ xuống (Default Sorting) */
+    .product_sorting .sorting_type {
+        z-index: 1001 !important; /* Cao hơn mọi thứ khác */
+    }
+
+    /* Menu xổ xuống (Show 12) */
+    .product_sorting .sorting_num {
+        z-index: 1001 !important;
+    }
     /* Fix Product Item Container */
     .product-item {
         position: relative;
-        margin-bottom: 80px !important;
+        margin-bottom: 100px !important;
     }
 
         /* Product Card */
@@ -405,7 +541,9 @@
             opacity: 1;
         }
 
-        /* Favorite Badge */
+    
+  
+
         .product-item .favorite {
             position: absolute;
             top: 10px;
@@ -417,13 +555,32 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            z-index: 5;
+            z-index: 999; /* Tăng lên để chắc chắn nằm trên cùng */
             box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            cursor: pointer; /* Hiển thị bàn tay khi di chuột vào */
+            pointer-events: auto; /* Cho phép click */
+            transition: all 0.3s ease;
         }
+
+            /* Hiệu ứng khi di chuột vào */
+            .product-item .favorite:hover {
+                transform: scale(1.1);
+            }
+
+
+            .product-item .favorite.active {
+                background: #fe4c50 !important;
+            }
 
             .product-item .favorite i {
                 color: white;
                 font-size: 16px;
+            }
+
+            .product-item .favorite::after {
+                font-family: 'FontAwesome';
+                content: '\f004';
+                color: #fff;
             }
 
     /* Product Bubble */
@@ -553,6 +710,34 @@
         bottom: 140px;
     }
 
+    }
+
+    @@media (max-width: 576px) {
+        .product_image {
+            height: 200px !important; /* Smaller images on phone */
+        }
+
+        .product_info {
+            padding: 10px !important;
+            min-height: 100px !important;
+        }
+
+        .product_name a {
+            font-size: 13px !important;
+        }
+
+        .product_price {
+            font-size: 14px !important;
+        }
+
+        .red_button.add_to_cart_button {
+            bottom: 120px !important;
+        }
+
+            .red_button.add_to_cart_button a {
+                padding: 8px 15px !important;
+                font-size: 11px !important;
+            }
     }
 
     @@media (max-width: 767px) {
